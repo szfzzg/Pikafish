@@ -1,0 +1,1823 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+<meta name="theme-color" content="#000000" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<title>服药语音提醒</title>
+<style>
+  :root {
+    color-scheme: dark;
+    --red: #d92f2f;
+    --green: #1f9d4d;
+    --bar-bg: #f5f5f5;
+    --bar-text: #000;
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+  }
+
+  html,
+  body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    background: #000;
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+      "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+    color: #fff;
+    overflow: hidden;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  input {
+    user-select: text;
+    -webkit-user-select: text;
+  }
+
+  button,
+  input {
+    font-family: inherit;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  [hidden] {
+    display: none !important;
+  }
+
+  #app {
+    position: relative;
+    width: 100%;
+    max-width: 460px;
+    height: 100vh;
+    height: 100dvh;
+    margin: 0 auto;
+    background: #000;
+    overflow: hidden;
+  }
+
+  @media (min-width: 600px) {
+    body {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #0b0b0b;
+    }
+
+    #app {
+      height: min(94vh, 900px);
+      height: min(94dvh, 900px);
+      border: 1px solid #222;
+      border-radius: 22px;
+      box-shadow: 0 24px 80px rgba(0, 0, 0, 0.85);
+    }
+  }
+
+  .screen {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    background: #000;
+  }
+
+  /* ---------------- 主界面 ---------------- */
+
+  .main-screen {
+    padding: calc(env(safe-area-inset-top, 0px) + 20px) 16px
+      calc(env(safe-area-inset-bottom, 0px) + 10px);
+  }
+
+  .main-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    padding: 2px 6px 0;
+    flex: 0 0 auto;
+  }
+
+  .next-clock {
+    width: clamp(132px, 39vw, 170px);
+    height: clamp(132px, 39vw, 170px);
+    border-radius: 50%;
+    background: #fff;
+    border: clamp(5px, 1.4vw, 7px) solid #e7a6a6;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #000;
+    font-size: clamp(30px, 8.6vw, 40px);
+    font-weight: 500;
+    letter-spacing: -0.5px;
+    font-variant-numeric: tabular-nums;
+    flex: 0 0 auto;
+  }
+
+  .power-btn {
+    width: clamp(84px, 23.5vw, 104px);
+    height: clamp(84px, 23.5vw, 104px);
+    margin-top: clamp(14px, 3vw, 22px);
+    border: none;
+    border-radius: 50%;
+    color: #fff;
+    font-size: clamp(28px, 7.8vw, 34px);
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+    transition: background-color 0.25s ease, transform 0.1s ease;
+  }
+
+  .power-btn:active {
+    transform: scale(0.96);
+  }
+
+  .power-btn.off {
+    background: var(--red);
+  }
+
+  .power-btn.on {
+    background: var(--green);
+  }
+
+  .table-caption {
+    flex: 0 0 auto;
+    margin: clamp(16px, 3.4vh, 28px) 0 10px;
+    text-align: center;
+    font-size: 18px;
+    letter-spacing: 4px;
+    color: #f2f2f2;
+  }
+
+  .med-table {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    background: #f3f3f3;
+    border: 1px solid #8f8f8f;
+    color: #111;
+    overflow-y: auto;
+    overflow-x: hidden;
+  }
+
+  .med-row {
+    display: grid;
+    grid-template-columns: 45% 31% 24%;
+    flex: 1 1 auto;
+    min-height: 31px;
+  }
+
+  .med-row + .med-row {
+    border-top: 1px solid #b8b8b8;
+  }
+
+  .med-row.head {
+    flex: 0 0 42px;
+    background: #fbfbfb;
+  }
+
+  .med-row.head .med-cell {
+    font-weight: 600;
+    font-size: clamp(15px, 4.2vw, 17px);
+    letter-spacing: 2px;
+  }
+
+  .med-cell {
+    display: flex;
+    align-items: center;
+    padding: 0 12px;
+    font-size: clamp(14px, 4vw, 16px);
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+
+  .med-cell + .med-cell {
+    border-left: 1px solid #b8b8b8;
+  }
+
+  .med-index {
+    flex: 0 0 auto;
+  }
+
+  .med-name {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .med-time {
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.5px;
+  }
+
+  .status.taken {
+    color: #019a3d;
+    font-weight: 500;
+  }
+
+  .status.pending {
+    color: #df0000;
+    font-weight: 500;
+  }
+
+  .bottom-bar {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding-top: 14px;
+  }
+
+  .bar-btn {
+    height: 45px;
+    min-width: 0;
+    padding: 0 4px;
+    border: none;
+    border-radius: 1px;
+    background: var(--bar-bg);
+    color: var(--bar-text);
+    font-size: clamp(13px, 4vw, 16px);
+    letter-spacing: 0.5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 1 1 0;
+  }
+
+  .bar-btn:active {
+    background: #d2d2d2;
+  }
+
+  .bar-btn:disabled {
+    opacity: 0.32;
+    cursor: default;
+  }
+
+  .page-num {
+    flex: 0 0 46px;
+    height: 45px;
+    background: var(--bar-bg);
+    color: var(--bar-text);
+    font-size: 17px;
+    font-variant-numeric: tabular-nums;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .menu-btn {
+    flex: 0 0 36px;
+    height: 45px;
+    padding: 0;
+    border: none;
+    background: transparent;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 6px;
+  }
+
+  .menu-btn span {
+    display: block;
+    width: 28px;
+    height: 2px;
+    background: #fff;
+    border-radius: 1px;
+  }
+
+  .menu-btn:active {
+    opacity: 0.6;
+  }
+
+  /* ---------------- 隐藏 / 后台界面 ---------------- */
+
+  .idle-screen {
+    padding: calc(env(safe-area-inset-top, 0px) + 20px) 16px
+      calc(env(safe-area-inset-bottom, 0px) + 10px);
+  }
+
+  .idle-main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+  }
+
+  .idle-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--green);
+    animation: breathe 2.4s ease-in-out infinite;
+  }
+
+  @keyframes breathe {
+    0%,
+    100% {
+      opacity: 0.3;
+      transform: scale(0.85);
+    }
+    50% {
+      opacity: 1;
+      transform: scale(1.1);
+    }
+  }
+
+  .idle-label {
+    font-size: 15px;
+    color: #666;
+    letter-spacing: 3px;
+  }
+
+  .idle-clock {
+    font-size: 46px;
+    color: #2c2c2c;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 1px;
+  }
+
+  .idle-bar {
+    justify-content: flex-end;
+  }
+
+  #showBtn {
+    flex: 0 0 112px;
+  }
+
+  /* ---------------- 设置界面 ---------------- */
+
+  .settings-screen {
+    padding: calc(env(safe-area-inset-top, 0px) + 16px) 16px
+      calc(env(safe-area-inset-bottom, 0px) + 10px);
+  }
+
+  .settings-scroll {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    overflow-x: hidden;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 4px;
+  }
+
+  .section-caption {
+    flex: 0 0 auto;
+    margin: 6px 0 10px;
+    font-size: 19px;
+    font-weight: 500;
+    letter-spacing: 1px;
+    color: #fff;
+  }
+
+  .settings-frame {
+    flex: 0 0 auto;
+    display: flex;
+    border: 2px solid #fff;
+  }
+
+  .settings-main {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .duration-row {
+    display: flex;
+    border-bottom: 2px solid #fff;
+  }
+
+  .duration-cell {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    padding: 10px 1px;
+    font-size: clamp(11px, 3.3vw, 15px);
+    white-space: nowrap;
+  }
+
+  .duration-cell + .duration-cell {
+    border-left: 2px solid #fff;
+  }
+
+  .num-input {
+    width: 1.8em;
+    padding: 0;
+    border: none;
+    background: transparent;
+    color: #fff;
+    text-align: center;
+    font-size: clamp(15px, 4.2vw, 17px);
+    font-variant-numeric: tabular-nums;
+    outline: none;
+  }
+
+  input[type="number"]::-webkit-inner-spin-button,
+  input[type="number"]::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+
+  input[type="number"] {
+    -moz-appearance: textfield;
+    appearance: textfield;
+  }
+
+  .fields-row {
+    display: flex;
+    border-bottom: 2px solid #fff;
+    min-height: 68px;
+  }
+
+  .field {
+    flex: 1 1 0;
+    min-width: 0;
+    padding: 8px 10px;
+    border: none;
+    background: transparent;
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 6px;
+    text-align: left;
+  }
+
+  .field + .field {
+    border-left: 2px solid #fff;
+  }
+
+  .name-field {
+    flex: 1.15;
+  }
+
+  .time-field {
+    flex: 1;
+  }
+
+  .daily-field {
+    flex: 0.72;
+    align-items: center;
+    text-align: center;
+  }
+
+  .field-label {
+    font-size: 11px;
+    color: #b9b9b9;
+    letter-spacing: 1px;
+    line-height: 1;
+    white-space: nowrap;
+  }
+
+  .field input {
+    width: 100%;
+    min-width: 0;
+    padding: 0;
+    border: none;
+    background: transparent;
+    color: #fff;
+    font-size: 16px;
+    outline: none;
+  }
+
+  .field input::placeholder {
+    color: #555;
+  }
+
+  input[type="time"] {
+    color-scheme: dark;
+    font-variant-numeric: tabular-nums;
+  }
+
+  input[type="time"]::-webkit-calendar-picker-indicator {
+    filter: invert(1);
+    opacity: 0.75;
+    width: 15px;
+    padding: 0;
+    margin-left: 1px;
+  }
+
+  .daily-value {
+    height: 21px;
+    font-size: 18px;
+    line-height: 1;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .daily-field.on {
+    background: #fff;
+    color: #000;
+  }
+
+  .daily-field.on .field-label {
+    color: #444;
+  }
+
+  .daily-field.on .daily-value {
+    color: #000;
+  }
+
+  .weekday-row {
+    display: flex;
+  }
+
+  .weekday-btn {
+    flex: 1 1 0;
+    height: 46px;
+    min-width: 0;
+    padding: 0;
+    border: none;
+    border-right: 1px solid #fff;
+    background: transparent;
+    color: #fff;
+    font-size: 16px;
+  }
+
+  .weekday-btn:last-child {
+    border-right: none;
+  }
+
+  .weekday-btn.on {
+    background: #fff;
+    color: #000;
+    font-weight: 600;
+  }
+
+  .weekday-btn:active {
+    opacity: 0.7;
+  }
+
+  .add-btn {
+    flex: 0 0 50px;
+    padding: 0;
+    border: none;
+    border-left: 2px solid #fff;
+    background: #000;
+    color: #fff;
+    font-size: 19px;
+    letter-spacing: 2px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+  }
+
+  .add-btn:active {
+    background: #222;
+  }
+
+  .storage-box {
+    flex: 1 0 auto;
+    min-height: 230px;
+    margin-top: 0;
+    padding: 8px;
+    border: 2px solid #fff;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    overflow-y: auto;
+    overflow-x: hidden;
+  }
+
+  .storage-empty {
+    margin: auto;
+    color: #555;
+    font-size: 15px;
+    letter-spacing: 2px;
+  }
+
+  .storage-card {
+    flex: 0 0 auto;
+    display: flex;
+    border: 2px solid #fff;
+    background: #000;
+  }
+
+  .storage-card.selected {
+    border-color: #e23c3c;
+  }
+
+  .storage-table {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .storage-head,
+  .storage-data {
+    display: grid;
+    grid-template-columns: 1.05fr 1.05fr repeat(7, 0.46fr) 0.65fr;
+  }
+
+  .storage-head {
+    border-bottom: 1px solid #fff;
+  }
+
+  .time-head-prefix {
+    display: inline;
+  }
+
+  .storage-cell {
+    min-width: 0;
+    padding: 4px 1px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    white-space: nowrap;
+    font-size: 11px;
+    color: #fff;
+  }
+
+  .storage-head .storage-cell {
+    font-size: 11px;
+    letter-spacing: 0;
+  }
+
+  .storage-cell + .storage-cell {
+    border-left: 1px solid #fff;
+  }
+
+  .storage-data .storage-cell {
+    padding: 6px 2px;
+    font-size: 14px;
+  }
+
+  .storage-data .name-cell {
+    justify-content: flex-start;
+    padding-left: 5px;
+    font-size: 13px;
+  }
+
+  .storage-data .time-cell {
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0;
+  }
+
+  .cell-ellipsis {
+    display: block;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .storage-delete {
+    flex: 0 0 44px;
+    padding: 0;
+    border: none;
+    border-left: 2px solid #fff;
+    background: #000;
+    color: #e73737;
+    font-size: 15px;
+    letter-spacing: 2px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+  }
+
+  .storage-delete.selected {
+    background: #e23c3c;
+    color: #fff;
+  }
+
+  #confirmBtn.confirm-armed {
+    background: #d92f2f;
+    color: #fff;
+  }
+
+  @media (max-width: 374px) {
+    .add-btn {
+      flex-basis: 44px;
+    }
+
+    .storage-delete {
+      flex-basis: 40px;
+      font-size: 13px;
+      letter-spacing: 1px;
+    }
+
+    .storage-head,
+    .storage-data {
+      grid-template-columns: 1.6fr 1fr repeat(7, 0.42fr) 0.62fr;
+    }
+
+    .storage-head .storage-cell {
+      font-size: 9px;
+    }
+
+    .storage-data .name-cell {
+      font-size: 12px;
+      padding-left: 4px;
+    }
+
+    .storage-data .time-cell {
+      font-size: 11px;
+    }
+
+    .time-head-prefix {
+      display: none;
+    }
+  }
+
+  /* ---------------- 语音提醒弹窗 ---------------- */
+
+  .reminder-screen {
+    position: absolute;
+    inset: 0;
+    z-index: 50;
+    background: #000;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: calc(env(safe-area-inset-top, 0px) + 13vh) 20px
+      calc(env(safe-area-inset-bottom, 0px) + 9vh);
+  }
+
+  .reminder-clock {
+    font-size: clamp(88px, 29vw, 146px);
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: -2px;
+    color: #fff;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .reminder-date {
+    margin-top: 18px;
+    font-size: clamp(16px, 4.6vw, 20px);
+    letter-spacing: 1px;
+    color: #fff;
+    white-space: nowrap;
+  }
+
+  .reminder-actions {
+    margin-top: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: clamp(34px, 7vh, 62px);
+  }
+
+  .reminder-action {
+    padding: 8px 30px;
+    border: none;
+    background: none;
+    color: #fff;
+    font-size: clamp(40px, 11vw, 54px);
+    font-weight: 400;
+    letter-spacing: 6px;
+    line-height: 1.2;
+    white-space: nowrap;
+  }
+
+  .reminder-action:active {
+    opacity: 0.55;
+  }
+
+  /* ---------------- 提示 ---------------- */
+
+  .toast {
+    position: absolute;
+    left: 50%;
+    bottom: calc(env(safe-area-inset-bottom, 0px) + 76px);
+    transform: translateX(-50%);
+    z-index: 200;
+    max-width: 88%;
+    padding: 9px 16px;
+    border: 1px solid #555;
+    border-radius: 4px;
+    background: #111;
+    color: #fff;
+    font-size: 14px;
+    text-align: center;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.65);
+  }
+
+  ::-webkit-scrollbar {
+    width: 4px;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #333;
+    border-radius: 2px;
+  }
+</style>
+</head>
+<body>
+<div id="app">
+
+  <!-- 主界面 -->
+  <section id="mainScreen" class="screen main-screen">
+    <div class="main-top">
+      <div class="next-clock" aria-label="下次提醒时间">
+        <span id="nextTime">--:--</span>
+      </div>
+      <button id="powerBtn" class="power-btn off" type="button" aria-label="提醒开关" aria-pressed="false">关</button>
+    </div>
+
+    <div class="table-caption">文本展示框</div>
+    <div class="med-table" id="mainTable"></div>
+
+    <div class="bottom-bar main-bar">
+      <button id="settingsBtn" class="menu-btn" type="button" aria-label="设置">
+        <span></span><span></span><span></span>
+      </button>
+      <button id="mainPrev" class="bar-btn" type="button">上一页</button>
+      <div id="mainPage" class="page-num">1</div>
+      <button id="mainNext" class="bar-btn" type="button">下一页</button>
+      <button id="hideBtn" class="bar-btn" type="button">隐藏</button>
+    </div>
+  </section>
+
+  <!-- 隐藏 / 后台运行界面 -->
+  <section id="idleScreen" class="screen idle-screen" hidden>
+    <div class="idle-main">
+      <div class="idle-dot"></div>
+      <div class="idle-label">提醒程序运行中</div>
+      <div class="idle-clock" id="idleClock">--:--</div>
+    </div>
+    <div class="bottom-bar idle-bar">
+      <button id="showBtn" class="bar-btn" type="button">显示</button>
+    </div>
+  </section>
+
+  <!-- 设置界面 -->
+  <section id="settingsScreen" class="screen settings-screen" hidden>
+    <div class="settings-scroll">
+      <h2 class="section-caption">自定义设置框</h2>
+
+      <div class="settings-frame">
+        <div class="settings-main">
+          <div class="duration-row">
+            <div class="duration-cell">
+              <span>语音时长</span>
+              <span>(</span>
+              <input id="voiceDuration" class="num-input" type="number" inputmode="numeric" min="1" max="600" step="1" value="90" aria-label="语音时长（秒）" />
+              <span>)</span>
+              <span>秒钟</span>
+            </div>
+            <div class="duration-cell">
+              <span>延时间隔</span>
+              <span>(</span>
+              <input id="delayMinutes" class="num-input" type="number" inputmode="numeric" min="1" max="720" step="1" value="10" aria-label="延迟间隔（分钟）" />
+              <span>)</span>
+              <span>分钟</span>
+            </div>
+          </div>
+
+          <div class="fields-row">
+            <label class="field name-field">
+              <span class="field-label">药类</span>
+              <input id="medName" type="text" maxlength="20" autocomplete="off" placeholder="输入药名" aria-label="药类名称" />
+            </label>
+            <label class="field time-field">
+              <span class="field-label">提醒时间</span>
+              <input id="medTime" type="time" step="60" aria-label="提醒时间" />
+            </label>
+            <button id="dailyBtn" class="field daily-field" type="button" aria-pressed="false">
+              <span class="field-label">每天</span>
+              <span id="dailyValue" class="daily-value"></span>
+            </button>
+          </div>
+
+          <div class="weekday-row" id="weekdayRow">
+            <button class="weekday-btn" type="button" data-day="0" aria-label="星期一">一</button>
+            <button class="weekday-btn" type="button" data-day="1" aria-label="星期二">二</button>
+            <button class="weekday-btn" type="button" data-day="2" aria-label="星期三">三</button>
+            <button class="weekday-btn" type="button" data-day="3" aria-label="星期四">四</button>
+            <button class="weekday-btn" type="button" data-day="4" aria-label="星期五">五</button>
+            <button class="weekday-btn" type="button" data-day="5" aria-label="星期六">六</button>
+            <button class="weekday-btn" type="button" data-day="6" aria-label="星期日">七</button>
+          </div>
+        </div>
+
+        <button id="addBtn" class="add-btn" type="button"><span>添</span><span>加</span></button>
+      </div>
+
+      <h2 class="section-caption">添加存储管理显示框</h2>
+      <div class="storage-box" id="storageBox"></div>
+    </div>
+
+    <div class="bottom-bar settings-bar">
+      <button id="backBtn" class="bar-btn" type="button">返回</button>
+      <button id="storagePrev" class="bar-btn" type="button">上一页</button>
+      <div id="storagePage" class="page-num">1</div>
+      <button id="storageNext" class="bar-btn" type="button">下一页</button>
+      <button id="confirmBtn" class="bar-btn" type="button">确定</button>
+    </div>
+  </section>
+
+  <!-- 语音提醒弹窗 -->
+  <section id="reminderScreen" class="reminder-screen" hidden>
+    <div class="reminder-clock" id="reminderClock">--:--</div>
+    <div class="reminder-date" id="reminderDate"></div>
+    <div class="reminder-actions">
+      <button id="snoozeBtn" class="reminder-action" type="button">稍后提醒</button>
+      <button id="stopBtn" class="reminder-action" type="button">停止</button>
+    </div>
+  </section>
+
+  <div id="toast" class="toast" role="status" hidden></div>
+</div>
+
+<audio id="voice" preload="auto" loop src="data:audio/mpeg;base64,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qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq//NkxHwAAANIAAAAAKqqqqqqqqpMQU1FMy4xMDCqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq//NkxHwAAANIAAAAAKqqqqqqqqpMQU1FMy4xMDCqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq//NkxHwAAANIAAAAAKqqqqqqqqpMQU1FMy4xMDCqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq//NkxHwAAANIAAAAAKqqqqqqqqpMQU1FMy4xMDCqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq//NkxHwAAANIAAAAAKqqqqqqqqpMQU1FMy4xMDCqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq//NkxHwAAANIAAAAAKqqqqqqqqpMQU1FMy4xMDCqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq//NkxHwAAANIAAAAAKqqqqqqqqpMQU1FMy4xMDCqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq//NkxHwAAANIAAAAAKqqqqqqqqpMQU1FMy4xMDCqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq//NkxHwAAANIAAAAAKqqqqqqqqpMQU1FMy4xMDCqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq//NkxHwAAANIAAAAAKqqqqqqqqpMQU1FMy4xMDCqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq//NkxHwAAANIAAAAAKqqqqqqqqpMQU1FMy4xMDCqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq//NkxHwAAANIAAAAAKqqqqqqqqpMQU1FMy4xMDCqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq//NkxHwAAANIAAAAAKqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq"></audio>
+
+<script>
+(() => {
+  "use strict";
+
+  /* ---------------- 常量 ---------------- */
+  const STORAGE_KEY = "medication-voice-reminder-v1";
+  const MAIN_PAGE_SIZE = 10;
+  const STORAGE_PAGE_SIZE = 4;
+  const WEEK_LABELS = ["一", "二", "三", "四", "五", "六", "七"];
+  const WEEK_NAMES = ["星期日", "星期一", "星期二", "星期三", "星期四", "星期五", "星期六"];
+
+  /* ---------------- DOM ---------------- */
+  const $ = (id) => document.getElementById(id);
+
+  const mainScreen = $("mainScreen");
+  const idleScreen = $("idleScreen");
+  const settingsScreen = $("settingsScreen");
+  const reminderScreen = $("reminderScreen");
+
+  const nextTimeEl = $("nextTime");
+  const powerBtn = $("powerBtn");
+  const mainTable = $("mainTable");
+  const mainPageEl = $("mainPage");
+  const mainPrevBtn = $("mainPrev");
+  const mainNextBtn = $("mainNext");
+  const settingsBtn = $("settingsBtn");
+  const hideBtn = $("hideBtn");
+  const showBtn = $("showBtn");
+  const idleClockEl = $("idleClock");
+
+  const voiceDurationInput = $("voiceDuration");
+  const delayMinutesInput = $("delayMinutes");
+  const medNameInput = $("medName");
+  const medTimeInput = $("medTime");
+  const dailyBtn = $("dailyBtn");
+  const dailyValueEl = $("dailyValue");
+  const weekdayRow = $("weekdayRow");
+  const addBtn = $("addBtn");
+  const storageBox = $("storageBox");
+  const storagePageEl = $("storagePage");
+  const storagePrevBtn = $("storagePrev");
+  const storageNextBtn = $("storageNext");
+  const backBtn = $("backBtn");
+  const confirmBtn = $("confirmBtn");
+
+  const reminderClockEl = $("reminderClock");
+  const reminderDateEl = $("reminderDate");
+  const snoozeBtn = $("snoozeBtn");
+  const stopBtn = $("stopBtn");
+  const audio = $("voice");
+  const toastEl = $("toast");
+
+  /* ---------------- 工具函数 ---------------- */
+  function pad2(n) {
+    return String(n).padStart(2, "0");
+  }
+
+  function dateKey(date = new Date()) {
+    return `${date.getFullYear()}-${pad2(date.getMonth() + 1)}-${pad2(date.getDate())}`;
+  }
+
+  function timeText(date = new Date()) {
+    return `${pad2(date.getHours())}:${pad2(date.getMinutes())}`;
+  }
+
+  function dateTextCN(date) {
+    return `${date.getFullYear()}年 ${date.getMonth() + 1}月${date.getDate()}日`;
+  }
+
+  function weekdayTextCN(date) {
+    return WEEK_NAMES[date.getDay()];
+  }
+
+  function clampInt(value, min, max, fallback) {
+    const n = parseInt(String(value), 10);
+    if (!Number.isFinite(n)) return fallback;
+    return Math.min(max, Math.max(min, n));
+  }
+
+  function escHTML(value) {
+    return String(value).replace(/[&<>"']/g, (ch) => ({
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#39;"
+    }[ch]));
+  }
+
+  function makeId() {
+    return Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+  }
+
+  function appliesOn(med, date) {
+    if (med.daily) return true;
+    return !!med.days[(date.getDay() + 6) % 7];
+  }
+
+  function findMed(id) {
+    return state.meds.find((med) => med.id === id) || null;
+  }
+
+  function sortedMeds() {
+    return [...state.meds].sort(
+      (a, b) => a.time.localeCompare(b.time) || a.createdAt - b.createdAt
+    );
+  }
+
+  /* ---------------- 数据 ---------------- */
+  function normalizeMed(raw) {
+    if (!raw || typeof raw !== "object") return null;
+    const name = typeof raw.name === "string" ? raw.name.trim() : "";
+    const time = typeof raw.time === "string" ? raw.time.slice(0, 5) : "";
+    if (!name || !/^\d{2}:\d{2}$/.test(time)) return null;
+    const [hh, mm] = time.split(":").map(Number);
+    if (hh > 23 || mm > 59) return null;
+
+    const days =
+      Array.isArray(raw.days) && raw.days.length === 7
+        ? raw.days.map(Boolean)
+        : Array(7).fill(false);
+
+    return {
+      id: typeof raw.id === "string" && raw.id ? raw.id : makeId(),
+      name: name.slice(0, 20),
+      time,
+      days,
+      daily: !!raw.daily,
+      takenDate: typeof raw.takenDate === "string" ? raw.takenDate : null,
+      createdAt: Number.isFinite(raw.createdAt) ? raw.createdAt : Date.now()
+    };
+  }
+
+  function loadState() {
+    const fallback = {
+      meds: [],
+      settings: { voiceSeconds: 90, delayMinutes: 10 }
+    };
+    let raw = null;
+    try {
+      raw = localStorage.getItem(STORAGE_KEY);
+    } catch {
+      return fallback;
+    }
+    if (!raw) return fallback;
+
+    try {
+      const parsed = JSON.parse(raw);
+      const meds = Array.isArray(parsed.meds)
+        ? parsed.meds.map(normalizeMed).filter(Boolean)
+        : [];
+      const settings = parsed.settings || {};
+      return {
+        meds,
+        settings: {
+          voiceSeconds: clampInt(settings.voiceSeconds, 1, 600, 90),
+          delayMinutes: clampInt(settings.delayMinutes, 1, 720, 10)
+        }
+      };
+    } catch {
+      return fallback;
+    }
+  }
+
+  function saveState() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    } catch {
+      /* 本地存储不可用时仍可正常使用当前会话 */
+    }
+  }
+
+  /* ---------------- 运行状态 ---------------- */
+  let state = loadState();
+  let powerOn = false;
+  let baseScreen = "main";
+  let mainPage = 0;
+  let storagePage = 0;
+  let selectedIds = new Set();
+  let formDays = Array(7).fill(false);
+  let formDaily = false;
+
+  let reminderOpen = false;
+  let activeGroup = [];
+  let snoozeGroup = [];
+  let snoozeDay = "";
+  let snoozeTimer = null;
+  let voiceStopTimer = null;
+  let voiceRepeatTimer = null;
+  let firedKeys = new Set();
+  let todayKey = dateKey();
+  let toastTimer = null;
+  let audioUnlocked = false;
+
+  /* ---------------- 界面切换 ---------------- */
+  function activateScreen(name) {
+    mainScreen.hidden = name !== "main";
+    idleScreen.hidden = name !== "idle";
+    settingsScreen.hidden = name !== "settings";
+    if (name === "main" || name === "idle") {
+      baseScreen = name;
+    }
+  }
+
+  /* ---------------- 主界面渲染 ---------------- */
+  function renderMain() {
+    const meds = sortedMeds();
+    const totalPages = Math.max(1, Math.ceil(meds.length / MAIN_PAGE_SIZE));
+    if (mainPage > totalPages - 1) mainPage = totalPages - 1;
+    if (mainPage < 0) mainPage = 0;
+
+    const rows = [
+      '<div class="med-row head">' +
+        '<div class="med-cell">药　类</div>' +
+        '<div class="med-cell">提醒时间</div>' +
+        '<div class="med-cell">标　识</div>' +
+      '</div>'
+    ];
+
+    for (let slot = 0; slot < MAIN_PAGE_SIZE; slot += 1) {
+      const index = mainPage * MAIN_PAGE_SIZE + slot;
+      const med = meds[index];
+
+      if (med) {
+        const taken = med.takenDate === todayKey;
+        rows.push(
+          '<div class="med-row">' +
+            `<div class="med-cell"><span class="med-index">${index + 1}：</span><span class="med-name">${escHTML(med.name)}</span></div>` +
+            `<div class="med-cell"><span class="med-time">${escHTML(med.time)}</span></div>` +
+            `<div class="med-cell"><span class="status ${taken ? "taken" : "pending"}">${taken ? "已服" : "未服"}</span></div>` +
+          '</div>'
+        );
+      } else {
+        rows.push(
+          '<div class="med-row"><div class="med-cell"></div><div class="med-cell"></div><div class="med-cell"></div></div>'
+        );
+      }
+    }
+
+    mainTable.innerHTML = rows.join("");
+    mainPageEl.textContent = String(mainPage + 1);
+    mainPrevBtn.disabled = mainPage === 0;
+    mainNextBtn.disabled = mainPage >= totalPages - 1;
+    updateNextTime();
+  }
+
+  function findNextReminder(now = new Date()) {
+    let best = null;
+
+    for (const med of state.meds) {
+      const [h, m] = med.time.split(":").map(Number);
+
+      for (let offset = 0; offset < 8; offset += 1) {
+        const date = new Date(
+          now.getFullYear(),
+          now.getMonth(),
+          now.getDate() + offset,
+          h,
+          m,
+          0,
+          0
+        );
+        if (!appliesOn(med, date)) continue;
+
+        const isCurrentMinute =
+          offset === 0 && h === now.getHours() && m === now.getMinutes();
+
+        if (date.getTime() <= now.getTime() && !isCurrentMinute) continue;
+        if (isCurrentMinute && med.takenDate === todayKey) continue;
+
+        if (!best || date.getTime() < best.getTime()) best = date;
+      }
+    }
+
+    return best;
+  }
+
+  function updateNextTime() {
+    const next = findNextReminder();
+    nextTimeEl.textContent = next ? timeText(next) : "--:--";
+  }
+
+  /* ---------------- 设置界面渲染 ---------------- */
+  function storageCardHTML(med) {
+    const selected = selectedIds.has(med.id);
+    const headerLabels = ["药类", "提醒时间", ...WEEK_LABELS, "每天"];
+
+    const headerCells = headerLabels
+      .map((label, index) => {
+        if (index === 1) {
+          return '<div class="storage-cell time-cell"><span class="time-head-prefix">提醒</span>时间</div>';
+        }
+        return `<div class="storage-cell${index === 0 ? " name-cell" : ""}">${label}</div>`;
+      })
+      .join("");
+
+    const dayCells = WEEK_LABELS.map((_, index) => {
+      const checked = !med.daily && med.days[index];
+      return `<div class="storage-cell">${checked ? "✓" : ""}</div>`;
+    }).join("");
+
+    const dailyCell = `<div class="storage-cell">${med.daily ? "✓" : ""}</div>`;
+
+    return (
+      `<div class="storage-card${selected ? " selected" : ""}">` +
+        '<div class="storage-table">' +
+          `<div class="storage-head">${headerCells}</div>` +
+          '<div class="storage-data">' +
+            `<div class="storage-cell name-cell"><span class="cell-ellipsis">${escHTML(med.name)}</span></div>` +
+            `<div class="storage-cell time-cell">${escHTML(med.time)}</div>` +
+            dayCells +
+            dailyCell +
+          "</div>" +
+        "</div>" +
+        `<button class="storage-delete${selected ? " selected" : ""}" type="button" data-delete="${med.id}" aria-label="删除 ${escHTML(med.name)}">` +
+          "<span>删</span><span>除</span>" +
+        "</button>" +
+      "</div>"
+    );
+  }
+
+  function renderStorage() {
+    const meds = sortedMeds();
+    const totalPages = Math.max(1, Math.ceil(meds.length / STORAGE_PAGE_SIZE));
+    if (storagePage > totalPages - 1) storagePage = totalPages - 1;
+    if (storagePage < 0) storagePage = 0;
+
+    if (meds.length === 0) {
+      storageBox.innerHTML = '<div class="storage-empty">暂无添加项</div>';
+    } else {
+      const start = storagePage * STORAGE_PAGE_SIZE;
+      storageBox.innerHTML = meds
+        .slice(start, start + STORAGE_PAGE_SIZE)
+        .map(storageCardHTML)
+        .join("");
+    }
+
+    storagePageEl.textContent = String(storagePage + 1);
+    storagePrevBtn.disabled = storagePage === 0;
+    storageNextBtn.disabled = storagePage >= totalPages - 1;
+    confirmBtn.classList.toggle("confirm-armed", selectedIds.size > 0);
+  }
+
+  function updateFormDayUI() {
+    weekdayRow.querySelectorAll(".weekday-btn").forEach((btn) => {
+      const isOn = !!formDays[Number(btn.dataset.day)];
+      btn.classList.toggle("on", isOn);
+      btn.setAttribute("aria-pressed", String(isOn));
+    });
+    dailyBtn.classList.toggle("on", formDaily);
+    dailyBtn.setAttribute("aria-pressed", String(formDaily));
+    dailyValueEl.textContent = formDaily ? "✓" : "";
+  }
+
+  function persistTimingInputs() {
+    const voiceSeconds = clampInt(
+      voiceDurationInput.value,
+      1,
+      600,
+      state.settings.voiceSeconds
+    );
+    const delayMinutes = clampInt(
+      delayMinutesInput.value,
+      1,
+      720,
+      state.settings.delayMinutes
+    );
+
+    voiceDurationInput.value = String(voiceSeconds);
+    delayMinutesInput.value = String(delayMinutes);
+
+    if (
+      state.settings.voiceSeconds !== voiceSeconds ||
+      state.settings.delayMinutes !== delayMinutes
+    ) {
+      state.settings.voiceSeconds = voiceSeconds;
+      state.settings.delayMinutes = delayMinutes;
+      saveState();
+    }
+  }
+
+  function openSettings() {
+    baseScreen = "main";
+    voiceDurationInput.value = String(state.settings.voiceSeconds);
+    delayMinutesInput.value = String(state.settings.delayMinutes);
+    medNameInput.value = "";
+    medTimeInput.value = "";
+    formDays = Array(7).fill(false);
+    formDaily = false;
+    updateFormDayUI();
+    selectedIds.clear();
+    renderStorage();
+    activateScreen("settings");
+  }
+
+  function closeSettings() {
+    persistTimingInputs();
+    selectedIds.clear();
+    renderMain();
+    activateScreen(baseScreen === "idle" ? "idle" : "main");
+  }
+
+  function addMedication() {
+    persistTimingInputs();
+
+    const name = medNameInput.value.trim();
+    const time = (medTimeInput.value || "").slice(0, 5);
+
+    if (!name) {
+      showToast("请输入药类名称");
+      medNameInput.focus();
+      return;
+    }
+    if (!/^\d{2}:\d{2}$/.test(time)) {
+      showToast("请选择提醒时间");
+      medTimeInput.focus();
+      return;
+    }
+
+    const [hh, mm] = time.split(":").map(Number);
+    if (hh > 23 || mm > 59) {
+      showToast("提醒时间格式不正确");
+      return;
+    }
+
+    if (!formDaily && !formDays.some(Boolean)) {
+      showToast("请选择提醒日期");
+      return;
+    }
+
+    const med = {
+      id: makeId(),
+      name: name.slice(0, 20),
+      time,
+      days: formDays.slice(),
+      daily: formDaily,
+      takenDate: null,
+      createdAt: Date.now()
+    };
+
+    state.meds.push(med);
+    saveState();
+
+    const sorted = sortedMeds();
+    const index = sorted.findIndex((item) => item.id === med.id);
+    storagePage = Math.floor(Math.max(0, index) / STORAGE_PAGE_SIZE);
+    mainPage = Math.floor(Math.max(0, index) / MAIN_PAGE_SIZE);
+
+    medNameInput.value = "";
+    medTimeInput.value = "";
+    formDays = Array(7).fill(false);
+    formDaily = false;
+    updateFormDayUI();
+
+    renderStorage();
+    renderMain();
+    showToast(`已添加：${med.name} ${med.time}`);
+  }
+
+  function confirmDelete() {
+    if (selectedIds.size === 0) {
+      showToast("请先点击「删除」选择要删除的项目");
+      return;
+    }
+
+    const count = selectedIds.size;
+    state.meds = state.meds.filter((med) => !selectedIds.has(med.id));
+    selectedIds.clear();
+    saveState();
+
+    renderStorage();
+    renderMain();
+    showToast(`已删除 ${count} 项`);
+  }
+
+  /* ---------------- 提示 ---------------- */
+  function showToast(message) {
+    toastEl.textContent = message;
+    toastEl.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
+      toastEl.hidden = true;
+    }, 2200);
+  }
+
+  /* ---------------- 开关 ---------------- */
+  function updatePowerUI() {
+    powerBtn.classList.toggle("on", powerOn);
+    powerBtn.classList.toggle("off", !powerOn);
+    powerBtn.textContent = powerOn ? "开" : "关";
+    powerBtn.setAttribute("aria-pressed", String(powerOn));
+  }
+
+  function unlockAudio() {
+    if (audioUnlocked) return;
+    audioUnlocked = true;
+    const previousVolume = audio.volume;
+    audio.volume = 0;
+
+    let promise = null;
+    try {
+      promise = audio.play();
+    } catch {
+      audio.volume = previousVolume;
+      audioUnlocked = false;
+      return;
+    }
+
+    if (!promise || typeof promise.then !== "function") {
+      audio.volume = previousVolume;
+      return;
+    }
+
+    promise
+      .then(() => {
+        if (!reminderOpen) {
+          audio.pause();
+          audio.currentTime = 0;
+        }
+        audio.volume = previousVolume;
+      })
+      .catch(() => {
+        audio.volume = previousVolume;
+        audioUnlocked = false;
+      });
+  }
+
+  function setPower(on) {
+    if (powerOn === on) return;
+    powerOn = on;
+    updatePowerUI();
+
+    if (on) {
+      unlockAudio();
+      checkSchedule(new Date());
+      showToast("提醒已开启");
+    } else {
+      cancelSnooze();
+      closeReminderOverlay();
+      showToast("提醒已关闭");
+    }
+  }
+
+  /* ---------------- 语音播放 ---------------- */
+  function stopVoiceTimers() {
+    if (voiceStopTimer) {
+      clearTimeout(voiceStopTimer);
+      voiceStopTimer = null;
+    }
+    if (voiceRepeatTimer) {
+      clearTimeout(voiceRepeatTimer);
+      voiceRepeatTimer = null;
+    }
+  }
+
+  function stopVoice() {
+    stopVoiceTimers();
+    try {
+      audio.pause();
+    } catch {
+      /* 忽略 */
+    }
+    try {
+      audio.currentTime = 0;
+    } catch {
+      /* 忽略 */
+    }
+  }
+
+  function playVoice() {
+    if (!powerOn) return;
+    stopVoiceTimers();
+
+    try {
+      audio.pause();
+    } catch {
+      /* 忽略 */
+    }
+    try {
+      audio.currentTime = 0;
+    } catch {
+      /* 忽略 */
+    }
+
+    audio.loop = true;
+    audio.volume = 1;
+
+    const promise = audio.play();
+    if (promise && typeof promise.catch === "function") {
+      promise.catch(() => {});
+    }
+
+    const seconds = Math.max(1, state.settings.voiceSeconds);
+    const gapMs = Math.max(1, state.settings.delayMinutes) * 60000;
+
+    voiceStopTimer = setTimeout(() => {
+      voiceStopTimer = null;
+      try {
+        audio.pause();
+      } catch {
+        /* 忽略 */
+      }
+    }, seconds * 1000);
+
+    voiceRepeatTimer = setTimeout(() => {
+      voiceRepeatTimer = null;
+      if (reminderOpen && powerOn) playVoice();
+    }, seconds * 1000 + gapMs);
+  }
+
+  /* ---------------- 提醒逻辑 ---------------- */
+  function updateReminderClock(now = new Date()) {
+    reminderClockEl.textContent = timeText(now);
+    reminderDateEl.textContent = `${dateTextCN(now)}　${weekdayTextCN(now)}`;
+  }
+
+  function openReminder(ids) {
+    const meds = ids
+      .map(findMed)
+      .filter((med) => med && med.takenDate !== todayKey);
+
+    if (meds.length === 0) return;
+
+    activeGroup = Array.from(new Set([...activeGroup, ...meds.map((med) => med.id)]));
+    reminderOpen = true;
+    reminderScreen.hidden = false;
+    updateReminderClock();
+    playVoice();
+  }
+
+  function closeReminderOverlay() {
+    reminderOpen = false;
+    reminderScreen.hidden = true;
+    stopVoice();
+    activeGroup = [];
+  }
+
+  function stopReminder() {
+    if (!reminderOpen) return;
+
+    const today = todayKey;
+    activeGroup.forEach((id) => {
+      const med = findMed(id);
+      if (med) med.takenDate = today;
+    });
+    saveState();
+
+    cancelSnooze();
+    closeReminderOverlay();
+    renderMain();
+    activateScreen("main");
+    showToast("已记录为已服");
+  }
+
+  function cancelSnooze() {
+    if (snoozeTimer) {
+      clearTimeout(snoozeTimer);
+      snoozeTimer = null;
+    }
+    snoozeGroup = [];
+    snoozeDay = "";
+  }
+
+  function snoozeReminder() {
+    if (!reminderOpen) return;
+
+    const ids = activeGroup.slice();
+    closeReminderOverlay();
+    cancelSnooze();
+
+    if (ids.length === 0) return;
+
+    snoozeGroup = ids;
+    snoozeDay = todayKey;
+    const delayMs = Math.max(1, state.settings.delayMinutes) * 60000;
+    snoozeTimer = setTimeout(trySnooze, delayMs);
+    showToast(`${state.settings.delayMinutes} 分钟后再次提醒`);
+  }
+
+  function trySnooze() {
+    snoozeTimer = null;
+
+    if (!powerOn || snoozeDay !== todayKey) {
+      snoozeGroup = [];
+      snoozeDay = "";
+      return;
+    }
+
+    const meds = snoozeGroup
+      .map(findMed)
+      .filter((med) => med && med.takenDate !== todayKey);
+
+    snoozeGroup = [];
+    snoozeDay = "";
+
+    if (meds.length === 0) return;
+    openReminder(meds.map((med) => med.id));
+  }
+
+  function checkSchedule(now) {
+    if (!powerOn) return;
+
+    const current = timeText(now);
+    const due = [];
+
+    for (const med of state.meds) {
+      if (med.time !== current) continue;
+      if (med.takenDate === todayKey) continue;
+      if (!appliesOn(med, now)) continue;
+
+      const key = `${todayKey}|${med.id}`;
+      if (firedKeys.has(key)) continue;
+      firedKeys.add(key);
+      due.push(med);
+    }
+
+    if (due.length > 0) {
+      openReminder(due.map((med) => med.id));
+    }
+  }
+
+  function handleDayChange(now) {
+    const newKey = dateKey(now);
+    if (newKey === todayKey) return;
+    todayKey = newKey;
+
+    state.meds.forEach((med) => {
+      med.takenDate = null;
+    });
+    saveState();
+
+    firedKeys.clear();
+    cancelSnooze();
+    closeReminderOverlay();
+    selectedIds.clear();
+    mainPage = 0;
+    activateScreen("main");
+    renderMain();
+    renderStorage();
+    showToast("新的一天，服药状态已重置");
+  }
+
+  /* ---------------- 时钟 ---------------- */
+  function tick() {
+    const now = new Date();
+
+    if (dateKey(now) !== todayKey) {
+      handleDayChange(now);
+    }
+
+    idleClockEl.textContent = timeText(now);
+    if (reminderOpen) updateReminderClock(now);
+    if (powerOn) checkSchedule(now);
+    updateNextTime();
+  }
+
+  /* ---------------- 事件绑定 ---------------- */
+  powerBtn.addEventListener("click", () => {
+    setPower(!powerOn);
+  });
+
+  settingsBtn.addEventListener("click", openSettings);
+  backBtn.addEventListener("click", closeSettings);
+
+  hideBtn.addEventListener("click", () => {
+    activateScreen("idle");
+    idleClockEl.textContent = timeText();
+  });
+
+  showBtn.addEventListener("click", () => {
+    activateScreen("main");
+  });
+
+  mainPrevBtn.addEventListener("click", () => {
+    if (mainPage > 0) {
+      mainPage -= 1;
+      renderMain();
+    }
+  });
+
+  mainNextBtn.addEventListener("click", () => {
+    mainPage += 1;
+    renderMain();
+  });
+
+  storagePrevBtn.addEventListener("click", () => {
+    if (storagePage > 0) {
+      storagePage -= 1;
+      renderStorage();
+    }
+  });
+
+  storageNextBtn.addEventListener("click", () => {
+    storagePage += 1;
+    renderStorage();
+  });
+
+  addBtn.addEventListener("click", addMedication);
+  confirmBtn.addEventListener("click", confirmDelete);
+
+  voiceDurationInput.addEventListener("change", persistTimingInputs);
+  delayMinutesInput.addEventListener("change", persistTimingInputs);
+  voiceDurationInput.addEventListener("blur", persistTimingInputs);
+  delayMinutesInput.addEventListener("blur", persistTimingInputs);
+
+  weekdayRow.addEventListener("click", (event) => {
+    const btn = event.target.closest(".weekday-btn");
+    if (!btn) return;
+    const index = Number(btn.dataset.day);
+    if (!Number.isInteger(index)) return;
+
+    formDays[index] = !formDays[index];
+    if (formDays[index]) formDaily = false;
+    updateFormDayUI();
+  });
+
+  dailyBtn.addEventListener("click", () => {
+    formDaily = !formDaily;
+    if (formDaily) formDays = Array(7).fill(false);
+    updateFormDayUI();
+  });
+
+  storageBox.addEventListener("click", (event) => {
+    const btn = event.target.closest("[data-delete]");
+    if (!btn) return;
+
+    const id = btn.dataset.delete;
+    if (!id) return;
+
+    if (selectedIds.has(id)) {
+      selectedIds.delete(id);
+    } else {
+      selectedIds.add(id);
+    }
+    renderStorage();
+  });
+
+  snoozeBtn.addEventListener("click", snoozeReminder);
+  stopBtn.addEventListener("click", stopReminder);
+
+  document.addEventListener(
+    "pointerdown",
+    () => {
+      if (!audioUnlocked && powerOn) unlockAudio();
+    },
+    { passive: true }
+  );
+
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden) tick();
+  });
+
+  /* ---------------- 初始化 ---------------- */
+  function init() {
+    updatePowerUI();
+    renderMain();
+    renderStorage();
+    updateFormDayUI();
+    updateReminderClock();
+    idleClockEl.textContent = timeText();
+    activateScreen("main");
+    setInterval(tick, 1000);
+  }
+
+  init();
+})();
+</script>
+</body>
+</html>
