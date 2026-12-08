@@ -1,0 +1,9 @@
+src/com/medreminder/diag/Store.java
+src/com/medreminder/diag/MedTableView.java
+src/com/medreminder/diag/Med.java
+src/com/medreminder/diag/MedApp.java
+src/com/medreminder/diag/Ui.java
+src/com/medreminder/diag/MainActivity.java
+src/com/medreminder/diag/TimeUtils.java
+src/com/medreminder/diag/CrashActivity.java
+build/gen/com/medreminder/diag/R.java
