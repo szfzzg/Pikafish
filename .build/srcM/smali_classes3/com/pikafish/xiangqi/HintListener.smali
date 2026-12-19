@@ -52,13 +52,16 @@
 .method public onInfo(Lcom/pikafish/xiangqi/UciEngine$Info;)V
     .locals 8
 
+    const-string v0, "PKQ"
+
+    const-string v1, "I"
+
+    invoke-static {v0, v1}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
+
     iget-object v0, p1, Lcom/pikafish/xiangqi/UciEngine$Info;->pv:Ljava/lang/String;
 
-    if-nez v0, :cond_0
+    if-nez v0, :cond_1
 
-    return-void
-
-    :cond_0
     invoke-virtual {v0}, Ljava/lang/String;->length()I
 
     move-result v1

@@ -4595,6 +4595,12 @@
 .method private hintTick()V
     .locals 10
 
+    const-string v0, "PKQ"
+
+    const-string v1, "T"
+
+    invoke-static {v0, v1}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
+
     iget-boolean v0, p0, Lcom/pikafish/xiangqi/MainActivity;->importing:Z
 
     if-nez v0, :cond_0
@@ -4696,6 +4702,12 @@
     const/16 v6, 0x258
 
     const/4 v7, 0x1
+
+    const-string v0, "PKQ"
+
+    const-string v1, "A"
+
+    invoke-static {v0, v1}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
 
     invoke-virtual/range {v4 .. v8}, Lcom/pikafish/xiangqi/UciEngine;->analyze(Ljava/lang/String;IILcom/pikafish/xiangqi/UciEngine$AnalysisListener;)V
 

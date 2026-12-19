@@ -271,6 +271,12 @@
 .method public onInfo(Lcom/pikafish/xiangqi/UciEngine$Info;)V
     .locals 12
 
+    const-string v0, "PKQ"
+
+    const-string v1, "5"
+
+    invoke-static {v0, v1}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
+
     iget-object v4, p1, Lcom/pikafish/xiangqi/UciEngine$Info;->pv:Ljava/lang/String;
 
     if-nez v4, :cond_1

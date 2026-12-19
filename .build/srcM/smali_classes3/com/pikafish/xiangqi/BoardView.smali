@@ -1052,6 +1052,12 @@
 .method private drawHint(Landroid/graphics/Canvas;)V
     .locals 14
 
+    const-string v0, "PKQ"
+
+    const-string v1, "D"
+
+    invoke-static {v0, v1}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
+
     iget-boolean v0, p0, Lcom/pikafish/xiangqi/BoardView;->hintValid:Z
 
     if-eqz v0, :cond_ret
@@ -3625,7 +3631,13 @@
 .end method
 
 .method public setHint(IIIIZ)V
-    .locals 1
+    .locals 3
+
+    const-string v1, "PKQ"
+
+    const-string v2, "S"
+
+    invoke-static {v1, v2}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
 
     const/4 v0, 0x1
 
