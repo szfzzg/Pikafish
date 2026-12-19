@@ -10461,7 +10461,7 @@
 
     iget-object v0, p0, Lcom/pikafish/xiangqi/MainActivity;->board:Lcom/pikafish/xiangqi/Board;
 
-    if-nez v0, :cond_2
+    if-eqz v0, :cond_2
 
     invoke-virtual {v0}, Lcom/pikafish/xiangqi/Board;->fen()Ljava/lang/String;
 
@@ -10486,7 +10486,7 @@
 
     move-result v3
 
-    if-nez v3, :cond_2
+    if-eqz v3, :cond_2
 
     :cond_1
     const/16 v2, 0x72
@@ -10495,7 +10495,7 @@
 
     move-result-object v3
 
-    if-nez v3, :cond_2
+    if-eqz v3, :cond_2
 
     new-instance v4, Lcom/pikafish/xiangqi/HintListener;
 

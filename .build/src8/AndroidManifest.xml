@@ -2,7 +2,7 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android" android:compileSdkVersion="34" android:compileSdkVersionCodename="14" package="com.pikafish.xiangqi" platformBuildVersionCode="34" platformBuildVersionName="14">
     <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE"/>
     <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE"/>
-    <application android:allowBackup="false" android:extractNativeLibs="true" android:icon="@drawable/ic_launcher" android:label="Pikafish 象棋 h11" android:theme="@android:style/Theme.Material.Light.NoActionBar">
+    <application android:allowBackup="false" android:extractNativeLibs="true" android:icon="@drawable/ic_launcher" android:label="Pikafish 象棋 h12" android:theme="@android:style/Theme.Material.Light.NoActionBar">
         <activity android:configChanges="keyboardHidden|orientation|screenSize" android:exported="true" android:name=".MainActivity" android:screenOrientation="portrait">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN"/>

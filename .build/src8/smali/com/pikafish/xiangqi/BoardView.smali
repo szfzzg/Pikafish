@@ -1122,6 +1122,26 @@
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(F)Ljava/lang/StringBuilder;
 
+    const-string v2, " cw="
+
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {p1}, Landroid/graphics/Canvas;->getWidth()I
+
+    move-result v2
+
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    const-string v2, " ch="
+
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {p1}, Landroid/graphics/Canvas;->getHeight()I
+
+    move-result v2
+
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
     invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
     move-result-object v1
@@ -3337,6 +3357,8 @@
 
     invoke-direct {p0, v3}, Lcom/pikafish/xiangqi/BoardView;->drawHint(Landroid/graphics/Canvas;)V
 
+    invoke-direct {p0, v2}, Lcom/pikafish/xiangqi/BoardView;->logHintPixel(Landroid/graphics/Bitmap;)V
+
     new-instance v3, Landroid/graphics/drawable/BitmapDrawable;
 
     invoke-virtual {p0}, Landroid/view/View;->getResources()Landroid/content/res/Resources;
@@ -3354,6 +3376,105 @@
     invoke-static {v3, v4}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
 
     :cond_2
+    return-void
+.end method
+
+.method private logHintPixel(Landroid/graphics/Bitmap;)V
+    .locals 8
+
+    iget v0, p0, Lcom/pikafish/xiangqi/BoardView;->hintC1:I
+
+    invoke-direct {p0, v0}, Lcom/pikafish/xiangqi/BoardView;->sx(I)F
+
+    move-result v1
+
+    iget v0, p0, Lcom/pikafish/xiangqi/BoardView;->hintR1:I
+
+    invoke-direct {p0, v0}, Lcom/pikafish/xiangqi/BoardView;->sy(I)F
+
+    move-result v2
+
+    iget v0, p0, Lcom/pikafish/xiangqi/BoardView;->hintC2:I
+
+    invoke-direct {p0, v0}, Lcom/pikafish/xiangqi/BoardView;->sx(I)F
+
+    move-result v3
+
+    iget v0, p0, Lcom/pikafish/xiangqi/BoardView;->hintR2:I
+
+    invoke-direct {p0, v0}, Lcom/pikafish/xiangqi/BoardView;->sy(I)F
+
+    move-result v4
+
+    new-instance v5, Ljava/lang/StringBuilder;
+
+    invoke-direct {v5}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v0, "P "
+
+    invoke-virtual {v5, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    add-float v0, v1, v3
+
+    const/high16 v6, 0x3f000000    # 0.5f
+
+    mul-float/2addr v0, v6
+
+    float-to-int v0, v0
+
+    add-float v6, v2, v4
+
+    const/high16 v7, 0x3f000000    # 0.5f
+
+    mul-float/2addr v6, v7
+
+    float-to-int v6, v6
+
+    invoke-virtual {v5, v0}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    const-string v7, ","
+
+    invoke-virtual {v5, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v5, v6}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    const-string v7, "=0x"
+
+    invoke-virtual {v5, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {p1, v0, v6}, Landroid/graphics/Bitmap;->getPixel(II)I
+
+    move-result v0
+
+    invoke-static {v0}, Ljava/lang/Integer;->toHexString(I)Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-virtual {v5, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v5}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v0
+
+    const-string v1, "PKQ"
+
+    invoke-static {v1, v0}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
+
+    return-void
+.end method
+
+.method private probeTint(Landroid/graphics/Canvas;)V
+    .locals 2
+
+    iget-boolean v0, p0, Lcom/pikafish/xiangqi/BoardView;->hintValid:Z
+
+    if-eqz v0, :cond_0
+
+    const v1, 0x6622ff22
+
+    invoke-virtual {p1, v1}, Landroid/graphics/Canvas;->drawColor(I)V
+
+    :cond_0
     return-void
 .end method
 
@@ -3407,6 +3528,8 @@
 
     invoke-direct {p0, p1}, Lcom/pikafish/xiangqi/BoardView;->drawHint(Landroid/graphics/Canvas;)V
 
+    invoke-direct {p0, p1}, Lcom/pikafish/xiangqi/BoardView;->probeTint(Landroid/graphics/Canvas;)V
+
     return-void
 
     :cond_0
@@ -3442,6 +3565,8 @@
     invoke-direct {p0, p1}, Lcom/pikafish/xiangqi/BoardView;->drawLegalTargets(Landroid/graphics/Canvas;)V
 
     invoke-direct {p0, p1}, Lcom/pikafish/xiangqi/BoardView;->drawHint(Landroid/graphics/Canvas;)V
+
+    invoke-direct {p0, p1}, Lcom/pikafish/xiangqi/BoardView;->probeTint(Landroid/graphics/Canvas;)V
 
     return-void
 
@@ -3810,7 +3935,7 @@
 
     if-ne v2, v4, :cond_0
 
-    if-ne v3, v5, :cond_1
+    if-eq v3, v5, :cond_1
 
     :cond_0
     iput v2, p0, Lcom/pikafish/xiangqi/BoardView;->hintC1:I
