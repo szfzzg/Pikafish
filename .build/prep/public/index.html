@@ -1,7 +1,7 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pikafish 象棋 · 箭头 h2</title>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pikafish 象棋 · 箭头 h3</title>
 <style>body{margin:0;background:#0f1216;color:#e8ecf1;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}.wrap{max-width:760px;margin:0 auto;padding:40px 20px 60px}h1{font-size:26px;margin:0 0 6px}.sub{color:#8b98a8;font-size:14px;margin-bottom:28px}.card{background:#161c24;border:1px solid #232d3a;border-radius:14px;padding:20px;margin-bottom:18px}a.dl{display:block;text-align:center;background:#1f8f5f;color:#fff;text-decoration:none;padding:16px;border-radius:10px;font-size:17px;font-weight:600}.meta{font-size:13px;color:#8b98a8;margin-top:12px;word-break:break-all}ul{margin:10px 0 0 18px;padding:0;line-height:1.9;font-size:15px}li b{color:#ffcf6b}code{color:#ffcf6b}</style>
-</head><body><div class="wrap"><h1>Pikafish 象棋 · 箭头 h2</h1><div class="sub">每步棋后自动让引擎分析 0.6 秒，箭头随分析结果出现</div>
-<div class="card"><a class="dl" href="download/PikafishXiangqi-hint2.apk">下载 h2（约 21 MB）</a>
-<div class="meta">SHA-256：1072252e64352b1fdd66e60bf9c4fcf15b7e2d291c5b55ad64428a3b24b55ac5</div></div>
-<div class="card"><ul><li>桌面名称应为 <b>Pikafish 象棋 h2</b>（用来确认装的是新包）。</li><li>以前只有点“分析”或电脑思考时引擎才算，所以你走棋时没有提示；这版每走一步都会自动分析当前局面，并把引擎建议画成箭头。</li><li>红方走子为红箭头、黑方为蓝箭头；走子后自动更新。</li><li>日志探针：<code>T</code>=触发了自动分析请求，<code>S</code>=拿到引擎走法，<code>D</code>=实际画了一次箭头。走几步后把 PKQ 日志发我即可定位。</li><li><b>签名与上一版相同，可直接覆盖安装；若提示签名冲突就先卸载。</b></li></ul></div></div></body></html>
+</head><body><div class="wrap"><h1>Pikafish 象棋 · 箭头 h3</h1><div class="sub">修掉绘制前被清空提示的问题，日志带坐标</div>
+<div class="card"><a class="dl" href="download/PikafishXiangqi-hint3.apk">下载 h3（约 21 MB）</a>
+<div class="meta">SHA-256：3f2b6b5169bd050ce7f5a25e91a566b4c4f0452bba14a8c442d2ed123cedeb81</div></div>
+<div class="card"><ul><li>桌面名称应为 <b>Pikafish 象棋 h3</b>。</li><li>上一版日志证明：自动分析已触发（T）、引擎走法已写入提示（S），但没画出来。怀疑是每次棋盘刷新（setState）把提示清掉了，本版不再清空。</li><li>本版 <code>D</code> 日志会带上箭头坐标与格子大小，例如 <code>D 7,2>4,2 c=55.4 l=63.7 t=62.8</code>。</li><li>走几步后把 PKQ 日志发我：有 D 且坐标正常 → 箭头应该已经能看到；若还看不到，坐标数据能直接指出偏到哪里。</li><li><b>签名与上一版相同，可直接覆盖安装。</b></li></ul></div></div></body></html>
