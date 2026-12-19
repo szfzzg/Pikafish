@@ -1064,6 +1064,29 @@
 
     sget-boolean v0, Lcom/pikafish/xiangqi/BoardView;->hintValid:Z
 
+    sget v1, Lcom/pikafish/xiangqi/BoardView;->hintGen:I
+
+    sget v2, Lcom/pikafish/xiangqi/BoardView;->lastDrawGen:I
+
+    if-ne v1, v2, :probe_done
+
+    sput v1, Lcom/pikafish/xiangqi/BoardView;->lastDrawGen:I
+
+    const-string v3, "PKQ"
+
+    if-eqz v0, :probe_zero
+
+    const-string v4, "H1"
+
+    goto :probe_log
+
+    :probe_zero
+    const-string v4, "H0"
+
+    :probe_log
+    invoke-static {v3, v4}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
+
+    :probe_done
     if-eqz v0, :cond_end
 
     sget v0, Lcom/pikafish/xiangqi/BoardView;->hintC1:I
@@ -1143,7 +1166,7 @@
     :goto_color
     invoke-virtual {v8, v0}, Landroid/graphics/Paint;->setColor(I)V
 
-    const/16 v0, 0xdc
+    const/16 v0, 0xff
 
     invoke-virtual {v8, v0}, Landroid/graphics/Paint;->setAlpha(I)V
 
@@ -1253,20 +1276,6 @@
     goto :loop_b
 
     :end_b
-    sget v0, Lcom/pikafish/xiangqi/BoardView;->hintGen:I
-
-    sget v1, Lcom/pikafish/xiangqi/BoardView;->lastDrawGen:I
-
-    if-ne v0, v1, :cond_end
-
-    sput v0, Lcom/pikafish/xiangqi/BoardView;->lastDrawGen:I
-
-    const-string v0, "PKQ"
-
-    const-string v1, "D ok"
-
-    invoke-static {v0, v1}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
-
     :cond_end
     return-void
 .end method

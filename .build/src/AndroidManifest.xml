@@ -13,7 +13,7 @@
     <uses-permission android:name="android.permission.WAKE_LOCK"/>
     <permission android:name="com.pikafish.xiangqi.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" android:protectionLevel="signature"/>
     <uses-permission android:name="com.pikafish.xiangqi.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"/>
-    <application android:allowBackup="false" android:appComponentFactory="androidx.core.app.CoreComponentFactory" android:extractNativeLibs="true" android:icon="@drawable/ic_pikafish" android:label="Pikafish 象棋" android:largeHeap="true" android:name="com.feisha.chesshelper.App" android:supportsRtl="true" android:theme="@style/Theme.ChessHelper" android:usesCleartextTraffic="true">
+    <application android:allowBackup="false" android:appComponentFactory="androidx.core.app.CoreComponentFactory" android:extractNativeLibs="true" android:icon="@drawable/ic_pikafish" android:label="Pikafish 象棋 v54" android:largeHeap="true" android:name="com.feisha.chesshelper.App" android:supportsRtl="true" android:theme="@style/Theme.ChessHelper" android:usesCleartextTraffic="true">
         <activity android:configChanges="keyboardHidden|orientation|screenLayout|screenSize" android:exported="false" android:launchMode="singleTop" android:name="com.feisha.chesshelper.MainActivity" android:screenOrientation="portrait"/>
         <activity android:configChanges="keyboardHidden|orientation|screenSize" android:exported="true" android:name="com.pikafish.xiangqi.MainActivity" android:screenOrientation="portrait" android:theme="@android:style/Theme.Material.Light.NoActionBar">
             <intent-filter>

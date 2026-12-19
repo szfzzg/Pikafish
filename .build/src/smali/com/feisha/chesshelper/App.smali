@@ -259,6 +259,12 @@
     .line 20
     invoke-super {p0}, Landroid/app/Application;->onCreate()V
 
+    const-string v0, "PKQ"
+
+    const-string v1, "BUILD54"
+
+    invoke-static {v0, v1}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
+
     .line 21
     sput-object p0, Lcom/feisha/chesshelper/App;->ctx:Lcom/feisha/chesshelper/App;
 
