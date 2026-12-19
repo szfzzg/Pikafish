@@ -1258,6 +1258,12 @@
 
     add-float v13, v13, v0
 
+    iget v0, p0, Lcom/pikafish/xiangqi/BoardView;->cell:F
+
+    const/high16 v1, 0x3e800000    # 0.25f
+
+    mul-float v4, v0, v1
+
     invoke-virtual {v8}, Landroid/graphics/Bitmap;->getWidth()I
 
     move-result v0
@@ -1265,65 +1271,26 @@
     invoke-virtual {v8}, Landroid/graphics/Bitmap;->getHeight()I
 
     move-result v1
+
+    add-float v2, v4, v4
 
     int-to-float v0, v0
 
-    int-to-float v1, v1
+    div-float v5, v2, v0
 
-    div-float v4, v0, v1
-
-    iget v5, p0, Lcom/pikafish/xiangqi/BoardView;->cell:F
-
-    const/high16 v0, 0x40000000    # 2.0f
-
-    mul-float v0, v5, v0
-
-    const/high16 v1, 0x40800000    # 4.0f
-
-    mul-float v1, v5, v1
-
-    move v5, v6
-
-    cmpg-float v2, v5, v0
-
-    if-gez v2, :cond_3
-
-    cmpg-float v2, v5, v1
-
-    if-lez v2, :cond_4
-
-    move v5, v1
-
-    goto :goto_1
-
-    :cond_3
-    move v5, v0
-
-    :cond_4
-    :goto_1
-    mul-float v4, v5, v4
-
-    const/high16 v0, 0x3f000000    # 0.5f
-
-    mul-float v4, v4, v0
-
-    invoke-virtual {v8}, Landroid/graphics/Bitmap;->getWidth()I
-
-    move-result v0
-
-    invoke-virtual {v8}, Landroid/graphics/Bitmap;->getHeight()I
-
-    move-result v1
-
-    int-to-float v2, v1
-
-    div-float v5, v5, v2
-
-    const/16 v2, 0x7a
+    const/16 v2, 0xaa
 
     int-to-float v2, v2
 
     mul-float v5, v5, v2
+
+    invoke-virtual {v8}, Landroid/graphics/Bitmap;->getWidth()I
+
+    move-result v0
+
+    invoke-virtual {v8}, Landroid/graphics/Bitmap;->getHeight()I
+
+    move-result v1
 
     add-float v9, v9, v11
 
@@ -1339,7 +1306,7 @@
 
     const/4 v3, 0x0
 
-    const/16 v11, 0x7a
+    const/16 v11, 0xaa
 
     invoke-virtual {v2, v3, v3, v0, v11}, Landroid/graphics/Rect;->set(IIII)V
 
