@@ -1197,7 +1197,7 @@
 
     cmpg-float v0, v0, v1
 
-    if-ltz v0, :cond_1
+    if-gez v0, :cond_1
 
     return-void
 
@@ -1222,12 +1222,12 @@
 
     if-ne v1, v2, :cond_2
 
-    const v0, -0x4feff0
+    const v0, -0xc4d0
 
     goto :goto_0
 
     :cond_2
-    const v0, -0xe59192
+    const v0, -0xd68601
 
     :goto_0
     invoke-virtual {v8, v0}, Landroid/graphics/Paint;->setColor(I)V
@@ -3463,21 +3463,6 @@
     return-void
 .end method
 
-.method private probeTint(Landroid/graphics/Canvas;)V
-    .locals 2
-
-    iget-boolean v0, p0, Lcom/pikafish/xiangqi/BoardView;->hintValid:Z
-
-    if-eqz v0, :cond_0
-
-    const v1, 0x6622ff22
-
-    invoke-virtual {p1, v1}, Landroid/graphics/Canvas;->drawColor(I)V
-
-    :cond_0
-    return-void
-.end method
-
 .method public getBoardScale()F
     .locals 2
 
@@ -3528,8 +3513,6 @@
 
     invoke-direct {p0, p1}, Lcom/pikafish/xiangqi/BoardView;->drawHint(Landroid/graphics/Canvas;)V
 
-    invoke-direct {p0, p1}, Lcom/pikafish/xiangqi/BoardView;->probeTint(Landroid/graphics/Canvas;)V
-
     return-void
 
     :cond_0
@@ -3565,8 +3548,6 @@
     invoke-direct {p0, p1}, Lcom/pikafish/xiangqi/BoardView;->drawLegalTargets(Landroid/graphics/Canvas;)V
 
     invoke-direct {p0, p1}, Lcom/pikafish/xiangqi/BoardView;->drawHint(Landroid/graphics/Canvas;)V
-
-    invoke-direct {p0, p1}, Lcom/pikafish/xiangqi/BoardView;->probeTint(Landroid/graphics/Canvas;)V
 
     return-void
 
