@@ -3544,11 +3544,9 @@
 
     invoke-virtual {p0}, Lcom/pikafish/xiangqi/BoardView;->invalidate()V
 
-    new-instance v0, Landroid/graphics/drawable/ColorDrawable;
+    new-instance v0, Lcom/pikafish/xiangqi/HintDrawable;
 
-    const v1, -0xff01
-
-    invoke-direct {v0, v1}, Landroid/graphics/drawable/ColorDrawable;-><init>(I)V
+    invoke-direct {v0, p0}, Lcom/pikafish/xiangqi/HintDrawable;-><init>(Lcom/pikafish/xiangqi/BoardView;)V
 
     invoke-virtual {p0, v0}, Lcom/pikafish/xiangqi/BoardView;->setForeground(Landroid/graphics/drawable/Drawable;)V
 
@@ -3715,24 +3713,6 @@
 
     invoke-virtual {v8, v0}, Landroid/graphics/Paint;->setStyle(Landroid/graphics/Paint$Style;)V
 
-    const v0, -0xff01
-
-    invoke-virtual {v8, v0}, Landroid/graphics/Paint;->setColor(I)V
-
-    const/16 v0, 0xff
-
-    invoke-virtual {v8, v0}, Landroid/graphics/Paint;->setAlpha(I)V
-
-    iget-object v5, p0, Lcom/pikafish/xiangqi/BoardView;->rect:Landroid/graphics/RectF;
-
-    const/high16 v6, 0x41a00000    # 20.0f
-
-    const/high16 v7, 0x437a0000    # 250.0f
-
-    invoke-virtual {v5, v6, v6, v7, v7}, Landroid/graphics/RectF;->set(FFFF)V
-
-    invoke-virtual {p1, v5, v8}, Landroid/graphics/Canvas;->drawRect(Landroid/graphics/RectF;Landroid/graphics/Paint;)V
-
     iget-object v0, p0, Lcom/pikafish/xiangqi/BoardView;->board:Lcom/pikafish/xiangqi/Board;
 
     if-eqz v0, :cond_blue
@@ -3864,5 +3844,14 @@
 
     :end_b
     :cond_end
+    return-void
+.end method
+
+
+.method public drawHintOverlay(Landroid/graphics/Canvas;)V
+    .locals 0
+
+    invoke-direct {p0, p1}, Lcom/pikafish/xiangqi/BoardView;->drawHint(Landroid/graphics/Canvas;)V
+
     return-void
 .end method
