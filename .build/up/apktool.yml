@@ -12,7 +12,7 @@ packageInfo:
   forcedPackageId: 127
   renameManifestPackage: null
 versionInfo:
-  versionCode: 1783
+  versionCode: 1784
   versionName: 1.2
 sharedLibrary: false
 sparseResources: false
