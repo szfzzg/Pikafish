@@ -60,6 +60,8 @@
 
 .field private static lastDrawGen:I
 
+.field private static drawCnt:I
+
 .field private static hintC1:I
 
 .field private static hintC2:I
@@ -1062,6 +1064,23 @@
 .method private drawHint(Landroid/graphics/Canvas;)V
     .locals 14
 
+    sget v0, Lcom/pikafish/xiangqi/BoardView;->drawCnt:I
+
+    add-int/lit8 v1, v0, 0x1
+
+    sput v1, Lcom/pikafish/xiangqi/BoardView;->drawCnt:I
+
+    rem-int/lit8 v1, v0, 0x1e
+
+    if-nez v1, :no_o
+
+    const-string v1, "PKQ"
+
+    const-string v2, "O"
+
+    invoke-static {v1, v2}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
+
+    :no_o
     sget-boolean v0, Lcom/pikafish/xiangqi/BoardView;->hintValid:Z
 
     sget v1, Lcom/pikafish/xiangqi/BoardView;->hintGen:I
@@ -3365,13 +3384,19 @@
 .end method
 
 .method private updateHintBitmap()V
-    .locals 1
+    .locals 2
 
     sget v0, Lcom/pikafish/xiangqi/BoardView;->hintGen:I
 
     add-int/lit8 v0, v0, 0x1
 
     sput v0, Lcom/pikafish/xiangqi/BoardView;->hintGen:I
+
+    const-string v0, "PKQ"
+
+    const-string v1, "U"
+
+    invoke-static {v0, v1}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
 
     return-void
 .end method

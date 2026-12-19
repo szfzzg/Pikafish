@@ -261,7 +261,7 @@
 
     const-string v0, "PKQ"
 
-    const-string v1, "BUILD54"
+    const-string v1, "BUILD55"
 
     invoke-static {v0, v1}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
 
