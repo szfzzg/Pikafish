@@ -1,0 +1,92 @@
+Signature-Version: 1.0
+Created-By: 1.0 (Android)
+SHA-256-Digest-Manifest: 94DsdBBSbKTYa3fpzhvjPOyW5c0jjUrGhvkm3GiV96I=
+X-Android-APK-Signed: 2, 3
+
+Name: AndroidManifest.xml
+SHA-256-Digest: eSJxJfePGHuaV3sH5u1KO/q76cjW0/6Ni+A8vn1TL8k=
+
+Name: assets/capture.wav
+SHA-256-Digest: LVYlut5IpUSy5QCwcCWOpuwZmq3kHFsUTGPjxs8FVOI=
+
+Name: assets/check.wav
+SHA-256-Digest: DSWvI6Fc/KhbojgrUWO/JICWo//dYDtEjAtoBmYf0AU=
+
+Name: assets/hint_blue.png
+SHA-256-Digest: 0L7o24EZHWtk/WHeA0JZkUk98BqQpHKmrX7VVbg4TBI=
+
+Name: assets/hint_red.png
+SHA-256-Digest: IegylK6FJOVpoJzwWk/Bhl5RBUsjf4FO3OgjKYv67r0=
+
+Name: assets/move.wav
+SHA-256-Digest: xOmLvEuG3Wp5c1D7st2CExKRk4LPoovKg9HYMunhMKE=
+
+Name: assets/pikafish.nnue
+SHA-256-Digest: oUaCRUkZBApbY20sUPjuxhD4X5H+cRnj8IzhJDYfBCY=
+
+Name: assets/sel.wav
+SHA-256-Digest: ty6unoUpCy6MD61ZaIcT+NdJc1LNNNkshFiASCmoWAs=
+
+Name: assets/vimg/ba.png
+SHA-256-Digest: mVfaXIMxkQA2KOnLuT/FmJJwjyvFgTDFMlY/RQYygnI=
+
+Name: assets/vimg/back.png
+SHA-256-Digest: 3hnRnHkxGp9ubG1P7XMV43o8Ugy3xx8qe9c/4ZwLSQA=
+
+Name: assets/vimg/bb.png
+SHA-256-Digest: fji2C062s5dZoAOoUeq+DimDg/mYQh3tyIofeZmNoAQ=
+
+Name: assets/vimg/bc.png
+SHA-256-Digest: 3u0iSBKmbbuKaOuqH6T+E9ZWKQoHcWBLQb6pUY0+sFE=
+
+Name: assets/vimg/bk.png
+SHA-256-Digest: 9tRu0gDCqjfHkbsX36Cifxa1mAsy/Fir4Cp00wd00cI=
+
+Name: assets/vimg/bn.png
+SHA-256-Digest: y7Pf6GPGMafRNr9qP4CuJ7hKsPeubQAqcvWql3imCQQ=
+
+Name: assets/vimg/board.png
+SHA-256-Digest: Hi7KBLLlkfEhL0ctU8ZI3RyAwozne0Ox/9tVAqu10DA=
+
+Name: assets/vimg/bp.png
+SHA-256-Digest: rCxBNh0u3QU/UBTZGFMr7YWrxjOuf0zaAim/R3sXDgI=
+
+Name: assets/vimg/br.png
+SHA-256-Digest: mRM/K7TaDY4Jy5Mcc1kDxdjW9MLmRXDLAjkRmzZSRzI=
+
+Name: assets/vimg/ra.png
+SHA-256-Digest: w1vWhEoyTem+OcBCQCiIAgUwS+fe4Bx0jDkMH3cHx+k=
+
+Name: assets/vimg/rb.png
+SHA-256-Digest: lNscNAEp8jYrq1neSCq0S25KMTH787QjZ0BQRTZTjSE=
+
+Name: assets/vimg/rc.png
+SHA-256-Digest: jfG6LnlR5tMPIEDStBsxt4FaF9VExMpuWV3hgu3CaB4=
+
+Name: assets/vimg/rk.png
+SHA-256-Digest: l8BXJxRAMPnpKlsLW4UXG5Lqos/Mdh9ZDF5NNWq1lsU=
+
+Name: assets/vimg/rn.png
+SHA-256-Digest: VYw30Ncu6BUisb8G0f8xxbzDH4odx+NgWNbYtMqaOW8=
+
+Name: assets/vimg/rp.png
+SHA-256-Digest: dywxVJyiBjnc4tYZZUTcI03ceJMqwI0Zo7xQGoHR6vo=
+
+Name: assets/vimg/rr.png
+SHA-256-Digest: XSR176qq2DT5uNlgi2fjW1kY0AZGVDuDs3+lGdT6F9s=
+
+Name: classes.dex
+SHA-256-Digest: mAnCTm1g4FB0VPGsXvR2WVfTpLM1FzoQFOzICZcvNCA=
+
+Name: lib/arm64-v8a/libpikafish.so
+SHA-256-Digest: wJVwCFdSS5ECfWfYP/cPT5x4D5E9fLOSdyLHN5Bc/tM=
+
+Name: res/drawable/ic_launcher.png
+SHA-256-Digest: Gji/CvnHwBh/bo/X3yq+5Gw/GrGslBjDSd9XN2Hcra8=
+
+Name: res/raw/move_sound.wav
+SHA-256-Digest: gb12wiZivvuCIZSLaGWy9cfhyUYTnCRanBXJku1cOzs=
+
+Name: resources.arsc
+SHA-256-Digest: oyB+N4a8+VaF6vafA2aOUweiz9XOWoRL5B0i8WKu9oU=
+
