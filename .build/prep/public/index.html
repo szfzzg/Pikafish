@@ -1,9 +1,7 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pikafish 象棋 · h9</title>
-<style>body{margin:0;background:#0f1216;color:#e8ecf1;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}.wrap{max-width:760px;margin:0 auto;padding:40px 20px 60px}h1{font-size:26px;margin:0 0 6px}.sub{color:#8b98a8;font-size:14px;margin-bottom:28px}.card{background:#161c24;border:1px solid #232d3a;border-radius:14px;padding:20px;margin-bottom:18px}a.dl{display:block;text-align:center;background:#1f8f5f;color:#fff;text-decoration:none;padding:16px;border-radius:10px;font-size:17px;font-weight:600}a.dl.gray{background:#2a3542}.meta{font-size:13px;color:#8b98a8;margin-top:12px;word-break:break-all}ul{margin:10px 0 0 18px;padding:0;line-height:1.9;font-size:15px}li b{color:#ffcf6b}code{color:#ffcf6b}</style>
-</head><body><div class="wrap"><h1>Pikafish 象棋 · h9</h1><div class="sub">修掉走子崩溃；箭头仍画在已验证可见的前景层</div>
-<div class="card"><a class="dl" href="download/PikafishXiangqi-hint9.apk">下载 h9（约 21 MB）</a>
-<div class="meta">SHA-256：cefe288079c99308d33760d76ffd01f0aff98675fe479fa17ab83db8a47719e3</div></div>
-<div class="card"><ul><li>桌面名称应为 <b>Pikafish 象棋 h9</b>。</li><li><b>崩溃修复</b>：之前每走一步会主动去启动引擎，官方包的引擎管理不允许，导致闪退。本版不再主动启动引擎，只在引擎本来就在算的时候取结果。</li><li>箭头仍画在 h5 粉色蒙层验证过的前景层；只有电脑思考或点“分析”时引擎才算，这时才显示箭头。</li><li><b>签名变了，需要先卸载 h8 再安装。</b></li></ul></div>
-<div class="card"><h2 style="font-size:16px;margin:0 0 10px">备用</h2><a class="dl gray" href="download/PikafishXiangqi-hint8.apk">h8（会崩溃，仅留档）</a></div>
-</div></body></html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pikafish 象棋 · h10</title>
+<style>body{margin:0;background:#0f1216;color:#e8ecf1;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}.wrap{max-width:760px;margin:0 auto;padding:40px 20px 60px}h1{font-size:26px;margin:0 0 6px}.sub{color:#8b98a8;font-size:14px;margin-bottom:28px}.card{background:#161c24;border:1px solid #232d3a;border-radius:14px;padding:20px;margin-bottom:18px}a.dl{display:block;text-align:center;background:#1f8f5f;color:#fff;text-decoration:none;padding:16px;border-radius:10px;font-size:17px;font-weight:600}.meta{font-size:13px;color:#8b98a8;margin-top:12px;word-break:break-all}ul{margin:10px 0 0 18px;padding:0;line-height:1.9;font-size:15px}li b{color:#ffcf6b}code{color:#ffcf6b}</style>
+</head><body><div class="wrap"><h1>Pikafish 象棋 · h10</h1><div class="sub">崩溃真正原因已修复：寄存器越界，把 this 覆盖了</div>
+<div class="card"><a class="dl" href="download/PikafishXiangqi-hint10.apk">下载 h10（约 21 MB）</a>
+<div class="meta">SHA-256：400bfa1f972eab5415ca2d4967967ea2c82ac164145edc453612e85262b26294</div></div>
+<div class="card"><ul><li>桌面名称应为 <b>Pikafish 象棋 h10</b>。</li><li>h7/h8/h9 走子闪退的真正原因：我写的绘制类里日志占用了 <code>v1</code>，但方法只声明了 <code>.locals 1</code>（此时 v1 就是 this），把 this 覆盖成字符串后再访问字段 → 崩溃。本版已修正。</li><li>箭头仍画在 h5 粉色蒙层验证过的前景层；电脑思考或点“分析”时显示。</li><li>请走一步 → 让电脑思考 → 看是否出现箭头；若仍看不到，把 PKQ 日志发我（这次不会崩，能看到 G/S/D）。</li><li><b>签名与 h9 相同，可直接覆盖安装。</b></li></ul></div></div></body></html>

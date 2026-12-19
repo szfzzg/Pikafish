@@ -21,13 +21,13 @@
 
 # virtual methods
 .method public draw(Landroid/graphics/Canvas;)V
-    .locals 1
+    .locals 2
 
     const-string v0, "PKQ"
 
-    const-string p0, "G"
+    const-string v1, "G"
 
-    invoke-static {v0, p0}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
+    invoke-static {v0, v1}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
 
     iget-object v0, p0, Lcom/pikafish/xiangqi/HintDrawable;->view:Lcom/pikafish/xiangqi/BoardView;
 
