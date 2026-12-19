@@ -1,7 +1,15 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pikafish 象棋 · v55</title>
-<style>body{margin:0;background:#0f1216;color:#e8ecf1;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}.wrap{max-width:760px;margin:0 auto;padding:40px 20px 60px}h1{font-size:26px;margin:0 0 6px}.sub{color:#8b98a8;font-size:14px;margin-bottom:28px}.card{background:#161c24;border:1px solid #232d3a;border-radius:14px;padding:20px;margin-bottom:18px}a.dl{display:block;text-align:center;background:#1f8f5f;color:#fff;text-decoration:none;padding:16px;border-radius:10px;font-size:17px;font-weight:600}.meta{font-size:13px;color:#8b98a8;margin-top:12px;word-break:break-all}ul{margin:10px 0 0 18px;padding:0;line-height:1.9;font-size:15px}li b{color:#ffcf6b}code{color:#ffcf6b}</style>
-</head><body><div class="wrap"><h1>Pikafish 象棋 · v55</h1><div class="sub">全链路探针版：O=重绘在跑，U=提示已写入，H1=绘制时有提示</div>
-<div class="card"><a class="dl" href="download/PikafishXiangqi-Online-v55.apk">下载 v55（约 75 MB）</a>
-<div class="meta">SHA-256：2fda8c506ed6cad9f82bbadae20d530d0b34344c11db7e664f0cf58eb8966839</div></div>
-<div class="card"><ul><li>桌面名称应为 <b>Pikafish 象棋 v55</b>，启动日志为 <b>BUILD55</b>。</li><li><b>O</b>：每 30 次重绘打一次，用来确认棋盘是否还在重绘；</li><li><b>U</b>：提示写入后打一次，用来确认提示状态在变化；</li><li><b>H1 / H0</b>：提示变化后的那次重绘里，提示有效（H1）还是无效（H0）；</li><li><b>M</b>：写入的提示坐标。</li><li>请走几步棋后把 PKQ 日志完整发来（留十几秒），这四项就能定位到底是“没重绘”“没写入”还是“写入后又被清掉”。</li><li><b>签名已变，安装前请先卸载旧版。</b></li></ul></div></div></body></html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pikafish 象棋 · 纯净版箭头测试</title>
+<style>body{margin:0;background:#0f1216;color:#e8ecf1;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}.wrap{max-width:760px;margin:0 auto;padding:40px 20px 60px}h1{font-size:26px;margin:0 0 6px}.sub{color:#8b98a8;font-size:14px;margin-bottom:28px}.card{background:#161c24;border:1px solid #232d3a;border-radius:14px;padding:20px;margin-bottom:18px}a.dl{display:block;text-align:center;background:#1f8f5f;color:#fff;text-decoration:none;padding:16px;border-radius:10px;font-size:17px;font-weight:600}a.dl.gray{background:#2a3542}.meta{font-size:13px;color:#8b98a8;margin-top:12px;word-break:break-all}ul{margin:10px 0 0 18px;padding:0;line-height:1.9;font-size:15px}li b{color:#ffcf6b}code{color:#ffcf6b}.tag{display:inline-block;font-size:12px;background:#1f8f5f;color:#fff;padding:2px 8px;border-radius:6px;margin-left:8px;vertical-align:middle}</style>
+</head><body><div class="wrap"><h1>Pikafish 象棋 · 纯净版箭头测试</h1><div class="sub">先用干净的 Pikafish 1.2 验证箭头，再谈合并小飞鲨</div>
+
+<div class="card"><h2 style="font-size:18px;margin:0 0 12px">① 纯净版 1.2 + 箭头<span class="tag">先试这个</span></h2>
+<a class="dl" href="download/PikafishXiangqi-Pure-v12-hint.apk">下载纯净版箭头包（约 18 MB）</a>
+<div class="meta">SHA-256：be2dd01e5b71fdb6201bc17743845d658a641578a33184f24009a904bed22189</div>
+<ul><li>就是官方 Pikafish 象棋 1.2，没动别的，只在棋盘绘制里加了提示箭头。</li><li>引擎思考或点“分析”时，显示引擎建议的走法；红方走子为红箭头，黑方为蓝箭头。</li><li>走子后箭头自动清除，不会残留。</li><li><b>包名与现有 App 相同，安装前必须先卸载现在的版本。</b></li></ul></div>
+
+<div class="card"><h2 style="font-size:18px;margin:0 0 12px">② 小飞鲨合并版 v55（探针版）</h2>
+<a class="dl gray" href="download/PikafishXiangqi-Online-v55.apk">下载 v55（约 75 MB）</a>
+<div class="meta">SHA-256：2fda8c506ed6cad9f82bbadae20d530d0b34344c11db7e664f0cf58eb8966839</div>
+<ul><li>带 O/U/H 探针，用来定位合并版里箭头为什么画不出来；桌面名应为「Pikafish 象棋 v55」。</li></ul></div>
+</div></body></html>

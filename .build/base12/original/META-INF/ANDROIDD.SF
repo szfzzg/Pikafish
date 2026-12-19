@@ -1,0 +1,26 @@
+Signature-Version: 1.0
+Created-By: 1.0 (Android)
+SHA-256-Digest-Manifest: 5fMjeAwTeTu4Cj7MnDUymetMifzsQf4gw4XoIULQd74=
+X-Android-APK-Signed: 2, 3
+
+Name: AndroidManifest.xml
+SHA-256-Digest: MtIDHddW5YVraUP8MiFd2degQGN1+5DGJVUID8K+jbQ=
+
+Name: assets/pikafish.nnue
+SHA-256-Digest: oUaCRUkZBApbY20sUPjuxhD4X5H+cRnj8IzhJDYfBCY=
+
+Name: classes.dex
+SHA-256-Digest: f12Hk9X7SIE2e1rtHvWIC/0zOW9/BDoM/rYeGuNv/Yw=
+
+Name: lib/arm64-v8a/libpikafish.so
+SHA-256-Digest: wJVwCFdSS5ECfWfYP/cPT5x4D5E9fLOSdyLHN5Bc/tM=
+
+Name: res/drawable/ic_launcher.png
+SHA-256-Digest: Gji/CvnHwBh/bo/X3yq+5Gw/GrGslBjDSd9XN2Hcra8=
+
+Name: res/raw/move_sound.wav
+SHA-256-Digest: gb12wiZivvuCIZSLaGWy9cfhyUYTnCRanBXJku1cOzs=
+
+Name: resources.arsc
+SHA-256-Digest: SxyWYVYDlK453cS6mpcToDbyD4UNzB91xLpHhB0GpFE=
+
