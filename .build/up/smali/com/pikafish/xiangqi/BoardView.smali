@@ -3544,6 +3544,20 @@
 
     invoke-virtual {p0}, Lcom/pikafish/xiangqi/BoardView;->invalidate()V
 
+    new-instance v0, Landroid/graphics/drawable/ColorDrawable;
+
+    const v1, -0xff01
+
+    invoke-direct {v0, v1}, Landroid/graphics/drawable/ColorDrawable;-><init>(I)V
+
+    invoke-virtual {p0, v0}, Lcom/pikafish/xiangqi/BoardView;->setForeground(Landroid/graphics/drawable/Drawable;)V
+
+    const-string v0, "PKQ"
+
+    const-string v1, "F"
+
+    invoke-static {v0, v1}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
+
     const-string v0, "PKQ"
 
     const-string v1, "S"
