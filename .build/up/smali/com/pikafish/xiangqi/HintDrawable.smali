@@ -29,15 +29,9 @@
 
     invoke-static {v0, v1}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
 
-    new-instance v0, Landroid/graphics/Paint;
+    const v1, 0x5500ff00
 
-    invoke-direct {v0}, Landroid/graphics/Paint;-><init>()V
-
-    const v1, -0xff0100
-
-    invoke-virtual {v0, v1}, Landroid/graphics/Paint;->setColor(I)V
-
-    invoke-virtual {p1, v0}, Landroid/graphics/Canvas;->drawColor(Landroid/graphics/Paint;)V
+    invoke-virtual {p1, v1}, Landroid/graphics/Canvas;->drawColor(I)V
 
     iget-object v0, p0, Lcom/pikafish/xiangqi/HintDrawable;->view:Lcom/pikafish/xiangqi/BoardView;
 
