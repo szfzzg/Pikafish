@@ -1,7 +1,7 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pikafish 象棋 · h6 前景箭头</title>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pikafish 象棋 · h7 前景探针</title>
 <style>body{margin:0;background:#0f1216;color:#e8ecf1;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}.wrap{max-width:760px;margin:0 auto;padding:40px 20px 60px}h1{font-size:26px;margin:0 0 6px}.sub{color:#8b98a8;font-size:14px;margin-bottom:28px}.card{background:#161c24;border:1px solid #232d3a;border-radius:14px;padding:20px;margin-bottom:18px}a.dl{display:block;text-align:center;background:#1f8f5f;color:#fff;text-decoration:none;padding:16px;border-radius:10px;font-size:17px;font-weight:600}.meta{font-size:13px;color:#8b98a8;margin-top:12px;word-break:break-all}ul{margin:10px 0 0 18px;padding:0;line-height:1.9;font-size:15px}li b{color:#ffcf6b}code{color:#ffcf6b}</style>
-</head><body><div class="wrap"><h1>Pikafish 象棋 · h6</h1><div class="sub">箭头改画到前景层（就是刚才粉色蒙层所在的那一层）</div>
-<div class="card"><a class="dl" href="download/PikafishXiangqi-hint6.apk">下载 h6（约 21 MB）</a>
-<div class="meta">SHA-256：a04ebcfaddcc24bc3ad08fd626b1ede89e0410fa01eec130a40e28b2c5f98442</div></div>
-<div class="card"><ul><li>桌面名称应为 <b>Pikafish 象棋 h6</b>。</li><li>粉色测试的结论：这个控件就是屏幕上的棋盘，系统前景层能正常显示，但普通绘制层的内容显示不出来。所以这版把箭头直接画进<b>前景层</b>，绕开那个显示不出来的画布。</li><li>走一步棋后，应在棋盘上看到矛形箭头（红方红、黑方蓝），不再有粉色蒙层。</li><li><b>签名相同，可直接覆盖安装。</b></li></ul></div></div></body></html>
+</head><body><div class="wrap"><h1>Pikafish 象棋 · h7 前景探针</h1><div class="sub">只问：走一步后棋盘有没有整片变绿</div>
+<div class="card"><a class="dl" href="download/PikafishXiangqi-hint7.apk">下载 h7（约 21 MB）</a>
+<div class="meta">SHA-256：930db25a21a33b528984cc842a4a8d0719e94e345ad05188ac8571cee7566b95</div></div>
+<div class="card"><ul><li>桌面名称应为 <b>Pikafish 象棋 h7</b>。日志会有 <code>G</code>（前景绘制被调用）。</li><li>h6 的日志证明前景层设置成功（F×87）、箭头代码执行（D×60）且无异常，但看不到箭头。所以这版让前景层直接<b>把整块画布染成绿色</b>，不经过箭头那段代码。</li><li><b>走一步后整片变绿</b> = 前景层绘制确实生效，问题只剩箭头绘制细节，我马上修；</li><li><b>没变绿</b> = 自定义前景层没被系统绘制，我改用叠加 View 方案，不再在这条路上耗。</li><li><b>签名相同，可直接覆盖安装。</b></li></ul></div></div></body></html>
