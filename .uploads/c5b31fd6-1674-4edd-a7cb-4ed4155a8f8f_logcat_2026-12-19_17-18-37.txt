@@ -1,0 +1,411 @@
+[2026-12-19 17:17:41.838 Uid(value=11841):22767:22767 E/ikafish.xiangq]
+Not starting debugger since process cannot load the jdwp agent.
+
+[2026-12-19 17:17:41.884 Uid(value=11841):22767:22767 I/Perf]
+Connecting to perf service.
+
+[2026-12-19 17:17:41.892 Uid(value=11841):22767:22767 I/FeatureParser]
+can't find sirius.xml in assets/device_features/,it may be in /system/etc/device_features
+
+[2026-12-19 17:17:41.879 Uid(value=11841):22767:22767 W/ikafish.xiangqi]
+type=1400 audit(0.0:1647410): avc: denied { read } for name="u:object_r:vendor_displayfeature_prop:s0" dev="tmpfs" ino=19808 scontext=u:r:untrusted_app_27:s0:c49,c263,c512,c768 tcontext=u:object_r:vendor_displayfeature_prop:s0 tclass=file permissive=0
+
+[2026-12-19 17:17:41.894 Uid(value=11841):22767:22767 E/libc]
+Access denied finding property "ro.vendor.df.effect.conflict"
+
+[2026-12-19 17:17:41.897 Uid(value=11841):22767:22789 E/Perf]
+Fail to get file list com.pikafish.xiangqi
+
+[2026-12-19 17:17:41.897 Uid(value=11841):22767:22789 E/Perf]
+getFolderSize() : Exception_1 = java.lang.NullPointerException: Attempt to get length of null array
+
+[2026-12-19 17:17:41.898 Uid(value=11841):22767:22789 E/Perf]
+Fail to get file list oat
+
+[2026-12-19 17:17:41.898 Uid(value=11841):22767:22789 E/Perf]
+getFolderSize() : Exception_1 = java.lang.NullPointerException: Attempt to get length of null array
+
+[2026-12-19 17:17:41.924 Uid(value=11841):22767:22767 D/ForceDarkHelper]
+updateByCheckExcludeList: pkg: com.pikafish.xiangqi activity: com.pikafish.xiangqi.MainActivity@23b621a
+
+[2026-12-19 17:17:41.919 Uid(value=11841):22767:22767 W/Binder:intercep]
+type=1400 audit(0.0:1647411): avc: denied { getattr } for path="/data/data/com.miui.contentcatcher" dev="mmcblk0p81" ino=147499 scontext=u:r:untrusted_app_27:s0:c49,c263,c512,c768 tcontext=u:object_r:system_app_data_file:s0 tclass=dir permissive=0
+
+[2026-12-19 17:17:41.947 Uid(value=11841):22767:22767 D/ForceDarkHelper]
+updateByCheckExcludeList: pkg: com.pikafish.xiangqi activity: com.pikafish.xiangqi.MainActivity@23b621a
+
+[2026-12-19 17:17:41.947 Uid(value=11841):22767:22767 D/ForceDarkHelper]
+updateByCheckExcludeList: pkg: com.pikafish.xiangqi activity: com.pikafish.xiangqi.MainActivity@23b621a
+
+[2026-12-19 17:17:41.947 Uid(value=11841):22767:22794 D/ViewContentFactory]
+initViewContentFetcherClass
+
+[2026-12-19 17:17:41.947 Uid(value=11841):22767:22794 D/ViewContentFactory]
+getInterceptorPackageInfo
+
+[2026-12-19 17:17:41.948 Uid(value=11841):22767:22794 D/ViewContentFactory]
+getInitialApplication took 0ms
+
+[2026-12-19 17:17:41.948 Uid(value=11841):22767:22794 D/ViewContentFactory]
+packageInfo.packageName: com.miui.catcherpatch
+
+[2026-12-19 17:17:41.948 Uid(value=11841):22767:22767 D/ForceDarkHelper]
+updateByCheckExcludeList: pkg: com.pikafish.xiangqi activity: com.pikafish.xiangqi.MainActivity@23b621a
+
+[2026-12-19 17:17:41.948 Uid(value=11841):22767:22767 I/chatty]
+uid=11841(com.pikafish.xiangqi) identical 1 line
+
+[2026-12-19 17:17:41.949 Uid(value=11841):22767:22767 D/ForceDarkHelper]
+updateByCheckExcludeList: pkg: com.pikafish.xiangqi activity: com.pikafish.xiangqi.MainActivity@23b621a
+
+[2026-12-19 17:17:41.949 Uid(value=11841):22767:22767 D/ForceDarkHelper]
+updateByCheckExcludeList: pkg: com.pikafish.xiangqi activity: com.pikafish.xiangqi.MainActivity@23b621a
+
+[2026-12-19 17:17:41.950 Uid(value=11841):22767:22767 I/chatty]
+uid=11841(com.pikafish.xiangqi) identical 5 lines
+
+[2026-12-19 17:17:41.955 Uid(value=11841):22767:22767 D/ForceDarkHelper]
+updateByCheckExcludeList: pkg: com.pikafish.xiangqi activity: com.pikafish.xiangqi.MainActivity@23b621a
+
+[2026-12-19 17:17:41.955 Uid(value=11841):22767:22794 D/ViewContentFactory]
+initViewContentFetcherClass took 8ms
+
+[2026-12-19 17:17:41.955 Uid(value=11841):22767:22794 I/ContentCatcher]
+ViewContentFetcher : ViewContentFetcher
+
+[2026-12-19 17:17:41.955 Uid(value=11841):22767:22794 D/ViewContentFactory]
+createInterceptor took 8ms
+
+[2026-12-19 17:17:41.956 Uid(value=11841):22767:22767 D/ForceDarkHelper]
+updateByCheckExcludeList: pkg: com.pikafish.xiangqi activity: com.pikafish.xiangqi.MainActivity@23b621a
+
+[2026-12-19 17:17:41.963 Uid(value=11841):22767:22767 I/chatty]
+uid=11841(com.pikafish.xiangqi) identical 6 lines
+
+[2026-12-19 17:17:41.964 Uid(value=11841):22767:22767 D/ForceDarkHelper]
+updateByCheckExcludeList: pkg: com.pikafish.xiangqi activity: com.pikafish.xiangqi.MainActivity@23b621a
+
+[2026-12-19 17:17:41.969 Uid(value=11841):22767:22767 D/ForceDarkHelper]
+updateByCheckExcludeList: pkg: com.pikafish.xiangqi activity: com.pikafish.xiangqi.MainActivity@23b621a
+
+[2026-12-19 17:17:41.979 Uid(value=11841):22767:22767 I/chatty]
+uid=11841(com.pikafish.xiangqi) identical 9 lines
+
+[2026-12-19 17:17:41.979 Uid(value=11841):22767:22767 D/ForceDarkHelper]
+updateByCheckExcludeList: pkg: com.pikafish.xiangqi activity: com.pikafish.xiangqi.MainActivity@23b621a
+
+[2026-12-19 17:17:41.983 Uid(value=11841):22767:22767 D/ForceDarkHelper]
+updateByCheckExcludeList: pkg: com.pikafish.xiangqi activity: com.pikafish.xiangqi.MainActivity@23b621a
+
+[2026-12-19 17:17:41.984 Uid(value=11841):22767:22767 D/ForceDarkHelper]
+updateByCheckExcludeList: pkg: com.pikafish.xiangqi activity: com.pikafish.xiangqi.MainActivity@23b621a
+
+[2026-12-19 17:17:41.995 Uid(value=11841):22767:22799 I/OMXClient]
+IOmx service obtained
+
+[2026-12-19 17:17:42.001 Uid(value=11841):22767:22799 W/ExtendedACodec]
+Failed to get extension for extradata parameter
+
+[2026-12-19 17:17:42.072 Uid(value=11841):22767:22767 D/ForceDarkHelper]
+updateByCheckExcludeList: pkg: com.pikafish.xiangqi activity: com.pikafish.xiangqi.MainActivity@23b621a
+
+[2026-12-19 17:17:42.089 Uid(value=11841):22767:22791 I/AdrenoGLES]
+QUALCOMM build                   : 6cb3eb2, I8fa107637b
+Build Date                       : 09/14/20
+OpenGL ES Shader Compiler Version: EV031.27.05.01
+Local Branch                     : 
+Remote Branch                    : refs/tags/AU_LINUX_ANDROID_LA.UM.8.8.R1.10.00.00.545.051
+Remote Branch                    : NONE
+Reconstruct Branch               : NOTHING
+
+[2026-12-19 17:17:42.089 Uid(value=11841):22767:22791 I/AdrenoGLES]
+Build Config                     : S P 8.0.11 AArch64
+
+[2026-12-19 17:17:42.091 Uid(value=11841):22767:22791 I/AdrenoGLES]
+PFP: 0x016ee187, ME: 0x00000000
+
+[2026-12-19 17:17:42.093 Uid(value=11841):22767:22791 W/AdrenoUtils]
+<ReadGpuID_from_sysfs:198>: Failed to open /sys/class/kgsl/kgsl-3d0/gpu_model
+
+[2026-12-19 17:17:42.093 Uid(value=11841):22767:22791 W/AdrenoUtils]
+<ReadGpuID:222>: Failed to read chip ID from gpu_model. Fallback to use the GSL path
+
+[2026-12-19 17:17:42.141 Uid(value=11841):22767:22791 W/Gralloc3]
+mapper 3.x is not supported
+
+[2026-12-19 17:17:42.170 Uid(value=11841):22767:22791 E/LB]
+fail to open file: No such file or directory
+
+[2026-12-19 17:17:42.177 Uid(value=11841):22767:22767 D/ForceDarkHelper]
+updateByCheckExcludeList: pkg: com.pikafish.xiangqi activity: com.pikafish.xiangqi.MainActivity@23b621a
+
+[2026-12-19 17:17:43.437 Uid(value=11841):22767:22767 W/MediaPlayer]
+Use of stream types is deprecated for operations other than volume control
+
+[2026-12-19 17:17:43.437 Uid(value=11841):22767:22767 W/MediaPlayer]
+See the documentation of setAudioStreamType() for what to use instead with android.media.AudioAttributes to qualify your playback use case
+
+[2026-12-19 17:17:43.967 Uid(value=11841):22767:22767 V/MediaPlayer]
+resetDrmState:  mDrmInfo=null mDrmProvisioningThread=null mPrepareDrmInProgress=false mActiveDrmScheme=false
+
+[2026-12-19 17:17:43.967 Uid(value=11841):22767:22767 V/MediaPlayer]
+cleanDrmObj: mDrmObj=null mDrmSessionId=null
+
+[2026-12-19 17:17:43.993 Uid(value=11841):22767:22767 W/MediaPlayer]
+Use of stream types is deprecated for operations other than volume control
+
+[2026-12-19 17:17:43.993 Uid(value=11841):22767:22767 W/MediaPlayer]
+See the documentation of setAudioStreamType() for what to use instead with android.media.AudioAttributes to qualify your playback use case
+
+[2026-12-19 17:17:46.069 Uid(value=11841):22767:22767 V/MediaPlayer]
+resetDrmState:  mDrmInfo=null mDrmProvisioningThread=null mPrepareDrmInProgress=false mActiveDrmScheme=false
+
+[2026-12-19 17:17:46.069 Uid(value=11841):22767:22767 V/MediaPlayer]
+cleanDrmObj: mDrmObj=null mDrmSessionId=null
+
+[2026-12-19 17:17:46.098 Uid(value=11841):22767:22767 W/MediaPlayer]
+Use of stream types is deprecated for operations other than volume control
+
+[2026-12-19 17:17:46.098 Uid(value=11841):22767:22767 W/MediaPlayer]
+See the documentation of setAudioStreamType() for what to use instead with android.media.AudioAttributes to qualify your playback use case
+
+[2026-12-19 17:17:46.884 Uid(value=11841):22767:22767 V/MediaPlayer]
+resetDrmState:  mDrmInfo=null mDrmProvisioningThread=null mPrepareDrmInProgress=false mActiveDrmScheme=false
+
+[2026-12-19 17:17:46.884 Uid(value=11841):22767:22767 V/MediaPlayer]
+cleanDrmObj: mDrmObj=null mDrmSessionId=null
+
+[2026-12-19 17:17:46.909 Uid(value=11841):22767:22767 W/MediaPlayer]
+Use of stream types is deprecated for operations other than volume control
+
+[2026-12-19 17:17:46.909 Uid(value=11841):22767:22767 W/MediaPlayer]
+See the documentation of setAudioStreamType() for what to use instead with android.media.AudioAttributes to qualify your playback use case
+
+[2026-12-19 17:17:47.279 Uid(value=11841):22767:22767 V/MediaPlayer]
+resetDrmState:  mDrmInfo=null mDrmProvisioningThread=null mPrepareDrmInProgress=false mActiveDrmScheme=false
+
+[2026-12-19 17:17:47.279 Uid(value=11841):22767:22767 V/MediaPlayer]
+cleanDrmObj: mDrmObj=null mDrmSessionId=null
+
+[2026-12-19 17:17:47.310 Uid(value=11841):22767:22767 W/MediaPlayer]
+Use of stream types is deprecated for operations other than volume control
+
+[2026-12-19 17:17:47.310 Uid(value=11841):22767:22767 W/MediaPlayer]
+See the documentation of setAudioStreamType() for what to use instead with android.media.AudioAttributes to qualify your playback use case
+
+[2026-12-19 17:17:49.355 Uid(value=11841):22767:22767 V/MediaPlayer]
+resetDrmState:  mDrmInfo=null mDrmProvisioningThread=null mPrepareDrmInProgress=false mActiveDrmScheme=false
+
+[2026-12-19 17:17:49.355 Uid(value=11841):22767:22767 V/MediaPlayer]
+cleanDrmObj: mDrmObj=null mDrmSessionId=null
+
+[2026-12-19 17:17:49.387 Uid(value=11841):22767:22767 W/MediaPlayer]
+Use of stream types is deprecated for operations other than volume control
+
+[2026-12-19 17:17:49.387 Uid(value=11841):22767:22767 W/MediaPlayer]
+See the documentation of setAudioStreamType() for what to use instead with android.media.AudioAttributes to qualify your playback use case
+
+[2026-12-19 17:17:50.385 Uid(value=11841):22767:22767 V/MediaPlayer]
+resetDrmState:  mDrmInfo=null mDrmProvisioningThread=null mPrepareDrmInProgress=false mActiveDrmScheme=false
+
+[2026-12-19 17:17:50.386 Uid(value=11841):22767:22767 V/MediaPlayer]
+cleanDrmObj: mDrmObj=null mDrmSessionId=null
+
+[2026-12-19 17:17:50.418 Uid(value=11841):22767:22767 W/MediaPlayer]
+Use of stream types is deprecated for operations other than volume control
+
+[2026-12-19 17:17:50.418 Uid(value=11841):22767:22767 W/MediaPlayer]
+See the documentation of setAudioStreamType() for what to use instead with android.media.AudioAttributes to qualify your playback use case
+
+[2026-12-19 17:17:50.817 Uid(value=11841):22767:22767 V/MediaPlayer]
+resetDrmState:  mDrmInfo=null mDrmProvisioningThread=null mPrepareDrmInProgress=false mActiveDrmScheme=false
+
+[2026-12-19 17:17:50.817 Uid(value=11841):22767:22767 V/MediaPlayer]
+cleanDrmObj: mDrmObj=null mDrmSessionId=null
+
+[2026-12-19 17:17:50.840 Uid(value=11841):22767:22767 W/MediaPlayer]
+Use of stream types is deprecated for operations other than volume control
+
+[2026-12-19 17:17:50.840 Uid(value=11841):22767:22767 W/MediaPlayer]
+See the documentation of setAudioStreamType() for what to use instead with android.media.AudioAttributes to qualify your playback use case
+
+[2026-12-19 17:17:52.889 Uid(value=11841):22767:22767 V/MediaPlayer]
+resetDrmState:  mDrmInfo=null mDrmProvisioningThread=null mPrepareDrmInProgress=false mActiveDrmScheme=false
+
+[2026-12-19 17:17:52.889 Uid(value=11841):22767:22767 V/MediaPlayer]
+cleanDrmObj: mDrmObj=null mDrmSessionId=null
+
+[2026-12-19 17:17:52.926 Uid(value=11841):22767:22767 W/MediaPlayer]
+Use of stream types is deprecated for operations other than volume control
+
+[2026-12-19 17:17:52.926 Uid(value=11841):22767:22767 W/MediaPlayer]
+See the documentation of setAudioStreamType() for what to use instead with android.media.AudioAttributes to qualify your playback use case
+
+[2026-12-19 17:17:54.032 Uid(value=11841):22767:22767 V/MediaPlayer]
+resetDrmState:  mDrmInfo=null mDrmProvisioningThread=null mPrepareDrmInProgress=false mActiveDrmScheme=false
+
+[2026-12-19 17:17:54.032 Uid(value=11841):22767:22767 V/MediaPlayer]
+cleanDrmObj: mDrmObj=null mDrmSessionId=null
+
+[2026-12-19 17:17:54.059 Uid(value=11841):22767:22767 W/MediaPlayer]
+Use of stream types is deprecated for operations other than volume control
+
+[2026-12-19 17:17:54.059 Uid(value=11841):22767:22767 W/MediaPlayer]
+See the documentation of setAudioStreamType() for what to use instead with android.media.AudioAttributes to qualify your playback use case
+
+[2026-12-19 17:17:54.361 Uid(value=11841):22767:22767 V/MediaPlayer]
+resetDrmState:  mDrmInfo=null mDrmProvisioningThread=null mPrepareDrmInProgress=false mActiveDrmScheme=false
+
+[2026-12-19 17:17:54.361 Uid(value=11841):22767:22767 V/MediaPlayer]
+cleanDrmObj: mDrmObj=null mDrmSessionId=null
+
+[2026-12-19 17:17:54.393 Uid(value=11841):22767:22767 W/MediaPlayer]
+Use of stream types is deprecated for operations other than volume control
+
+[2026-12-19 17:17:54.393 Uid(value=11841):22767:22767 W/MediaPlayer]
+See the documentation of setAudioStreamType() for what to use instead with android.media.AudioAttributes to qualify your playback use case
+
+[2026-12-19 17:17:56.446 Uid(value=11841):22767:22767 V/MediaPlayer]
+resetDrmState:  mDrmInfo=null mDrmProvisioningThread=null mPrepareDrmInProgress=false mActiveDrmScheme=false
+
+[2026-12-19 17:17:56.446 Uid(value=11841):22767:22767 V/MediaPlayer]
+cleanDrmObj: mDrmObj=null mDrmSessionId=null
+
+[2026-12-19 17:17:56.481 Uid(value=11841):22767:22767 W/MediaPlayer]
+Use of stream types is deprecated for operations other than volume control
+
+[2026-12-19 17:17:56.481 Uid(value=11841):22767:22767 W/MediaPlayer]
+See the documentation of setAudioStreamType() for what to use instead with android.media.AudioAttributes to qualify your playback use case
+
+[2026-12-19 17:18:04.465 Uid(value=11841):22767:22767 V/MediaPlayer]
+resetDrmState:  mDrmInfo=null mDrmProvisioningThread=null mPrepareDrmInProgress=false mActiveDrmScheme=false
+
+[2026-12-19 17:18:04.465 Uid(value=11841):22767:22767 V/MediaPlayer]
+cleanDrmObj: mDrmObj=null mDrmSessionId=null
+
+[2026-12-19 17:18:04.502 Uid(value=11841):22767:22767 W/MediaPlayer]
+Use of stream types is deprecated for operations other than volume control
+
+[2026-12-19 17:18:04.502 Uid(value=11841):22767:22767 W/MediaPlayer]
+See the documentation of setAudioStreamType() for what to use instead with android.media.AudioAttributes to qualify your playback use case
+
+[2026-12-19 17:18:05.118 Uid(value=11841):22767:22767 V/MediaPlayer]
+resetDrmState:  mDrmInfo=null mDrmProvisioningThread=null mPrepareDrmInProgress=false mActiveDrmScheme=false
+
+[2026-12-19 17:18:05.119 Uid(value=11841):22767:22767 V/MediaPlayer]
+cleanDrmObj: mDrmObj=null mDrmSessionId=null
+
+[2026-12-19 17:18:05.147 Uid(value=11841):22767:22767 W/MediaPlayer]
+Use of stream types is deprecated for operations other than volume control
+
+[2026-12-19 17:18:05.147 Uid(value=11841):22767:22767 W/MediaPlayer]
+See the documentation of setAudioStreamType() for what to use instead with android.media.AudioAttributes to qualify your playback use case
+
+[2026-12-19 17:18:05.636 Uid(value=11841):22767:22767 V/MediaPlayer]
+resetDrmState:  mDrmInfo=null mDrmProvisioningThread=null mPrepareDrmInProgress=false mActiveDrmScheme=false
+
+[2026-12-19 17:18:05.636 Uid(value=11841):22767:22767 V/MediaPlayer]
+cleanDrmObj: mDrmObj=null mDrmSessionId=null
+
+[2026-12-19 17:18:05.661 Uid(value=11841):22767:22767 W/MediaPlayer]
+Use of stream types is deprecated for operations other than volume control
+
+[2026-12-19 17:18:05.661 Uid(value=11841):22767:22767 W/MediaPlayer]
+See the documentation of setAudioStreamType() for what to use instead with android.media.AudioAttributes to qualify your playback use case
+
+[2026-12-19 17:18:07.741 Uid(value=11841):22767:22767 V/MediaPlayer]
+resetDrmState:  mDrmInfo=null mDrmProvisioningThread=null mPrepareDrmInProgress=false mActiveDrmScheme=false
+
+[2026-12-19 17:18:07.741 Uid(value=11841):22767:22767 V/MediaPlayer]
+cleanDrmObj: mDrmObj=null mDrmSessionId=null
+
+[2026-12-19 17:18:07.775 Uid(value=11841):22767:22767 W/MediaPlayer]
+Use of stream types is deprecated for operations other than volume control
+
+[2026-12-19 17:18:07.775 Uid(value=11841):22767:22767 W/MediaPlayer]
+See the documentation of setAudioStreamType() for what to use instead with android.media.AudioAttributes to qualify your playback use case
+
+[2026-12-19 17:18:13.286 Uid(value=11841):22767:22767 V/MediaPlayer]
+resetDrmState:  mDrmInfo=null mDrmProvisioningThread=null mPrepareDrmInProgress=false mActiveDrmScheme=false
+
+[2026-12-19 17:18:13.286 Uid(value=11841):22767:22767 V/MediaPlayer]
+cleanDrmObj: mDrmObj=null mDrmSessionId=null
+
+[2026-12-19 17:18:13.320 Uid(value=11841):22767:22767 W/MediaPlayer]
+Use of stream types is deprecated for operations other than volume control
+
+[2026-12-19 17:18:13.320 Uid(value=11841):22767:22767 W/MediaPlayer]
+See the documentation of setAudioStreamType() for what to use instead with android.media.AudioAttributes to qualify your playback use case
+
+[2026-12-19 17:18:15.257 Uid(value=11841):22767:22767 V/MediaPlayer]
+resetDrmState:  mDrmInfo=null mDrmProvisioningThread=null mPrepareDrmInProgress=false mActiveDrmScheme=false
+
+[2026-12-19 17:18:15.257 Uid(value=11841):22767:22767 V/MediaPlayer]
+cleanDrmObj: mDrmObj=null mDrmSessionId=null
+
+[2026-12-19 17:18:15.296 Uid(value=11841):22767:22767 W/MediaPlayer]
+Use of stream types is deprecated for operations other than volume control
+
+[2026-12-19 17:18:15.296 Uid(value=11841):22767:22767 W/MediaPlayer]
+See the documentation of setAudioStreamType() for what to use instead with android.media.AudioAttributes to qualify your playback use case
+
+[2026-12-19 17:18:15.739 Uid(value=11841):22767:22767 V/MediaPlayer]
+resetDrmState:  mDrmInfo=null mDrmProvisioningThread=null mPrepareDrmInProgress=false mActiveDrmScheme=false
+
+[2026-12-19 17:18:15.739 Uid(value=11841):22767:22767 V/MediaPlayer]
+cleanDrmObj: mDrmObj=null mDrmSessionId=null
+
+[2026-12-19 17:18:15.769 Uid(value=11841):22767:22767 W/MediaPlayer]
+Use of stream types is deprecated for operations other than volume control
+
+[2026-12-19 17:18:15.769 Uid(value=11841):22767:22767 W/MediaPlayer]
+See the documentation of setAudioStreamType() for what to use instead with android.media.AudioAttributes to qualify your playback use case
+
+[2026-12-19 17:18:17.835 Uid(value=11841):22767:22767 V/MediaPlayer]
+resetDrmState:  mDrmInfo=null mDrmProvisioningThread=null mPrepareDrmInProgress=false mActiveDrmScheme=false
+
+[2026-12-19 17:18:17.835 Uid(value=11841):22767:22767 V/MediaPlayer]
+cleanDrmObj: mDrmObj=null mDrmSessionId=null
+
+[2026-12-19 17:18:17.866 Uid(value=11841):22767:22767 W/MediaPlayer]
+Use of stream types is deprecated for operations other than volume control
+
+[2026-12-19 17:18:17.867 Uid(value=11841):22767:22767 W/MediaPlayer]
+See the documentation of setAudioStreamType() for what to use instead with android.media.AudioAttributes to qualify your playback use case
+
+[2026-12-19 17:18:18.862 Uid(value=11841):22767:22767 V/MediaPlayer]
+resetDrmState:  mDrmInfo=null mDrmProvisioningThread=null mPrepareDrmInProgress=false mActiveDrmScheme=false
+
+[2026-12-19 17:18:18.862 Uid(value=11841):22767:22767 V/MediaPlayer]
+cleanDrmObj: mDrmObj=null mDrmSessionId=null
+
+[2026-12-19 17:18:18.894 Uid(value=11841):22767:22767 W/MediaPlayer]
+Use of stream types is deprecated for operations other than volume control
+
+[2026-12-19 17:18:18.894 Uid(value=11841):22767:22767 W/MediaPlayer]
+See the documentation of setAudioStreamType() for what to use instead with android.media.AudioAttributes to qualify your playback use case
+
+[2026-12-19 17:18:19.337 Uid(value=11841):22767:22767 V/MediaPlayer]
+resetDrmState:  mDrmInfo=null mDrmProvisioningThread=null mPrepareDrmInProgress=false mActiveDrmScheme=false
+
+[2026-12-19 17:18:19.337 Uid(value=11841):22767:22767 V/MediaPlayer]
+cleanDrmObj: mDrmObj=null mDrmSessionId=null
+
+[2026-12-19 17:18:19.370 Uid(value=11841):22767:22767 W/MediaPlayer]
+Use of stream types is deprecated for operations other than volume control
+
+[2026-12-19 17:18:19.370 Uid(value=11841):22767:22767 W/MediaPlayer]
+See the documentation of setAudioStreamType() for what to use instead with android.media.AudioAttributes to qualify your playback use case
+
+[2026-12-19 17:18:21.428 Uid(value=11841):22767:22767 V/MediaPlayer]
+resetDrmState:  mDrmInfo=null mDrmProvisioningThread=null mPrepareDrmInProgress=false mActiveDrmScheme=false
+
+[2026-12-19 17:18:21.428 Uid(value=11841):22767:22767 V/MediaPlayer]
+cleanDrmObj: mDrmObj=null mDrmSessionId=null
+
+[2026-12-19 17:18:21.460 Uid(value=11841):22767:22767 W/MediaPlayer]
+Use of stream types is deprecated for operations other than volume control
+
+[2026-12-19 17:18:21.461 Uid(value=11841):22767:22767 W/MediaPlayer]
+See the documentation of setAudioStreamType() for what to use instead with android.media.AudioAttributes to qualify your playback use case
+

@@ -138,5 +138,7 @@
 
     invoke-static {v0}, Lcom/pikafish/xiangqi/MainActivity;->-$$Nest$mmaybeStartEngineTurn(Lcom/pikafish/xiangqi/MainActivity;)V
 
+    invoke-virtual {v0}, Lcom/pikafish/xiangqi/MainActivity;->hintTick()V
+
     return-void
 .end method

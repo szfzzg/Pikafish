@@ -56,6 +56,8 @@
 
 .field private hintValid:Z
 
+.field private hintLogged:Z
+
 .field private lastMove:Lcom/pikafish/xiangqi/Board$Move;
 
 .field private left:F
@@ -3540,7 +3542,17 @@
 
     iput-boolean v0, p0, Lcom/pikafish/xiangqi/BoardView;->hintValid:Z
 
+    const/4 v0, 0x0
+
+    iput-boolean v0, p0, Lcom/pikafish/xiangqi/BoardView;->hintLogged:Z
+
     invoke-virtual {p0}, Lcom/pikafish/xiangqi/BoardView;->invalidate()V
+
+    const-string v0, "PKQ"
+
+    const-string v1, "S"
+
+    invoke-static {v0, v1}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
 
     :cond_end
     return-void
@@ -3553,6 +3565,21 @@
 
     if-eqz v0, :cond_end
 
+    iget-boolean v1, p0, Lcom/pikafish/xiangqi/BoardView;->hintLogged:Z
+
+    if-eqz v1, :skip_log
+
+    const/4 v1, 0x1
+
+    iput-boolean v1, p0, Lcom/pikafish/xiangqi/BoardView;->hintLogged:Z
+
+    const-string v1, "PKQ"
+
+    const-string v2, "D"
+
+    invoke-static {v1, v2}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
+
+    :skip_log
     iget v0, p0, Lcom/pikafish/xiangqi/BoardView;->hintC1:I
 
     invoke-direct {p0, v0}, Lcom/pikafish/xiangqi/BoardView;->sx(I)F
