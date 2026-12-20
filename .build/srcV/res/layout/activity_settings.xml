@@ -1,0 +1,201 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout android:background="@color/bg" android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <ImageView android:layout_width="fill_parent" android:layout_height="fill_parent" android:src="@drawable/bg_app" android:scaleType="centerCrop" android:contentDescription="@string/app_name" />
+    <View android:background="#40000a18" android:layout_width="fill_parent" android:layout_height="fill_parent" />
+    <LinearLayout android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="fill_parent">
+        <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:paddingTop="20.0dip" android:paddingBottom="8.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content" android:paddingStart="10.0dip" android:paddingEnd="24.0dip">
+            <ImageView android:id="@id/btnBack" android:background="?selectableItemBackgroundBorderless" android:padding="11.0dip" android:layout_width="44.0dip" android:layout_height="44.0dip" android:src="@drawable/ic_back" android:contentDescription="@string/back" app:tint="@color/ink" />
+            <TextView android:textSize="20.0sp" android:textStyle="bold" android:textColor="@color/ink" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/settings" android:layout_marginStart="4.0dip" />
+        </LinearLayout>
+        <ScrollView android:scrollbars="none" android:clipToPadding="false" android:layout_width="fill_parent" android:layout_height="fill_parent">
+            <LinearLayout android:orientation="vertical" android:paddingTop="6.0dip" android:paddingBottom="30.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content" android:paddingStart="20.0dip" android:paddingEnd="20.0dip">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="8.0dip" android:text="@string/sec_board" android:layout_marginStart="4.0dip" style="@style/Text.Section" />
+                <com.google.android.material.card.MaterialCardView android:layout_width="fill_parent" android:layout_height="wrap_content" style="@style/Card.ChessHelper">
+                    <LinearLayout android:orientation="vertical" android:paddingTop="14.0dip" android:paddingBottom="14.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content" android:paddingStart="18.0dip" android:paddingEnd="18.0dip">
+                        <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content">
+                            <TextView android:id="@id/tvBoardCount" android:layout_width="0.0dip" android:layout_height="wrap_content" android:text="@string/sec_board" android:layout_weight="1.0" style="@style/Text.Label" />
+                            <TextView android:textSize="12.0sp" android:textColor="@color/warn" android:id="@id/btnClearBoard" android:background="?selectableItemBackground" android:padding="6.0dip" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/board_clear" />
+                        </LinearLayout>
+                        <TextView android:textSize="11.5sp" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="6.0dip" android:text="@string/board_hint" android:lineSpacingExtra="2.0dip" style="@style/Text.Sub" />
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+                <TextView android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="24.0dip" android:layout_marginBottom="8.0dip" android:text="@string/sec_cloud" android:layout_marginStart="4.0dip" style="@style/Text.Section" />
+                <com.google.android.material.card.MaterialCardView android:layout_width="fill_parent" android:layout_height="wrap_content" style="@style/Card.ChessHelper">
+                    <LinearLayout android:orientation="vertical" android:paddingTop="14.0dip" android:paddingBottom="14.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content" android:paddingStart="18.0dip" android:paddingEnd="18.0dip">
+                        <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="wrap_content">
+                            <TextView android:layout_width="0.0dip" android:layout_height="wrap_content" android:text="@string/cloud_use" android:layout_weight="1.0" style="@style/Text.Label" />
+                            <CheckBox android:id="@id/swCloud" android:layout_width="wrap_content" android:layout_height="wrap_content" android:minWidth="48.0dip" android:minHeight="48.0dip" android:buttonTint="#ffe8b24a" />
+                        </LinearLayout>
+                        <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="6.0dip">
+                            <TextView android:layout_width="0.0dip" android:layout_height="wrap_content" android:text="@string/cloud_step" android:layout_weight="1.0" style="@style/Text.Label" />
+                            <EditText android:id="@id/etCloudStep" android:text="10" android:inputType="number" style="@style/Et.Value" />
+                        </LinearLayout>
+                        <TextView android:textSize="11.5sp" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="6.0dip" android:text="@string/cloud_hint" android:lineSpacingExtra="2.0dip" style="@style/Text.Sub" />
+                        <com.google.android.material.button.MaterialButton android:id="@id/btnSaveCloud" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="44.0dip" android:layout_marginTop="10.0dip" android:text="@string/save" />
+                        <View android:background="#22ffffff" android:layout_width="fill_parent" android:layout_height="1.0dip" android:layout_marginTop="14.0dip" android:layout_marginBottom="10.0dip" />
+                        <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content">
+                            <TextView android:layout_width="0.0dip" android:layout_height="wrap_content" android:text="@string/loop_auto" android:layout_weight="1.0" style="@style/Text.Label" />
+                            <CheckBox android:id="@id/swLoop" android:layout_width="wrap_content" android:layout_height="wrap_content" android:minWidth="48.0dip" android:minHeight="48.0dip" android:buttonTint="#ffe8b24a" />
+                        </LinearLayout>
+                        <TextView android:textSize="11.5sp" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="6.0dip" android:text="@string/loop_plan_hint" android:lineSpacingExtra="2.0dip" style="@style/Text.Sub" />
+                        <com.google.android.material.button.MaterialButton android:id="@id/btnLoopFile" android:layout_width="wrap_content" android:layout_height="44.0dip" android:layout_marginTop="10.0dip" android:text="@string/loop_open" />
+                        <View android:background="#22ffffff" android:layout_width="fill_parent" android:layout_height="1.0dip" android:layout_marginTop="14.0dip" android:layout_marginBottom="10.0dip" />
+                        <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="wrap_content">
+                            <TextView android:layout_width="0.0dip" android:layout_height="wrap_content" android:text="@string/cloud_engine" android:layout_weight="1.0" style="@style/Text.Label" />
+                            <CheckBox android:id="@id/swCloudEngine" android:layout_width="wrap_content" android:layout_height="wrap_content" android:minWidth="48.0dip" android:minHeight="48.0dip" android:buttonTint="#ffe8b24a" />
+                        </LinearLayout>
+                        <TextView android:textSize="11.5sp" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="6.0dip" android:text="@string/cloud_engine_hint" android:lineSpacingExtra="2.0dip" style="@style/Text.Sub" />
+                        <TextView android:textSize="13.0sp" android:textStyle="bold" android:textColor="#ffe8b24a" android:id="@id/tvCloudPool" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="8.0dip" android:text="状态：未连接" />
+                        <com.google.android.material.button.MaterialButton android:id="@id/btnCloudRefresh" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="44.0dip" android:layout_marginTop="10.0dip" android:text="@string/cloud_refresh" />
+                        <View android:background="#22ffffff" android:layout_width="fill_parent" android:layout_height="1.0dip" android:layout_marginTop="14.0dip" android:layout_marginBottom="10.0dip" />
+                        <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content">
+                            <TextView android:layout_width="0.0dip" android:layout_height="wrap_content" android:text="@string/tap_gap" android:layout_weight="1.0" style="@style/Text.Label" />
+                            <EditText android:id="@id/etTapGap" android:layout_width="96.0dip" android:inputType="number" style="@style/Et.Value" />
+                        </LinearLayout>
+                        <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="6.0dip">
+                            <TextView android:layout_width="0.0dip" android:layout_height="wrap_content" android:text="@string/tap_dur" android:layout_weight="1.0" style="@style/Text.Label" />
+                            <EditText android:id="@id/etTapDur" android:layout_width="96.0dip" android:inputType="number" style="@style/Et.Value" />
+                        </LinearLayout>
+                        <TextView android:textSize="11.5sp" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="6.0dip" android:text="@string/tap_hint" android:lineSpacingExtra="2.0dip" style="@style/Text.Sub" />
+                        <com.google.android.material.button.MaterialButton android:id="@id/btnSaveTap" android:layout_width="wrap_content" android:layout_height="44.0dip" android:layout_marginTop="10.0dip" android:text="@string/save" />
+                        <View android:background="#22ffffff" android:layout_width="fill_parent" android:layout_height="1.0dip" android:layout_marginTop="14.0dip" android:layout_marginBottom="10.0dip" />
+                        <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="wrap_content">
+                            <TextView android:layout_width="0.0dip" android:layout_height="wrap_content" android:text="@string/book_use" android:layout_weight="1.0" style="@style/Text.Label" />
+                            <CheckBox android:id="@id/swBook" android:layout_width="wrap_content" android:layout_height="wrap_content" android:minWidth="48.0dip" android:minHeight="48.0dip" android:buttonTint="#ffe8b24a" />
+                        </LinearLayout>
+                        <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="6.0dip">
+                            <TextView android:layout_width="0.0dip" android:layout_height="wrap_content" android:text="@string/book_step" android:layout_weight="1.0" style="@style/Text.Label" />
+                            <EditText android:id="@id/etBookStep" android:layout_width="96.0dip" android:inputType="number" style="@style/Et.Value" />
+                        </LinearLayout>
+                        <TextView android:textSize="12.0sp" android:textColor="#ffe8b24a" android:id="@id/tvBookState" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="6.0dip" android:text="@string/book_state_loading" />
+                        <com.google.android.material.button.MaterialButton android:id="@id/btnSaveBook" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="44.0dip" android:layout_marginTop="10.0dip" android:text="@string/save" />
+                        <View android:background="#22ffffff" android:layout_width="fill_parent" android:layout_height="1.0dip" android:layout_marginTop="14.0dip" android:layout_marginBottom="10.0dip" />
+                        <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="wrap_content">
+                            <TextView android:layout_width="0.0dip" android:layout_height="wrap_content" android:text="@string/cloud_nodes" android:layout_weight="1.0" style="@style/Text.Label" />
+                        </LinearLayout>
+                        <TextView android:textSize="12.0sp" android:textColor="#ffe8b24a" android:id="@id/tvRemoteState" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="8.0dip" android:text="@string/cloud_cfg_loading" />
+                        <com.google.android.material.button.MaterialButton android:id="@id/btnRemoteRefresh" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="44.0dip" android:layout_marginTop="10.0dip" android:text="@string/cloud_cfg_refresh" />
+                        <View android:background="#22ffffff" android:layout_width="fill_parent" android:layout_height="1.0dip" android:layout_marginTop="14.0dip" android:layout_marginBottom="10.0dip" />
+                        <TextView android:layout_width="fill_parent" android:layout_height="wrap_content" android:text="@string/pgn_dir_title" style="@style/Text.Label" />
+                        <TextView android:textSize="11.5sp" android:id="@id/tvPgnDir" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="6.0dip" android:text="@string/pgn_dir_loading" android:lineSpacingExtra="2.0dip" style="@style/Text.Sub" />
+                        <com.google.android.material.button.MaterialButton android:id="@id/btnPgnPerm" android:layout_width="wrap_content" android:layout_height="44.0dip" android:layout_marginTop="10.0dip" android:text="@string/pgn_dir_grant" />
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="24.0dip" android:layout_marginBottom="8.0dip" android:text="@string/sec_engine" android:layout_marginStart="4.0dip" style="@style/Text.Section" />
+                <com.google.android.material.card.MaterialCardView android:layout_width="fill_parent" android:layout_height="wrap_content" style="@style/Card.ChessHelper">
+                    <LinearLayout android:orientation="vertical" android:paddingTop="4.0dip" android:paddingBottom="4.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content" android:paddingStart="18.0dip" android:paddingEnd="18.0dip">
+                        <LinearLayout style="@style/Row.Setting">
+                            <TextView android:layout_width="0.0dip" android:layout_height="wrap_content" android:text="@string/engine_threads" android:layout_weight="1.0" style="@style/Text.Label" />
+                            <EditText android:id="@id/etThreads" android:text="2" android:inputType="number" style="@style/Et.Value" />
+                        </LinearLayout>
+                        <View android:background="@color/line" android:layout_width="fill_parent" android:layout_height="1.0dip" />
+                        <LinearLayout style="@style/Row.Setting">
+                            <TextView android:layout_width="0.0dip" android:layout_height="wrap_content" android:text="@string/engine_hash" android:layout_weight="1.0" style="@style/Text.Label" />
+                            <EditText android:id="@id/etHash" android:text="128" android:inputType="number" style="@style/Et.Value" />
+                        </LinearLayout>
+                        <View android:background="@color/line" android:layout_width="fill_parent" android:layout_height="1.0dip" />
+                        <LinearLayout style="@style/Row.Setting">
+                            <TextView android:layout_width="0.0dip" android:layout_height="wrap_content" android:text="@string/engine_skill" android:layout_weight="1.0" style="@style/Text.Label" />
+                            <EditText android:id="@id/etSkill" android:text="20" android:inputType="number" style="@style/Et.Value" />
+                        </LinearLayout>
+                        <View android:background="@color/line" android:layout_width="fill_parent" android:layout_height="1.0dip" />
+                        <LinearLayout style="@style/Row.Setting">
+                            <TextView android:layout_width="0.0dip" android:layout_height="wrap_content" android:text="@string/engine_overhead" android:layout_weight="1.0" style="@style/Text.Label" />
+                            <EditText android:id="@id/etOverhead" android:text="10" android:inputType="number" style="@style/Et.Value" />
+                        </LinearLayout>
+                        <View android:background="@color/line" android:layout_width="fill_parent" android:layout_height="1.0dip" />
+                        <LinearLayout style="@style/Row.Setting">
+                            <TextView android:layout_width="0.0dip" android:layout_height="wrap_content" android:text="@string/engine_nodes" android:layout_weight="1.0" style="@style/Text.Label" />
+                            <EditText android:id="@id/etNodes" android:text="0" android:inputType="number" style="@style/Et.Value" />
+                        </LinearLayout>
+                        <View android:background="@color/line" android:layout_width="fill_parent" android:layout_height="1.0dip" />
+                        <LinearLayout style="@style/Row.Setting">
+                            <TextView android:layout_width="0.0dip" android:layout_height="wrap_content" android:text="@string/engine_multipv" android:layout_weight="1.0" style="@style/Text.Label" />
+                            <EditText android:id="@id/etMultiPv" android:text="1" android:inputType="number" style="@style/Et.Value" />
+                        </LinearLayout>
+                        <View android:background="@color/line" android:layout_width="fill_parent" android:layout_height="1.0dip" />
+                        <LinearLayout style="@style/Row.Setting">
+                            <TextView android:layout_width="0.0dip" android:layout_height="wrap_content" android:text="@string/engine_matetd" android:layout_weight="1.0" style="@style/Text.Label" />
+                            <EditText android:id="@id/etMateTd" android:text="10" android:inputType="number" style="@style/Et.Value" />
+                        </LinearLayout>
+                        <View android:background="@color/line" android:layout_width="fill_parent" android:layout_height="1.0dip" />
+                        <LinearLayout style="@style/Row.Setting">
+                            <TextView android:layout_width="0.0dip" android:layout_height="wrap_content" android:text="@string/engine_sixty" android:layout_weight="1.0" style="@style/Text.Label" />
+                            <EditText android:id="@id/etSixty" android:text="120" android:inputType="number" style="@style/Et.Value" />
+                        </LinearLayout>
+                        <View android:background="@color/line" android:layout_width="fill_parent" android:layout_height="1.0dip" />
+                        <LinearLayout style="@style/Row.Setting">
+                            <TextView android:layout_width="0.0dip" android:layout_height="wrap_content" android:text="@string/engine_rule" android:layout_weight="1.0" style="@style/Text.Label" />
+                            <Spinner android:id="@id/spRule" android:background="@drawable/bg_value" android:layout_width="150.0dip" android:layout_height="38.0dip" android:paddingStart="10.0dip" android:paddingEnd="6.0dip" />
+                        </LinearLayout>
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+                <LinearLayout android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="10.0dip">
+                    <com.google.android.material.button.MaterialButton android:id="@id/btnRestEngine" android:layout_width="0.0dip" android:layout_height="48.0dip" android:text="@string/reset" android:layout_weight="1.0" style="@style/Widget.ChessHelper.Button.Ghost" />
+                    <com.google.android.material.button.MaterialButton android:id="@id/btnUci" android:layout_width="0.0dip" android:layout_height="48.0dip" android:text="@string/uci" android:layout_weight="1.0" android:layout_marginStart="8.0dip" style="@style/Widget.ChessHelper.Button.Ghost" />
+                    <com.google.android.material.button.MaterialButton android:id="@id/btnSaveEngine" android:layout_width="0.0dip" android:layout_height="48.0dip" android:text="@string/save" android:layout_weight="1.0" android:layout_marginStart="8.0dip" />
+                </LinearLayout>
+                <TextView android:textSize="10.5sp" android:textColor="#ff9fe0b0" android:id="@id/tvUci" android:background="@drawable/bg_log" android:padding="12.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="10.0dip" android:minHeight="56.0dip" android:text="@string/uci_hint" android:fontFamily="monospace" />
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="24.0dip" android:layout_marginBottom="8.0dip" android:text="@string/sec_recog" android:layout_marginStart="4.0dip" style="@style/Text.Section" />
+                <com.google.android.material.card.MaterialCardView android:layout_width="fill_parent" android:layout_height="wrap_content" style="@style/Card.ChessHelper">
+                    <LinearLayout android:orientation="vertical" android:paddingTop="4.0dip" android:paddingBottom="4.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content" android:paddingStart="18.0dip" android:paddingEnd="18.0dip">
+                        <LinearLayout style="@style/Row.Setting">
+                            <TextView android:layout_width="0.0dip" android:layout_height="wrap_content" android:text="@string/circle_dp" android:layout_weight="1.0" style="@style/Text.Label" />
+                            <EditText android:id="@id/etDp" android:text="1" android:inputType="numberDecimal" style="@style/Et.Value" />
+                        </LinearLayout>
+                        <View android:background="@color/line" android:layout_width="fill_parent" android:layout_height="1.0dip" />
+                        <LinearLayout style="@style/Row.Setting">
+                            <TextView android:layout_width="0.0dip" android:layout_height="wrap_content" android:text="@string/circle_mindst" android:layout_weight="1.0" style="@style/Text.Label" />
+                            <EditText android:id="@id/etMinDst" android:text="60" android:inputType="number" style="@style/Et.Value" />
+                        </LinearLayout>
+                        <View android:background="@color/line" android:layout_width="fill_parent" android:layout_height="1.0dip" />
+                        <LinearLayout style="@style/Row.Setting">
+                            <TextView android:layout_width="0.0dip" android:layout_height="wrap_content" android:text="@string/circle_param1" android:layout_weight="1.0" style="@style/Text.Label" />
+                            <EditText android:id="@id/etParam1" android:text="80" android:inputType="number" style="@style/Et.Value" />
+                        </LinearLayout>
+                        <View android:background="@color/line" android:layout_width="fill_parent" android:layout_height="1.0dip" />
+                        <LinearLayout style="@style/Row.Setting">
+                            <TextView android:layout_width="0.0dip" android:layout_height="wrap_content" android:text="@string/circle_param2" android:layout_weight="1.0" style="@style/Text.Label" />
+                            <EditText android:id="@id/etParam2" android:text="30" android:inputType="number" style="@style/Et.Value" />
+                        </LinearLayout>
+                        <View android:background="@color/line" android:layout_width="fill_parent" android:layout_height="1.0dip" />
+                        <LinearLayout style="@style/Row.Setting">
+                            <TextView android:layout_width="0.0dip" android:layout_height="wrap_content" android:text="@string/circle_minr" android:layout_weight="1.0" style="@style/Text.Label" />
+                            <EditText android:id="@id/etMinRadius" android:text="30" android:inputType="number" style="@style/Et.Value" />
+                        </LinearLayout>
+                        <View android:background="@color/line" android:layout_width="fill_parent" android:layout_height="1.0dip" />
+                        <LinearLayout style="@style/Row.Setting">
+                            <TextView android:layout_width="0.0dip" android:layout_height="wrap_content" android:text="@string/circle_maxr" android:layout_weight="1.0" style="@style/Text.Label" />
+                            <EditText android:id="@id/etMaxRadius" android:text="45" android:inputType="number" style="@style/Et.Value" />
+                        </LinearLayout>
+                        <View android:background="@color/line" android:layout_width="fill_parent" android:layout_height="1.0dip" />
+                        <LinearLayout style="@style/Row.Setting">
+                            <TextView android:layout_width="0.0dip" android:layout_height="wrap_content" android:text="@string/rscale" android:layout_weight="1.0" style="@style/Text.Label" />
+                            <EditText android:id="@id/etRScale" android:text="0.4" android:inputType="numberDecimal" style="@style/Et.Value" />
+                        </LinearLayout>
+                        <View android:background="@color/line" android:layout_width="fill_parent" android:layout_height="1.0dip" />
+                        <LinearLayout style="@style/Row.Setting">
+                            <TextView android:layout_width="0.0dip" android:layout_height="wrap_content" android:text="@string/similarity" android:layout_weight="1.0" style="@style/Text.Label" />
+                            <EditText android:id="@id/etSimilarity" android:text="0.7" android:inputType="numberDecimal" style="@style/Et.Value" />
+                        </LinearLayout>
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+                <LinearLayout android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="10.0dip">
+                    <com.google.android.material.button.MaterialButton android:id="@id/btnRestCircle" android:layout_width="0.0dip" android:layout_height="48.0dip" android:text="@string/reset" android:layout_weight="1.0" style="@style/Widget.ChessHelper.Button.Ghost" />
+                    <com.google.android.material.button.MaterialButton android:id="@id/btnSaveCircle" android:layout_width="0.0dip" android:layout_height="48.0dip" android:text="@string/save" android:layout_weight="1.0" android:layout_marginStart="8.0dip" />
+                </LinearLayout>
+                <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="24.0dip">
+                    <TextView android:layout_width="0.0dip" android:layout_height="wrap_content" android:text="@string/sec_log" android:layout_weight="1.0" android:layout_marginStart="4.0dip" style="@style/Text.Section" />
+                    <TextView android:textSize="12.0sp" android:textColor="@color/accent" android:id="@id/btnClearLog" android:background="?selectableItemBackground" android:padding="6.0dip" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/clear" />
+                </LinearLayout>
+                <com.google.android.material.card.MaterialCardView android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="8.0dip" app:cardBackgroundColor="@color/log_bg" app:cardCornerRadius="18.0dip" app:cardElevation="0.0dip" app:strokeColor="@color/card_stroke" app:strokeWidth="1.0dip">
+                    <ScrollView android:id="@id/svLog" android:padding="14.0dip" android:scrollbars="none" android:layout_width="fill_parent" android:layout_height="240.0dip">
+                        <TextView android:textSize="10.5sp" android:textColor="#ffaeb9c9" android:id="@id/tvLog" android:layout_width="fill_parent" android:layout_height="wrap_content" android:textIsSelectable="true" android:fontFamily="monospace" />
+                    </ScrollView>
+                </com.google.android.material.card.MaterialCardView>
+                <TextView android:gravity="center" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="26.0dip" android:text="@string/footer2" style="@style/Text.Sub" />
+            </LinearLayout>
+        </ScrollView>
+    </LinearLayout>
+</FrameLayout>
