@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#0b1220">
+
+    <!-- 首次启动 / 切换服务器：填写电脑端控制台地址与 Token -->
+    <ScrollView
+        android:id="@+id/setupView"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:gravity="center_vertical"
+            android:padding="28dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="AQT"
+                android:textColor="#ffffff"
+                android:textSize="34sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:text="连接运行 QMT / 模拟盘的电脑"
+                android:textColor="#8b9ab5"
+                android:textSize="14sp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="28dp"
+                android:text="服务器地址"
+                android:textColor="#8b9ab5"
+                android:textSize="12sp" />
+
+            <EditText
+                android:id="@+id/serverUrl"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:backgroundTint="#3b82f6"
+                android:hint="http://192.168.1.10:8765"
+                android:inputType="textUri"
+                android:singleLine="true"
+                android:textColor="#e8eefb"
+                android:textColorHint="#5b6b86"
+                android:textSize="16sp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="18dp"
+                android:text="访问 Token（电脑端启动 web 时打印）"
+                android:textColor="#8b9ab5"
+                android:textSize="12sp" />
+
+            <EditText
+                android:id="@+id/accessToken"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:backgroundTint="#3b82f6"
+                android:hint="Token"
+                android:inputType="textPassword"
+                android:singleLine="true"
+                android:textColor="#e8eefb"
+                android:textColorHint="#5b6b86"
+                android:textSize="16sp" />
+
+            <Button
+                android:id="@+id/connectBtn"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:layout_marginTop="26dp"
+                android:backgroundTint="#3b82f6"
+                android:text="连接"
+                android:textColor="#ffffff"
+                android:textSize="16sp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="18dp"
+                android:lineSpacingExtra="4dp"
+                android:text="使用说明：\n1. 在电脑上启动控制台：python -m aqt web --mode paper（或实盘 --mode live --confirm-live）\n2. 手机与电脑连接同一 Wi-Fi，填写电脑地址和 Token\n3. 远程使用请通过 Tailscale 等 VPN，不要把端口直接暴露到公网"
+                android:textColor="#8b9ab5"
+                android:textSize="12sp" />
+
+            <TextView
+                android:id="@+id/setupError"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:textColor="#f43f5e"
+                android:textSize="13sp" />
+        </LinearLayout>
+    </ScrollView>
+
+    <!-- 主界面：WebView 加载手机控制台 -->
+    <WebView
+        android:id="@+id/webView"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:visibility="gone" />
+</FrameLayout>

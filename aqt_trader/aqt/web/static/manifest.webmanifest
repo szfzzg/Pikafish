@@ -1,0 +1,9 @@
+{
+  "name": "AQT 量化交易",
+  "short_name": "AQT",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0b1220",
+  "theme_color": "#0b1220",
+  "lang": "zh-CN"
+}

@@ -1,0 +1,5 @@
+pandas>=2.0
+PyYAML>=6.0
+akshare>=1.12      # 行情数据（可选，仅 akshare 数据源需要）
+# xtquant          # 实盘必需：由中金财富 QMT 终端自带，不建议 pip 安装
+pytest>=8.0        # 仅开发/测试需要

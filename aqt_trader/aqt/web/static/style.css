@@ -1,0 +1,225 @@
+:root {
+  --bg: #0b1220;
+  --card: #131c2e;
+  --card-2: #18233a;
+  --border: #24314d;
+  --text: #e8eefb;
+  --muted: #8b9ab5;
+  --accent: #3b82f6;
+  --buy: #ef4444;
+  --sell: #22c55e;
+  --danger: #f43f5e;
+  --ok: #22c55e;
+  --warn: #f59e0b;
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+  font-size: 15px;
+  -webkit-font-smoothing: antialiased;
+}
+
+.hidden { display: none !important; }
+.muted { color: var(--muted); }
+.small { font-size: 12px; }
+.center { text-align: center; }
+.mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.err { color: var(--danger); font-size: 13px; min-height: 18px; margin: 8px 0 0; }
+
+/* 登录 */
+.login {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+.login-card {
+  width: 100%;
+  max-width: 360px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 28px 22px;
+  text-align: center;
+}
+.logo {
+  width: 56px; height: 56px; line-height: 56px;
+  margin: 0 auto 12px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #2563eb, #0ea5e9);
+  font-weight: 800; font-size: 18px; letter-spacing: 1px;
+}
+.login-card h1 { font-size: 20px; margin: 0 0 6px; }
+.login-card input { margin: 18px 0 12px; }
+
+/* 顶栏 */
+.topbar {
+  position: sticky; top: 0; z-index: 20;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: calc(10px + env(safe-area-inset-top)) 16px 10px;
+  background: rgba(11, 18, 32, .92);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+}
+.brand { font-weight: 700; font-size: 17px; letter-spacing: .5px; }
+.badge {
+  font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 999px;
+  background: var(--card-2); color: var(--muted); margin-left: 6px; vertical-align: 2px;
+}
+.badge.live { background: rgba(244, 63, 94, .18); color: #fb7185; }
+.badge.paper { background: rgba(59, 130, 246, .18); color: #93c5fd; }
+.top-right { display: flex; align-items: center; gap: 8px; }
+.dot { width: 8px; height: 8px; border-radius: 50%; background: var(--muted); display: inline-block; }
+.dot.on { background: var(--ok); box-shadow: 0 0 8px rgba(34, 197, 94, .7); }
+.dot.off { background: var(--danger); }
+
+/* 主体 */
+main {
+  padding: 12px 12px calc(84px + env(safe-area-inset-bottom));
+  max-width: 720px;
+  margin: 0 auto;
+}
+.tab { display: none; }
+.tab.active { display: block; animation: fade .15s ease; }
+@keyframes fade { from { opacity: .4; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 14px;
+  margin-bottom: 12px;
+}
+.card-head {
+  display: flex; align-items: center; justify-content: space-between;
+  font-weight: 600; margin-bottom: 10px;
+}
+.hero { background: linear-gradient(160deg, #16233d, #101829); }
+.label { color: var(--muted); font-size: 12px; }
+.equity { font-size: 32px; font-weight: 700; letter-spacing: .5px; margin: 4px 0 12px; font-variant-numeric: tabular-nums; }
+.hero-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.val { font-size: 15px; font-weight: 600; margin-top: 2px; font-variant-numeric: tabular-nums; }
+.up { color: var(--buy); }
+.down { color: var(--sell); }
+.engine-line { display: flex; align-items: center; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+
+.pill {
+  display: inline-block; font-size: 11px; font-weight: 600;
+  padding: 3px 9px; border-radius: 999px;
+  background: var(--card-2); color: var(--muted);
+}
+.pill.run { background: rgba(34, 197, 94, .16); color: #4ade80; }
+.pill.ok { background: rgba(34, 197, 94, .16); color: #4ade80; }
+.pill.warn { background: rgba(245, 158, 11, .16); color: #fbbf24; }
+.pill.danger { background: rgba(244, 63, 94, .2); color: #fb7185; }
+
+canvas { width: 100%; height: 160px; display: block; }
+
+/* 表单 */
+input, select {
+  width: 100%;
+  background: #0e1627;
+  border: 1px solid var(--border);
+  color: var(--text);
+  border-radius: 10px;
+  padding: 11px 12px;
+  font-size: 15px;
+  outline: none;
+}
+input:focus, select:focus { border-color: var(--accent); }
+.field { display: block; margin-bottom: 10px; font-size: 12px; color: var(--muted); }
+.field input, .field select { margin-top: 5px; color: var(--text); font-size: 15px; }
+.row { display: flex; gap: 8px; }
+.row > * { flex: 1; }
+.trade-form { display: flex; flex-direction: column; gap: 8px; }
+
+.btn {
+  border: none; border-radius: 10px; padding: 11px 14px;
+  font-size: 15px; font-weight: 600; cursor: pointer;
+  background: var(--card-2); color: var(--text);
+  transition: opacity .15s, transform .05s;
+}
+.btn:active { transform: scale(.98); opacity: .85; }
+.btn:disabled { opacity: .45; }
+.btn.block { width: 100%; margin-top: 8px; }
+.btn.primary { background: var(--accent); color: #fff; }
+.btn.ghost { background: transparent; border: 1px solid var(--border); color: var(--muted); }
+.btn.buy { background: var(--buy); color: #fff; }
+.btn.sell { background: var(--sell); color: #fff; }
+.btn.danger { background: var(--danger); color: #fff; }
+.btn.mini { padding: 5px 10px; font-size: 12px; }
+.danger-card { border-color: rgba(244, 63, 94, .35); }
+
+/* 列表 */
+.list-item {
+  padding: 10px 0;
+  border-bottom: 1px solid rgba(36, 49, 77, .7);
+  display: flex; justify-content: space-between; gap: 10px; align-items: flex-start;
+}
+.list-item:last-child { border-bottom: none; padding-bottom: 0; }
+.list-item:first-child { padding-top: 2px; }
+.item-main { flex: 1; min-width: 0; }
+.item-title { font-weight: 600; font-size: 14px; }
+.item-sub { color: var(--muted); font-size: 12px; margin-top: 3px; line-height: 1.5; word-break: break-all; }
+.item-right { text-align: right; white-space: nowrap; }
+.side-buy { color: var(--buy); font-weight: 700; }
+.side-sell { color: var(--sell); font-weight: 700; }
+.empty { color: var(--muted); font-size: 13px; text-align: center; padding: 14px 0; }
+
+.logbox {
+  max-height: 60vh; overflow: auto;
+  background: #0a1120; border-radius: 10px; padding: 10px;
+  font-size: 11.5px; line-height: 1.6; white-space: pre-wrap; word-break: break-all;
+  margin: 0; color: #b8c7e0;
+}
+pre.mono { margin: 0; white-space: pre-wrap; word-break: break-all; }
+
+.kv { display: grid; grid-template-columns: auto 1fr; gap: 6px 12px; font-size: 13px; margin-bottom: 6px; }
+.kv dt, .kv .k { color: var(--muted); }
+.kv .v { text-align: right; word-break: break-all; }
+
+/* 底部导航 */
+.bottom-nav {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 30;
+  display: flex; justify-content: space-around;
+  padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
+  background: rgba(13, 21, 37, .96);
+  backdrop-filter: blur(12px);
+  border-top: 1px solid var(--border);
+}
+.bottom-nav button {
+  background: none; border: none; color: var(--muted);
+  font-size: 12px; padding: 8px 6px; border-radius: 10px; cursor: pointer;
+  min-width: 48px; font-weight: 600;
+}
+.bottom-nav button.active { color: #93c5fd; background: rgba(59, 130, 246, .12); }
+
+/* 弹窗与提示 */
+.modal {
+  position: fixed; inset: 0; z-index: 50;
+  background: rgba(0, 0, 0, .55);
+  display: flex; align-items: center; justify-content: center; padding: 24px;
+}
+.modal-card {
+  width: 100%; max-width: 340px;
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 16px; padding: 18px;
+}
+.modal-card h3 { margin: 0 0 10px; font-size: 16px; }
+.modal-body { font-size: 14px; line-height: 1.7; margin-bottom: 14px; word-break: break-all; }
+.toast {
+  position: fixed; left: 50%; bottom: calc(86px + env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  max-width: 86vw;
+  background: #1e293b; color: #fff;
+  padding: 10px 16px; border-radius: 999px;
+  font-size: 13px; z-index: 60; box-shadow: 0 8px 24px rgba(0,0,0,.4);
+}
+.toast.error { background: #9f1239; }

@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0b1220">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <title>AQT 量化交易</title>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <!-- 登录 -->
+  <section id="loginView" class="login hidden">
+    <div class="login-card">
+      <div class="logo">AQT</div>
+      <h1>量化交易控制台</h1>
+      <p class="muted">连接运行 QMT / 模拟盘的电脑</p>
+      <input id="loginToken" type="password" placeholder="访问 Token" autocomplete="off">
+      <button id="loginBtn" class="btn primary block">连接</button>
+      <p id="loginErr" class="err"></p>
+    </div>
+  </section>
+
+  <!-- 主界面 -->
+  <div id="appView" class="hidden">
+    <header class="topbar">
+      <div class="brand">AQT <span id="modeBadge" class="badge">--</span></div>
+      <div class="top-right">
+        <span id="connDot" class="dot"></span>
+        <span id="clock" class="muted small">--</span>
+      </div>
+    </header>
+
+    <main>
+      <!-- 总览 -->
+      <section id="tab-overview" class="tab active">
+        <div class="card hero">
+          <div class="label">总资产（元）</div>
+          <div id="equity" class="equity">--</div>
+          <div class="hero-row">
+            <div><div class="label">可用资金</div><div id="cash" class="val">--</div></div>
+            <div><div class="label">持仓市值</div><div id="mv" class="val">--</div></div>
+            <div><div class="label">当日盈亏</div><div id="dailyPnl" class="val">--</div></div>
+          </div>
+          <div class="engine-line">
+            <span id="engineState" class="pill">未运行</span>
+            <span id="engineInfo" class="muted small"></span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head"><span>权益曲线</span><span id="equityRange" class="muted small"></span></div>
+          <canvas id="equityChart" height="160"></canvas>
+        </div>
+
+        <div class="card">
+          <div class="card-head"><span>快捷交易</span><span class="muted small">受风控约束</span></div>
+          <div class="trade-form">
+            <input id="tradeSymbol" placeholder="代码 如 600519.SH" autocapitalize="characters" autocomplete="off">
+            <div class="row">
+              <input id="tradeQty" type="number" min="100" step="100" placeholder="数量（100 的倍数）" inputmode="numeric">
+              <input id="tradePrice" type="number" step="0.01" placeholder="价格（留空=市价）" inputmode="decimal">
+            </div>
+            <div class="row">
+              <button id="buyBtn" class="btn buy">买入</button>
+              <button id="sellBtn" class="btn sell">卖出</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card danger-card">
+          <div class="card-head"><span>紧急停止</span><span id="killState" class="pill ok">未触发</span></div>
+          <p class="muted small">开启后立即禁止一切新委托（含手动下单），并停止策略引擎。</p>
+          <button id="killBtn" class="btn danger block">开启紧急停止</button>
+        </div>
+      </section>
+
+      <!-- 持仓 -->
+      <section id="tab-positions" class="tab">
+        <div class="card">
+          <div class="card-head"><span>当前持仓</span><span id="posCount" class="muted small"></span></div>
+          <div id="positions"></div>
+        </div>
+      </section>
+
+      <!-- 委托 / 成交 -->
+      <section id="tab-orders" class="tab">
+        <div class="card">
+          <div class="card-head"><span>最近委托</span><span class="muted small">未成交可撤单</span></div>
+          <div id="orders"></div>
+        </div>
+        <div class="card">
+          <div class="card-head"><span>最近成交</span></div>
+          <div id="trades"></div>
+        </div>
+      </section>
+
+      <!-- 策略 -->
+      <section id="tab-strategy" class="tab">
+        <div class="card">
+          <div class="card-head"><span>策略引擎</span></div>
+          <label class="field">策略<select id="stStrategy"></select></label>
+          <label class="field">标的（逗号分隔）<input id="stSymbols" placeholder="600519.SH,000001.SZ" autocapitalize="characters"></label>
+          <label class="field">参数 JSON<input id="stParams" placeholder='{"short":5,"long":20}' autocapitalize="off"></label>
+          <label class="field">轮询间隔（秒）<input id="stInterval" type="number" step="1" min="1" placeholder="5"></label>
+          <div class="row">
+            <button id="startBtn" class="btn primary">启动策略</button>
+            <button id="stopBtn" class="btn ghost">停止</button>
+          </div>
+          <p id="stMsg" class="muted small"></p>
+        </div>
+        <div class="card">
+          <div class="card-head"><span>运行信息</span></div>
+          <pre id="engineDetail" class="mono muted small">未运行</pre>
+        </div>
+      </section>
+
+      <!-- 日志 -->
+      <section id="tab-logs" class="tab">
+        <div class="card">
+          <div class="card-head"><span>运行日志</span><button id="logRefresh" class="btn mini ghost">刷新</button></div>
+          <pre id="logs" class="mono logbox">--</pre>
+        </div>
+      </section>
+
+      <!-- 设置 -->
+      <section id="tab-settings" class="tab">
+        <div class="card">
+          <div class="card-head"><span>连接信息</span></div>
+          <div id="connInfo" class="kv"></div>
+          <button id="switchServer" class="btn ghost block hidden">切换服务器</button>
+          <button id="logoutBtn" class="btn ghost block">退出登录 / 更换 Token</button>
+        </div>
+        <div class="card">
+          <div class="card-head"><span>风控参数（只读，修改 config.yaml）</span></div>
+          <pre id="riskCfg" class="mono small muted"></pre>
+        </div>
+        <p class="muted small center">AQT 量化交易 · 仅供已授权账户使用</p>
+      </section>
+    </main>
+
+    <nav class="bottom-nav">
+      <button data-tab="overview" class="active">总览</button>
+      <button data-tab="positions">持仓</button>
+      <button data-tab="orders">委托</button>
+      <button data-tab="strategy">策略</button>
+      <button data-tab="logs">日志</button>
+      <button data-tab="settings">设置</button>
+    </nav>
+
+    <div id="modal" class="modal hidden">
+      <div class="modal-card">
+        <h3 id="modalTitle">确认</h3>
+        <div id="modalBody" class="modal-body"></div>
+        <div class="row">
+          <button id="modalCancel" class="btn ghost">取消</button>
+          <button id="modalOk" class="btn primary">确认</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="toast" class="toast hidden"></div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

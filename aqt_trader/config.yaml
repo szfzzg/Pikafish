@@ -1,0 +1,41 @@
+# aqt 配置文件
+strategy:
+  name: dual_ma
+  params:
+    short: 5
+    long: 20
+    position_pct: 0.25   # 单票目标仓位（需 <= risk.max_position_pct）
+  symbols:
+    - 600519.SH
+    - 000001.SZ
+
+# 风控参数（回测、模拟盘、实盘、手机端共用）
+risk:
+  max_position_pct: 0.30        # 单票市值占总资产上限
+  max_total_position_pct: 0.95  # 总仓位上限
+  max_order_value: 500000       # 单笔委托金额上限（元）
+  max_orders_per_minute: 10     # 每分钟最多下单数
+  daily_loss_limit_pct: 0.05    # 当日亏损达 5% 后禁止开仓
+  min_cash_reserve: 1000        # 最低保留现金
+  blacklist: []
+  kill_switch_file: STOP_TRADING  # 该文件存在时立即停止交易（放在 state 目录）
+
+# 中金财富 QMT（极简模式 / miniQMT）连接参数
+# 需先在客户端申请开通「量化交易权限」，并安装中金财富 QMT 极速策略交易终端
+qmt:
+  userdata_path: ""             # 例如 D:\中金财富QMT\userdata_mini
+  account_id: ""                # 资金账号
+  session_id: null              # 留空自动生成
+  strategy_name: aqt
+
+live:
+  interval: 5.0                 # 行情轮询间隔（秒）
+  allow_outside_hours: false    # 非交易时段是否继续运行（默认休眠等待）
+
+backtest:
+  cash: 1000000
+  slippage_bps: 2.0
+
+data:
+  source: synthetic             # synthetic | akshare | csv
+  data_dir: data                # csv 数据目录
