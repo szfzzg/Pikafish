@@ -1,0 +1,62 @@
+{
+    "logs": [
+        {
+            "outputFile": "com.lanmirror.app-mergeDebugResources-2:/values/values.xml",
+            "map": [
+                {
+                    "source": "/workspace/lanmirror/app/src/main/res/values/themes.xml",
+                    "from": {
+                        "startLines": "3,11",
+                        "startColumns": "4,4",
+                        "startOffsets": "56,475",
+                        "endLines": "9,15",
+                        "endColumns": "12,12",
+                        "endOffsets": "469,798"
+                    },
+                    "to": {
+                        "startLines": "15,22",
+                        "startColumns": "4,4",
+                        "startOffsets": "663,1081",
+                        "endLines": "21,26",
+                        "endColumns": "12,12",
+                        "endOffsets": "1076,1404"
+                    }
+                },
+                {
+                    "source": "/workspace/lanmirror/app/src/main/res/values/colors.xml",
+                    "from": {
+                        "startLines": "5,6,2,3,4,7,11,10,9,8",
+                        "startColumns": "4,4,4,4,4,4,4,4,4,4",
+                        "startOffsets": "185,226,55,95,140,263,418,379,341,302",
+                        "endColumns": "40,36,39,44,44,38,40,38,37,38",
+                        "endOffsets": "221,258,90,135,180,297,454,413,374,336"
+                    },
+                    "to": {
+                        "startLines": "2,3,4,5,6,7,8,9,10,11",
+                        "startColumns": "4,4,4,4,4,4,4,4,4,4",
+                        "startOffsets": "55,96,133,173,218,263,302,343,382,420",
+                        "endColumns": "40,36,39,44,44,38,40,38,37,38",
+                        "endOffsets": "91,128,168,213,258,297,338,377,415,454"
+                    }
+                },
+                {
+                    "source": "/workspace/lanmirror/app/src/main/res/values/strings.xml",
+                    "from": {
+                        "startLines": "4,3,2",
+                        "startColumns": "4,4,4",
+                        "startOffsets": "157,97,55",
+                        "endColumns": "101,59,41",
+                        "endOffsets": "254,152,92"
+                    },
+                    "to": {
+                        "startLines": "12,13,14",
+                        "startColumns": "4,4,4",
+                        "startOffsets": "459,561,621",
+                        "endColumns": "101,59,41",
+                        "endOffsets": "556,616,658"
+                    }
+                }
+            ]
+        }
+    ]
+}

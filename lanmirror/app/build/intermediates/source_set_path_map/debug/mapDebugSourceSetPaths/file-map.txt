@@ -1,0 +1,7 @@
+com.lanmirror.app-pngs-0 /workspace/lanmirror/app/build/generated/res/pngs/debug
+com.lanmirror.app-resValues-1 /workspace/lanmirror/app/build/generated/res/resValues/debug
+com.lanmirror.app-packageDebugResources-2 /workspace/lanmirror/app/build/intermediates/incremental/debug/packageDebugResources/merged.dir
+com.lanmirror.app-packageDebugResources-3 /workspace/lanmirror/app/build/intermediates/incremental/debug/packageDebugResources/stripped.dir
+com.lanmirror.app-debug-4 /workspace/lanmirror/app/build/intermediates/merged_res/debug/mergeDebugResources
+com.lanmirror.app-debug-5 /workspace/lanmirror/app/src/debug/res
+com.lanmirror.app-main-6 /workspace/lanmirror/app/src/main/res

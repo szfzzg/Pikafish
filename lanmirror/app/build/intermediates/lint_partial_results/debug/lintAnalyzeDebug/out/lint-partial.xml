@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<incidents format="6" by="lint 8.12.0" type="partial_results">
+    <map id="NotificationPermission">
+        <entry
+            name="source"
+            boolean="true"/>
+    </map>
+    <map id="UnsafeImplicitIntentLaunch">
+            <map id="actionsSent">
+                    <map id="android.settings.ACCESSIBILITY_SETTINGS (used to start an activity)">
+                        <location id="0"
+                            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/lanmirror/MainActivity.java"
+                            line="238"
+                            column="27"
+                            startOffset="8124"
+                            endLine="238"
+                            endColumn="77"
+                            endOffset="8174"/>
+                    </map>
+            </map>
+    </map>
+    <map id="UnsafeIntentLaunch">
+            <map id="unprotected">
+                <entry
+                    name="com.lanmirror.MainActivity"
+                    boolean="true"/>
+            </map>
+    </map>
+    <map id="UnusedResources">
+        <location id="R.color.accent"
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/values/colors.xml"
+            line="6"
+            column="12"
+            startOffset="192"
+            endLine="6"
+            endColumn="25"
+            endOffset="205"/>
+        <location id="R.color.danger"
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/values/colors.xml"
+            line="12"
+            column="12"
+            startOffset="425"
+            endLine="12"
+            endColumn="25"
+            endOffset="438"/>
+        <location id="R.color.line"
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/values/colors.xml"
+            line="11"
+            column="12"
+            startOffset="386"
+            endLine="11"
+            endColumn="23"
+            endOffset="397"/>
+        <location id="R.drawable.btn_danger"
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/drawable/btn_danger.xml"
+            line="2"
+            column="1"
+            startOffset="39"
+            endLine="10"
+            endColumn="10"
+            endOffset="326"/>
+        <entry
+            name="model"
+            string="color[card(U),brand(U),brand_soft(U),danger(D),bg(U),text(U),sub(U),brand_dark(U),accent(D),line(D)],drawable[ic_launcher(U),bg_bar(U),bg_card(U),bg_dot(U),bg_header(U),bg_pill(U),btn_danger(D),btn_dark(U),btn_primary(U),btn_soft(U)],id[tv_local(U),tv_share_state(U),tv_share_desc(U),btn_share(U),btn_stop(U),tv_access_state(U),btn_access(U),btn_manual(U),list_devices(U),tv_empty(U),tv_tip(U),surface(U),bar(U),tv_status(U),btn_back(U),btn_home(U),btn_recents(U),btn_close(U),tv_hint(U),tv_name(U),tv_ip(U)],layout[activity_main(U),activity_viewer(U),item_device(U)],string[app_name(U),accessibility_label(U),accessibility_desc(U)],style[AppTheme(U),ViewerTheme(U)],xml[accessibility_service_config(U)];c^0,d^1,f^2,10^3,12^1,13^2,29^4^e^2c^c^5^f^6^12^13^1,2a^b^11,2b^c^d^5^6^1,2f^1^4^7,31^2e;;;"/>
+    </map>
+
+</incidents>
