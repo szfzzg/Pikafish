@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">互控投屏</string>
+    <string name="accessibility_label">互控投屏 · 远程控制</string>
+    <string name="accessibility_desc">允许另一台手机在本机执行点击、滑动、返回、主页等操作。仅用于局域网内的屏幕控制，不会读取或上传你的界面内容。</string>
+</resources>

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<incidents format="6" by="lint 8.12.0" type="partial_results">
+    <map id="NotificationPermission">
+        <entry
+            name="source"
+            boolean="true"/>
+    </map>
+    <map id="UnsafeImplicitIntentLaunch">
+            <map id="actionsSent">
+                    <map id="android.settings.ACCESSIBILITY_SETTINGS (used to start an activity)">
+                        <location id="0"
+                            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/lanmirror/MainActivity.java"
+                            line="250"
+                            column="27"
+                            startOffset="8767"
+                            endLine="250"
+                            endColumn="77"
+                            endOffset="8817"/>
+                    </map>
+            </map>
+    </map>
+    <map id="UnsafeIntentLaunch">
+            <map id="unprotected">
+                <entry
+                    name="com.lanmirror.MainActivity"
+                    boolean="true"/>
+            </map>
+    </map>
+    <map id="UnusedResources">
+        <entry
+            name="model"
+            string="color[card(U),brand(U),brand_soft(U),bg(U),text(U),sub(U),brand_dark(U)],drawable[ic_launcher(U),bg_bar(U),bg_card(U),bg_dot(U),bg_header(U),bg_pill(U),btn_dark(U),btn_primary(U),btn_soft(U)],id[tv_local(U),tv_share_state(U),tv_share_desc(U),btn_share(U),btn_stop(U),tv_access_state(U),btn_access(U),btn_manual(U),list_devices(U),tv_empty(U),tv_tip(U),surface(U),bar(U),tv_status(U),btn_back(U),btn_home(U),btn_recents(U),btn_close(U),tv_hint(U),tv_name(U),tv_ip(U)],layout[activity_main(U),activity_viewer(U),item_device(U)],string[app_name(U),accessibility_label(U),accessibility_desc(U)],style[AppTheme(U),ViewerTheme(U)],xml[accessibility_service_config(U)];9^0,a^1,c^2,e^1,f^2,25^3^b^28^9^4^c^5^e^f^1,26^8^d,27^9^a^4^5^1,2b^1^3^6,2d^2a;;;"/>
+    </map>
+
+</incidents>

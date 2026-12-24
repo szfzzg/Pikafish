@@ -1,0 +1,283 @@
+/workspace/lanmirror/app/build.gradle:12: Warning: Not targeting the latest versions of Android; compatibility modes apply. Consider testing and updating this version. Consult the android.os.Build.VERSION_CODES javadoc for details. [OldTargetApi]
+        targetSdk 34
+        ~~~~~~~~~~~~
+
+   Explanation for issues of type "OldTargetApi":
+   When your application or sdk runs on a version of Android that is more
+   recent than your targetSdkVersion specifies that it has been tested with,
+   various compatibility modes kick in. This ensures that your application
+   continues to work, but it may look out of place. For example, if the
+   targetSdkVersion is less than 14, your app may get an option button in the
+   UI.
+
+   To fix this issue, set the targetSdkVersion to the highest available value.
+   Then test your app to make sure everything works correctly. You may want to
+   consult the compatibility notes to see what changes apply to each version
+   you are adding support for:
+   https://developer.android.com/reference/android/os/Build.VERSION_CODES.html
+   as well as follow this guide:
+   https://developer.android.com/distribute/best-practices/develop/target-sdk.
+   html
+
+   https://developer.android.com/distribute/best-practices/develop/target-sdk.html
+
+/workspace/lanmirror/app/build.gradle:7: Warning: A newer version of compileSdkVersion than 34 is available: 36 [GradleDependency]
+    compileSdk 34
+    ~~~~~~~~~~~~~
+
+   Explanation for issues of type "GradleDependency":
+   This detector looks for usages of libraries where the version you are using
+   is not the current stable release. Using older versions is fine, and there
+   are cases where you deliberately want to stick with an older version.
+   However, you may simply not be aware that a more recent version is
+   available, and that is what this lint check helps find.
+
+/workspace/lanmirror/app/src/main/AndroidManifest.xml:30: Warning: Expecting android:screenOrientation="unspecified" or "fullSensor" for this activity so the user can use the application in any orientation and provide a great experience on Chrome OS devices [LockedOrientationActivity]
+            android:screenOrientation="portrait">
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "LockedOrientationActivity":
+   The <activity> element should not be locked to any orientation so that
+   users can take advantage of the multi-window environments and larger
+   screens available on Android. To fix the issue, consider declaring the
+   corresponding activity element with `screenOrientation="unspecified"`or
+   fullSensor attribute.
+
+   https://developer.android.com/topic/arc/window-management
+
+/workspace/lanmirror/app/src/main/AndroidManifest.xml:30: Warning: Fixed screen orientations will be ignored in most cases, starting from Android 16. Android is moving toward a model where apps are expected to adapt to various orientations, display sizes, and aspect ratios. [DiscouragedApi]
+            android:screenOrientation="portrait">
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/lanmirror/app/src/main/AndroidManifest.xml:41: Warning: Fixed screen orientations will be ignored in most cases, starting from Android 16. Android is moving toward a model where apps are expected to adapt to various orientations, display sizes, and aspect ratios. [DiscouragedApi]
+            android:screenOrientation="sensorLandscape"
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "DiscouragedApi":
+   Discouraged APIs are allowed and are not deprecated, but they may be unfit
+   for common use (e.g. due to slow performance or subtle behavior).
+
+/workspace/lanmirror/app/src/main/java/com/lanmirror/MainActivity.java:175: Warning: Using getString to get device identifiers is not recommended [HardwareIds]
+            String id = Settings.Secure.getString(getContentResolver(), Settings.Secure.ANDROID_ID);
+                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "HardwareIds":
+   Using these device identifiers is not recommended other than for high value
+   fraud prevention and advanced telephony use-cases. For advertising
+   use-cases, use AdvertisingIdClient$Info#getId and for analytics, use
+   InstanceId#getId.
+
+   https://developer.android.com/training/articles/user-data-ids.html
+
+/workspace/lanmirror/app/src/main/AndroidManifest.xml:18: Warning: The attribute android:allowBackup is deprecated from Android 12 and higher and may be removed in future versions. Consider adding the attribute android:dataExtractionRules specifying an @xml resource which configures cloud backups and device transfers on Android 12 and higher. [DataExtractionRules]
+        android:allowBackup="false"
+                             ~~~~~
+
+   Explanation for issues of type "DataExtractionRules":
+   Before Android 12, the attributes android:allowBackup and
+   android:fullBackupContent were used to configure all forms of backup,
+   including cloud backups, device-to-device transfers and adb backup.
+
+   In Android 12 and higher, these attributes have been deprecated and will
+   only apply to cloud backups. You should instead use the attribute
+   android:dataExtractionRules, specifying an @xml resource that configures
+   which files to back up, for cloud backups and for device-to-device
+   transfers, separately. If your minSdkVersion supports older versions,
+   you'll still want to specify an android:fullBackupContent resource if the
+   default behavior is not right for your app.
+
+   https://developer.android.com/about/versions/12/backup-restore#xml-changes
+   https://goo.gle/DataExtractionRules
+
+/workspace/lanmirror/app/src/main/java/com/lanmirror/FileServer.java:276: Warning: Unnecessary; SDK_INT is always >= 24 [ObsoleteSdkInt]
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/lanmirror/app/src/main/java/com/lanmirror/ShareService.java:352: Warning: Unnecessary; SDK_INT is always >= 24 [ObsoleteSdkInt]
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "ObsoleteSdkInt":
+   This check flags version checks that are not necessary, because the
+   minSdkVersion (or surrounding known API level) is already at least as high
+   as the version checked for.
+
+   Similarly, it also looks for resources in -vNN folders, such as values-v14
+   where the version qualifier is less than or equal to the minSdkVersion,
+   where the contents should be merged into the best folder.
+
+/workspace/lanmirror/app/src/main/res/layout/activity_main.xml:224: Warning: Nested weights are bad for performance [NestedWeights]
+                android:layout_weight="1"
+                ~~~~~~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "NestedWeights":
+   Layout weights require a widget to be measured twice. When a LinearLayout
+   with non-zero weights is nested inside another LinearLayout with non-zero
+   weights, then the number of measurements increase exponentially.
+
+/workspace/lanmirror/app/src/main/res/layout/activity_main.xml:5: Warning: Possible overdraw: Root element paints background @color/bg with a theme that also paints a background (inferred theme is @style/AppTheme) [Overdraw]
+    android:background="@color/bg"
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/lanmirror/app/src/main/res/layout/activity_viewer.xml:5: Warning: Possible overdraw: Root element paints background #000000 with a theme that also paints a background (inferred theme is @style/ViewerTheme) [Overdraw]
+    android:background="#000000">
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "Overdraw":
+   If you set a background drawable on a root view, then you should use a
+   custom theme where the theme background is null. Otherwise, the theme
+   background will be painted first, only to have your custom background
+   completely cover it; this is called "overdraw".
+
+   NOTE: This detector relies on figuring out which layouts are associated
+   with which activities based on scanning the Java code, and it's currently
+   doing that using an inexact pattern matching algorithm. Therefore, it can
+   incorrectly conclude which activity the layout is associated with and then
+   wrongly complain that a background-theme is hidden.
+
+   If you want your custom background on multiple pages, then you should
+   consider making a custom theme with your custom background and just using
+   that theme instead of a root element background.
+
+   Of course it's possible that your custom drawable is translucent and you
+   want it to be mixed with the background. However, you will get better
+   performance if you pre-mix the background with your drawable and use that
+   resulting image or color as a custom theme background instead.
+
+/workspace/lanmirror/app/src/main/java/com/lanmirror/ViewerActivity.java:76: Warning: Custom view `SurfaceView` has setOnTouchListener called on it but does not override performClick [ClickableViewAccessibility]
+        surfaceView.setOnTouchListener(this::handleTouch);
+        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "ClickableViewAccessibility":
+   If a View that overrides onTouchEvent or uses an OnTouchListener does not
+   also implement performClick and call it when clicks are detected, the View
+   may not handle accessibility actions properly. Logic handling the click
+   actions should ideally be placed in View#performClick as some accessibility
+   services invoke performClick when a click action should occur.
+
+/workspace/lanmirror/app/src/main/java/com/lanmirror/MainActivity.java:74: Warning: Do not concatenate text displayed with setText. Use resource string with placeholders. [SetTextI18n]
+                "本机：" + selfName + "\nIP：" + Net.localIp()
+                ^
+/workspace/lanmirror/app/src/main/java/com/lanmirror/MainActivity.java:202: Warning: Do not concatenate text displayed with setText. Use resource string with placeholders. [SetTextI18n]
+            tvShareDesc.setText("本机屏幕正在共享中。对端手机在列表中点击本机即可观看；"
+                                ^
+/workspace/lanmirror/app/src/main/java/com/lanmirror/MainActivity.java:207: Warning: Do not concatenate text displayed with setText. Use resource string with placeholders. [SetTextI18n]
+            tvShareDesc.setText("有 " + count + " 台设备已连上本机，但本机尚未开始共享屏幕。"
+                                ^
+/workspace/lanmirror/app/src/main/java/com/lanmirror/MainActivity.java:429: Warning: Do not concatenate text displayed with setText. Use resource string with placeholders. [SetTextI18n]
+            progressText.setText(percent + "%");
+                                 ~~~~~~~~~~~~~
+/workspace/lanmirror/app/src/main/java/com/lanmirror/MainActivity.java:483: Warning: Do not concatenate text displayed with setText. Use resource string with placeholders. [SetTextI18n]
+                    device.ip + " · 控制端口 " + device.controlPort);
+                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/lanmirror/app/src/main/java/com/lanmirror/ViewerActivity.java:72: Warning: Do not concatenate text displayed with setText. Use resource string with placeholders. [SetTextI18n]
+        tvStatus.setText("正在连接 " + host + " …");
+                         ~~~~~~~~~~~~~~~~~~~~~
+/workspace/lanmirror/app/src/main/java/com/lanmirror/ViewerActivity.java:73: Warning: Do not concatenate text displayed with setText. Use resource string with placeholders. [SetTextI18n]
+        tvHint.setText("正在连接 " + host + " …");
+                       ~~~~~~~~~~~~~~~~~~~~~
+/workspace/lanmirror/app/src/main/java/com/lanmirror/ViewerActivity.java:153: Warning: Do not concatenate text displayed with setText. Use resource string with placeholders. [SetTextI18n]
+        tvHint.setText("正在连接 " + host + " …");
+                       ~~~~~~~~~~~~~~~~~~~~~
+/workspace/lanmirror/app/src/main/java/com/lanmirror/ViewerActivity.java:154: Warning: Do not concatenate text displayed with setText. Use resource string with placeholders. [SetTextI18n]
+        tvStatus.setText("正在连接 " + host + " …");
+                         ~~~~~~~~~~~~~~~~~~~~~
+/workspace/lanmirror/app/src/main/java/com/lanmirror/ViewerActivity.java:169: Warning: Do not concatenate text displayed with setText. Use resource string with placeholders. [SetTextI18n]
+                tvStatus.setText(host + " · 已连接");
+                                 ~~~~~~~~~~~~~~~
+/workspace/lanmirror/app/src/main/java/com/lanmirror/ViewerActivity.java:181: Warning: Do not concatenate text displayed with setText. Use resource string with placeholders. [SetTextI18n]
+                tvStatus.setText(host + " · 已连接");
+                                 ~~~~~~~~~~~~~~~
+/workspace/lanmirror/app/src/main/java/com/lanmirror/ViewerActivity.java:189: Warning: Do not concatenate text displayed with setText. Use resource string with placeholders. [SetTextI18n]
+                tvStatus.setText(host + " · " + text);
+                                 ~~~~~~~~~~~~~~~~~~~
+/workspace/lanmirror/app/src/main/java/com/lanmirror/ViewerActivity.java:216: Warning: Do not concatenate text displayed with setText. Use resource string with placeholders. [SetTextI18n]
+                tvHint.setText(text + "\n正在重连…");
+                               ~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "SetTextI18n":
+   When calling TextView#setText
+   * Never call Number#toString() to format numbers; it will not handle
+   fraction separators and locale-specific digits properly. Consider using
+   String#format with proper format specifications (%d or %f) instead.
+   * Do not pass a string literal (e.g. "Hello") to display text. Hardcoded
+   text can not be properly translated to other languages. Consider using
+   Android resource strings instead.
+   * Do not build messages by concatenating text chunks. Such messages can not
+   be properly translated.
+
+   https://developer.android.com/guide/topics/resources/localization.html
+
+/workspace/lanmirror/app/src/main/res/layout/activity_main.xml:64: Warning: Hardcoded string "共享本机屏幕", should use @string resource [HardcodedText]
+                    android:text="共享本机屏幕"
+                    ~~~~~~~~~~~~~~~~~~~~~
+/workspace/lanmirror/app/src/main/res/layout/activity_main.xml:78: Warning: Hardcoded string "未开启", should use @string resource [HardcodedText]
+                    android:text="未开启"
+                    ~~~~~~~~~~~~~~~~~~
+/workspace/lanmirror/app/src/main/res/layout/activity_main.xml:89: Warning: Hardcoded string "开启后，另一台手机可实时看到并操作这块屏幕。", should use @string resource [HardcodedText]
+                android:text="开启后，另一台手机可实时看到并操作这块屏幕。"
+                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/lanmirror/app/src/main/res/layout/activity_main.xml:106: Warning: Hardcoded string "开始共享", should use @string resource [HardcodedText]
+                    android:text="开始共享"
+                    ~~~~~~~~~~~~~~~~~~~
+/workspace/lanmirror/app/src/main/res/layout/activity_main.xml:118: Warning: Hardcoded string "停止共享", should use @string resource [HardcodedText]
+                    android:text="停止共享"
+                    ~~~~~~~~~~~~~~~~~~~
+/workspace/lanmirror/app/src/main/res/layout/activity_main.xml:144: Warning: Hardcoded string "允许他人控制本机", should use @string resource [HardcodedText]
+                    android:text="允许他人控制本机"
+                    ~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/lanmirror/app/src/main/res/layout/activity_main.xml:158: Warning: Hardcoded string "未授权", should use @string resource [HardcodedText]
+                    android:text="未授权"
+                    ~~~~~~~~~~~~~~~~~~
+/workspace/lanmirror/app/src/main/res/layout/activity_main.xml:167: Warning: Hardcoded string "需要在系统设置中开启「互控投屏 · 远程控制」无障碍服务，才能接收远端的点击与滑动。", should use @string resource [HardcodedText]
+                android:text="需要在系统设置中开启「互控投屏 · 远程控制」无障碍服务，才能接收远端的点击与滑动。"
+                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/lanmirror/app/src/main/res/layout/activity_main.xml:178: Warning: Hardcoded string "去开启无障碍服务", should use @string resource [HardcodedText]
+                android:text="去开启无障碍服务"
+                ~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/lanmirror/app/src/main/res/layout/activity_main.xml:201: Warning: Hardcoded string "附近设备", should use @string resource [HardcodedText]
+                    android:text="附近设备"
+                    ~~~~~~~~~~~~~~~~~~~
+/workspace/lanmirror/app/src/main/res/layout/activity_main.xml:214: Warning: Hardcoded string "手动输入 IP", should use @string resource [HardcodedText]
+                    android:text="手动输入 IP"
+                    ~~~~~~~~~~~~~~~~~~~~~~
+/workspace/lanmirror/app/src/main/res/layout/activity_main.xml:236: Warning: Hardcoded string "正在搜索同一 Wi-Fi 下的设备…n请确认另一台手机已打开本应用", should use @string resource [HardcodedText]
+                android:text="正在搜索同一 Wi-Fi 下的设备…\n请确认另一台手机已打开本应用"
+                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/lanmirror/app/src/main/res/layout/activity_main.xml:245: Warning: Hardcoded string "提示：两台手机需连接同一 Wi-Fi（路由器不能开启 AP 隔离）。", should use @string resource [HardcodedText]
+                android:text="提示：两台手机需连接同一 Wi-Fi（路由器不能开启 AP 隔离）。"
+                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/lanmirror/app/src/main/res/layout/activity_viewer.xml:33: Warning: Hardcoded string "正在连接…", should use @string resource [HardcodedText]
+            android:text="正在连接…"
+            ~~~~~~~~~~~~~~~~~~~~
+/workspace/lanmirror/app/src/main/res/layout/activity_viewer.xml:45: Warning: Hardcoded string "返回", should use @string resource [HardcodedText]
+            android:text="返回"
+            ~~~~~~~~~~~~~~~~~
+/workspace/lanmirror/app/src/main/res/layout/activity_viewer.xml:58: Warning: Hardcoded string "主页", should use @string resource [HardcodedText]
+            android:text="主页"
+            ~~~~~~~~~~~~~~~~~
+/workspace/lanmirror/app/src/main/res/layout/activity_viewer.xml:71: Warning: Hardcoded string "多任务", should use @string resource [HardcodedText]
+            android:text="多任务"
+            ~~~~~~~~~~~~~~~~~~
+/workspace/lanmirror/app/src/main/res/layout/activity_viewer.xml:84: Warning: Hardcoded string "断开", should use @string resource [HardcodedText]
+            android:text="断开"
+            ~~~~~~~~~~~~~~~~~
+/workspace/lanmirror/app/src/main/res/layout/activity_viewer.xml:96: Warning: Hardcoded string "正在连接…", should use @string resource [HardcodedText]
+        android:text="正在连接…"
+        ~~~~~~~~~~~~~~~~~~~~
+/workspace/lanmirror/app/src/main/res/layout/item_device.xml:44: Warning: Hardcoded string "连接", should use @string resource [HardcodedText]
+        android:text="连接"
+        ~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "HardcodedText":
+   Hardcoding text attributes directly in layout files is bad for several
+   reasons:
+
+   * When creating configuration variations (for example for landscape or
+   portrait) you have to repeat the actual text (and keep it up to date when
+   making changes)
+
+   * The application cannot be translated to other languages by just adding
+   new translations for existing string resources.
+
+   There are quickfixes to automatically extract this hardcoded string into a
+   resource lookup.
+
+0 errors, 46 warnings

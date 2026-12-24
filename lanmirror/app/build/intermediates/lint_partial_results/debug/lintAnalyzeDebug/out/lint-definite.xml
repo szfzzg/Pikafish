@@ -1,0 +1,638 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<incidents format="6" by="lint 8.12.0" type="incidents">
+
+    <incident
+        id="OldTargetApi"
+        severity="warning"
+        message="Not targeting the latest versions of Android; compatibility modes apply. Consider testing and updating this version. Consult the `android.os.Build.VERSION_CODES` javadoc for details.">
+        <fix-replace
+            description="Update targetSdkVersion to 36"
+            oldString="34"
+            replacement="36"
+            priority="0"/>
+        <location
+            file="${:app*projectDir}/build.gradle"
+            line="12"
+            column="9"
+            startOffset="189"
+            endLine="12"
+            endColumn="21"
+            endOffset="201"/>
+    </incident>
+
+    <incident
+        id="GradleDependency"
+        severity="warning"
+        message="A newer version of `compileSdkVersion` than 34 is available: 36">
+        <fix-replace
+            description="Set compileSdkVersion to 36"
+            oldString="34"
+            replacement="36"
+            priority="0"/>
+        <location
+            file="${:app*projectDir}/build.gradle"
+            line="7"
+            column="5"
+            startOffset="90"
+            endLine="7"
+            endColumn="18"
+            endOffset="103"/>
+    </incident>
+
+    <incident
+        id="DiscouragedApi"
+        severity="warning"
+        message="Fixed screen orientations will be ignored in most cases, starting from Android 16. Android is moving toward a model where apps are expected to adapt to various orientations, display sizes, and aspect ratios.">
+        <show-url
+            description="Show https://developer.android.com/adaptive-apps"
+            url="https://developer.android.com/adaptive-apps"/>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*manifest*0}"
+            line="30"
+            column="13"
+            startOffset="1349"
+            endLine="30"
+            endColumn="49"
+            endOffset="1385"/>
+    </incident>
+
+    <incident
+        id="DiscouragedApi"
+        severity="warning"
+        message="Fixed screen orientations will be ignored in most cases, starting from Android 16. Android is moving toward a model where apps are expected to adapt to various orientations, display sizes, and aspect ratios.">
+        <show-url
+            description="Show https://developer.android.com/adaptive-apps"
+            url="https://developer.android.com/adaptive-apps"/>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*manifest*0}"
+            line="41"
+            column="13"
+            startOffset="1827"
+            endLine="41"
+            endColumn="56"
+            endOffset="1870"/>
+    </incident>
+
+    <incident
+        id="HardwareIds"
+        severity="warning"
+        message="Using `getString` to get device identifiers is not recommended">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/lanmirror/MainActivity.java"
+            line="175"
+            column="25"
+            startOffset="5848"
+            endLine="175"
+            endColumn="100"
+            endOffset="5923"/>
+    </incident>
+
+    <incident
+        id="ObsoleteSdkInt"
+        severity="warning"
+        message="Unnecessary; `SDK_INT` is always >= 24">
+        <fix-data conditional="true"/>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/lanmirror/FileServer.java"
+            line="276"
+            column="17"
+            startOffset="10016"
+            endLine="276"
+            endColumn="63"
+            endOffset="10062"/>
+    </incident>
+
+    <incident
+        id="ObsoleteSdkInt"
+        severity="warning"
+        message="Unnecessary; `SDK_INT` is always >= 24">
+        <fix-data conditional="true"/>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/lanmirror/ShareService.java"
+            line="352"
+            column="13"
+            startOffset="11351"
+            endLine="352"
+            endColumn="59"
+            endOffset="11397"/>
+    </incident>
+
+    <incident
+        id="NestedWeights"
+        severity="warning"
+        message="Nested weights are bad for performance">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/layout/activity_main.xml"
+            line="224"
+            column="17"
+            startOffset="8675"
+            endLine="224"
+            endColumn="42"
+            endOffset="8700"/>
+    </incident>
+
+    <incident
+        id="Overdraw"
+        severity="warning"
+        message="Possible overdraw: Root element paints background `@color/bg` with a theme that also paints a background (inferred theme is `@style/AppTheme`)">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/layout/activity_main.xml"
+            line="5"
+            column="5"
+            startOffset="197"
+            endLine="5"
+            endColumn="35"
+            endOffset="227"/>
+    </incident>
+
+    <incident
+        id="Overdraw"
+        severity="warning"
+        message="Possible overdraw: Root element paints background `#000000` with a theme that also paints a background (inferred theme is `@style/ViewerTheme`)">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/layout/activity_viewer.xml"
+            line="5"
+            column="5"
+            startOffset="196"
+            endLine="5"
+            endColumn="33"
+            endOffset="224"/>
+    </incident>
+
+    <incident
+        id="ClickableViewAccessibility"
+        severity="warning"
+        message="Custom view ``SurfaceView`` has `setOnTouchListener` called on it but does not override `performClick`">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/lanmirror/ViewerActivity.java"
+            line="76"
+            column="9"
+            startOffset="2362"
+            endLine="76"
+            endColumn="58"
+            endOffset="2411"/>
+    </incident>
+
+    <incident
+        id="SetTextI18n"
+        severity="warning"
+        message="Do not concatenate text displayed with `setText`. Use resource string with placeholders.">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/lanmirror/MainActivity.java"
+            line="74"
+            column="17"
+            startOffset="2324"
+            endLine="75"
+            endColumn="61"
+            endOffset="2427"/>
+    </incident>
+
+    <incident
+        id="SetTextI18n"
+        severity="warning"
+        message="Do not concatenate text displayed with `setText`. Use resource string with placeholders.">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/lanmirror/MainActivity.java"
+            line="202"
+            column="33"
+            startOffset="6890"
+            endLine="203"
+            endColumn="48"
+            endOffset="6967"/>
+    </incident>
+
+    <incident
+        id="SetTextI18n"
+        severity="warning"
+        message="Do not concatenate text displayed with `setText`. Use resource string with placeholders.">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/lanmirror/MainActivity.java"
+            line="207"
+            column="33"
+            startOffset="7146"
+            endLine="208"
+            endColumn="43"
+            endOffset="7228"/>
+    </incident>
+
+    <incident
+        id="SetTextI18n"
+        severity="warning"
+        message="Do not concatenate text displayed with `setText`. Use resource string with placeholders.">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/lanmirror/MainActivity.java"
+            line="429"
+            column="34"
+            startOffset="15432"
+            endLine="429"
+            endColumn="47"
+            endOffset="15445"/>
+    </incident>
+
+    <incident
+        id="SetTextI18n"
+        severity="warning"
+        message="Do not concatenate text displayed with `setText`. Use resource string with placeholders.">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/lanmirror/MainActivity.java"
+            line="483"
+            column="21"
+            startOffset="17113"
+            endLine="483"
+            endColumn="64"
+            endOffset="17156"/>
+    </incident>
+
+    <incident
+        id="SetTextI18n"
+        severity="warning"
+        message="Do not concatenate text displayed with `setText`. Use resource string with placeholders.">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/lanmirror/ViewerActivity.java"
+            line="72"
+            column="26"
+            startOffset="2231"
+            endLine="72"
+            endColumn="47"
+            endOffset="2252"/>
+    </incident>
+
+    <incident
+        id="SetTextI18n"
+        severity="warning"
+        message="Do not concatenate text displayed with `setText`. Use resource string with placeholders.">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/lanmirror/ViewerActivity.java"
+            line="73"
+            column="24"
+            startOffset="2278"
+            endLine="73"
+            endColumn="45"
+            endOffset="2299"/>
+    </incident>
+
+    <incident
+        id="SetTextI18n"
+        severity="warning"
+        message="Do not concatenate text displayed with `setText`. Use resource string with placeholders.">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/lanmirror/ViewerActivity.java"
+            line="153"
+            column="24"
+            startOffset="4871"
+            endLine="153"
+            endColumn="45"
+            endOffset="4892"/>
+    </incident>
+
+    <incident
+        id="SetTextI18n"
+        severity="warning"
+        message="Do not concatenate text displayed with `setText`. Use resource string with placeholders.">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/lanmirror/ViewerActivity.java"
+            line="154"
+            column="26"
+            startOffset="4920"
+            endLine="154"
+            endColumn="47"
+            endOffset="4941"/>
+    </incident>
+
+    <incident
+        id="SetTextI18n"
+        severity="warning"
+        message="Do not concatenate text displayed with `setText`. Use resource string with placeholders.">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/lanmirror/ViewerActivity.java"
+            line="169"
+            column="34"
+            startOffset="5519"
+            endLine="169"
+            endColumn="49"
+            endOffset="5534"/>
+    </incident>
+
+    <incident
+        id="SetTextI18n"
+        severity="warning"
+        message="Do not concatenate text displayed with `setText`. Use resource string with placeholders.">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/lanmirror/ViewerActivity.java"
+            line="181"
+            column="34"
+            startOffset="5909"
+            endLine="181"
+            endColumn="49"
+            endOffset="5924"/>
+    </incident>
+
+    <incident
+        id="SetTextI18n"
+        severity="warning"
+        message="Do not concatenate text displayed with `setText`. Use resource string with placeholders.">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/lanmirror/ViewerActivity.java"
+            line="189"
+            column="34"
+            startOffset="6147"
+            endLine="189"
+            endColumn="53"
+            endOffset="6166"/>
+    </incident>
+
+    <incident
+        id="SetTextI18n"
+        severity="warning"
+        message="Do not concatenate text displayed with `setText`. Use resource string with placeholders.">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/lanmirror/ViewerActivity.java"
+            line="216"
+            column="32"
+            startOffset="7060"
+            endLine="216"
+            endColumn="48"
+            endOffset="7076"/>
+    </incident>
+
+    <incident
+        id="HardcodedText"
+        severity="warning"
+        message="Hardcoded string &quot;共享本机屏幕&quot;, should use `@string` resource">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/layout/activity_main.xml"
+            line="64"
+            column="21"
+            startOffset="2244"
+            endLine="64"
+            endColumn="42"
+            endOffset="2265"/>
+    </incident>
+
+    <incident
+        id="HardcodedText"
+        severity="warning"
+        message="Hardcoded string &quot;未开启&quot;, should use `@string` resource">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/layout/activity_main.xml"
+            line="78"
+            column="21"
+            startOffset="2869"
+            endLine="78"
+            endColumn="39"
+            endOffset="2887"/>
+    </incident>
+
+    <incident
+        id="HardcodedText"
+        severity="warning"
+        message="Hardcoded string &quot;开启后，另一台手机可实时看到并操作这块屏幕。&quot;, should use `@string` resource">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/layout/activity_main.xml"
+            line="89"
+            column="17"
+            startOffset="3300"
+            endLine="89"
+            endColumn="54"
+            endOffset="3337"/>
+    </incident>
+
+    <incident
+        id="HardcodedText"
+        severity="warning"
+        message="Hardcoded string &quot;开始共享&quot;, should use `@string` resource">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/layout/activity_main.xml"
+            line="106"
+            column="21"
+            startOffset="4003"
+            endLine="106"
+            endColumn="40"
+            endOffset="4022"/>
+    </incident>
+
+    <incident
+        id="HardcodedText"
+        severity="warning"
+        message="Hardcoded string &quot;停止共享&quot;, should use `@string` resource">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/layout/activity_main.xml"
+            line="118"
+            column="21"
+            startOffset="4513"
+            endLine="118"
+            endColumn="40"
+            endOffset="4532"/>
+    </incident>
+
+    <incident
+        id="HardcodedText"
+        severity="warning"
+        message="Hardcoded string &quot;允许他人控制本机&quot;, should use `@string` resource">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/layout/activity_main.xml"
+            line="144"
+            column="21"
+            startOffset="5465"
+            endLine="144"
+            endColumn="44"
+            endOffset="5488"/>
+    </incident>
+
+    <incident
+        id="HardcodedText"
+        severity="warning"
+        message="Hardcoded string &quot;未授权&quot;, should use `@string` resource">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/layout/activity_main.xml"
+            line="158"
+            column="21"
+            startOffset="6093"
+            endLine="158"
+            endColumn="39"
+            endOffset="6111"/>
+    </incident>
+
+    <incident
+        id="HardcodedText"
+        severity="warning"
+        message="Hardcoded string &quot;需要在系统设置中开启「互控投屏 · 远程控制」无障碍服务，才能接收远端的点击与滑动。&quot;, should use `@string` resource">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/layout/activity_main.xml"
+            line="167"
+            column="17"
+            startOffset="6429"
+            endLine="167"
+            endColumn="74"
+            endOffset="6486"/>
+    </incident>
+
+    <incident
+        id="HardcodedText"
+        severity="warning"
+        message="Hardcoded string &quot;去开启无障碍服务&quot;, should use `@string` resource">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/layout/activity_main.xml"
+            line="178"
+            column="17"
+            startOffset="6903"
+            endLine="178"
+            endColumn="40"
+            endOffset="6926"/>
+    </incident>
+
+    <incident
+        id="HardcodedText"
+        severity="warning"
+        message="Hardcoded string &quot;附近设备&quot;, should use `@string` resource">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/layout/activity_main.xml"
+            line="201"
+            column="21"
+            startOffset="7731"
+            endLine="201"
+            endColumn="40"
+            endOffset="7750"/>
+    </incident>
+
+    <incident
+        id="HardcodedText"
+        severity="warning"
+        message="Hardcoded string &quot;手动输入 IP&quot;, should use `@string` resource">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/layout/activity_main.xml"
+            line="214"
+            column="21"
+            startOffset="8295"
+            endLine="214"
+            endColumn="43"
+            endOffset="8317"/>
+    </incident>
+
+    <incident
+        id="HardcodedText"
+        severity="warning"
+        message="Hardcoded string &quot;正在搜索同一 Wi-Fi 下的设备…\n请确认另一台手机已打开本应用&quot;, should use `@string` resource">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/layout/activity_main.xml"
+            line="236"
+            column="17"
+            startOffset="9145"
+            endLine="236"
+            endColumn="66"
+            endOffset="9194"/>
+    </incident>
+
+    <incident
+        id="HardcodedText"
+        severity="warning"
+        message="Hardcoded string &quot;提示：两台手机需连接同一 Wi-Fi（路由器不能开启 AP 隔离）。&quot;, should use `@string` resource">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/layout/activity_main.xml"
+            line="245"
+            column="17"
+            startOffset="9511"
+            endLine="245"
+            endColumn="66"
+            endOffset="9560"/>
+    </incident>
+
+    <incident
+        id="HardcodedText"
+        severity="warning"
+        message="Hardcoded string &quot;正在连接…&quot;, should use `@string` resource">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/layout/activity_viewer.xml"
+            line="33"
+            column="13"
+            startOffset="1122"
+            endLine="33"
+            endColumn="33"
+            endOffset="1142"/>
+    </incident>
+
+    <incident
+        id="HardcodedText"
+        severity="warning"
+        message="Hardcoded string &quot;返回&quot;, should use `@string` resource">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/layout/activity_viewer.xml"
+            line="45"
+            column="13"
+            startOffset="1548"
+            endLine="45"
+            endColumn="30"
+            endOffset="1565"/>
+    </incident>
+
+    <incident
+        id="HardcodedText"
+        severity="warning"
+        message="Hardcoded string &quot;主页&quot;, should use `@string` resource">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/layout/activity_viewer.xml"
+            line="58"
+            column="13"
+            startOffset="2016"
+            endLine="58"
+            endColumn="30"
+            endOffset="2033"/>
+    </incident>
+
+    <incident
+        id="HardcodedText"
+        severity="warning"
+        message="Hardcoded string &quot;多任务&quot;, should use `@string` resource">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/layout/activity_viewer.xml"
+            line="71"
+            column="13"
+            startOffset="2487"
+            endLine="71"
+            endColumn="31"
+            endOffset="2505"/>
+    </incident>
+
+    <incident
+        id="HardcodedText"
+        severity="warning"
+        message="Hardcoded string &quot;断开&quot;, should use `@string` resource">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/layout/activity_viewer.xml"
+            line="84"
+            column="13"
+            startOffset="2957"
+            endLine="84"
+            endColumn="30"
+            endOffset="2974"/>
+    </incident>
+
+    <incident
+        id="HardcodedText"
+        severity="warning"
+        message="Hardcoded string &quot;正在连接…&quot;, should use `@string` resource">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/layout/activity_viewer.xml"
+            line="96"
+            column="9"
+            startOffset="3332"
+            endLine="96"
+            endColumn="29"
+            endOffset="3352"/>
+    </incident>
+
+    <incident
+        id="HardcodedText"
+        severity="warning"
+        message="Hardcoded string &quot;连接&quot;, should use `@string` resource">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/layout/item_device.xml"
+            line="44"
+            column="9"
+            startOffset="1428"
+            endLine="44"
+            endColumn="26"
+            endOffset="1445"/>
+    </incident>
+
+</incidents>
