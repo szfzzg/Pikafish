@@ -1,0 +1,44 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.lanmirror'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "com.lanmirror"
+        minSdk 24
+        targetSdk 34
+        versionCode 5
+        versionName "1.4"
+    }
+
+    signingConfigs {
+        release {
+            storeFile file('../keystore/lanmirror.jks')
+            storePassword 'lanmirror123456'
+            keyAlias 'lanmirror'
+            keyPassword 'lanmirror123456'
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.release
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    lint {
+        abortOnError false
+    }
+}
+
+dependencies {
+}

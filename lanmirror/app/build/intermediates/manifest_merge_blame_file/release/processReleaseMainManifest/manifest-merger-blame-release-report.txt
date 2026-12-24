@@ -1,0 +1,127 @@
+1<?xml version="1.0" encoding="utf-8"?>
+2<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+3    package="com.lanmirror"
+4    android:versionCode="5"
+5    android:versionName="1.4" >
+6
+7    <uses-sdk
+8        android:minSdkVersion="24"
+9        android:targetSdkVersion="34" />
+10
+11    <uses-permission android:name="android.permission.INTERNET" />
+11-->/workspace/lanmirror/app/src/main/AndroidManifest.xml:4:5-67
+11-->/workspace/lanmirror/app/src/main/AndroidManifest.xml:4:22-64
+12    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+12-->/workspace/lanmirror/app/src/main/AndroidManifest.xml:5:5-79
+12-->/workspace/lanmirror/app/src/main/AndroidManifest.xml:5:22-76
+13    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+13-->/workspace/lanmirror/app/src/main/AndroidManifest.xml:6:5-76
+13-->/workspace/lanmirror/app/src/main/AndroidManifest.xml:6:22-73
+14    <uses-permission android:name="android.permission.CHANGE_WIFI_MULTICAST_STATE" />
+14-->/workspace/lanmirror/app/src/main/AndroidManifest.xml:7:5-86
+14-->/workspace/lanmirror/app/src/main/AndroidManifest.xml:7:22-83
+15    <uses-permission android:name="android.permission.WAKE_LOCK" />
+15-->/workspace/lanmirror/app/src/main/AndroidManifest.xml:8:5-68
+15-->/workspace/lanmirror/app/src/main/AndroidManifest.xml:8:22-65
+16    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+16-->/workspace/lanmirror/app/src/main/AndroidManifest.xml:9:5-77
+16-->/workspace/lanmirror/app/src/main/AndroidManifest.xml:9:22-74
+17    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+17-->/workspace/lanmirror/app/src/main/AndroidManifest.xml:10:5-77
+17-->/workspace/lanmirror/app/src/main/AndroidManifest.xml:10:22-74
+18    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PROJECTION" />
+18-->/workspace/lanmirror/app/src/main/AndroidManifest.xml:11:5-94
+18-->/workspace/lanmirror/app/src/main/AndroidManifest.xml:11:22-91
+19    <uses-permission
+19-->/workspace/lanmirror/app/src/main/AndroidManifest.xml:12:5-14:38
+20        android:name="android.permission.WRITE_EXTERNAL_STORAGE"
+20-->/workspace/lanmirror/app/src/main/AndroidManifest.xml:13:9-65
+21        android:maxSdkVersion="28" />
+21-->/workspace/lanmirror/app/src/main/AndroidManifest.xml:14:9-35
+22
+23    <application
+23-->/workspace/lanmirror/app/src/main/AndroidManifest.xml:16:5-60:19
+24        android:name="com.lanmirror.App"
+24-->/workspace/lanmirror/app/src/main/AndroidManifest.xml:17:9-28
+25        android:allowBackup="false"
+25-->/workspace/lanmirror/app/src/main/AndroidManifest.xml:18:9-36
+26        android:extractNativeLibs="false"
+27        android:icon="@drawable/ic_launcher"
+27-->/workspace/lanmirror/app/src/main/AndroidManifest.xml:19:9-45
+28        android:label="@string/app_name"
+28-->/workspace/lanmirror/app/src/main/AndroidManifest.xml:20:9-41
+29        android:requestLegacyExternalStorage="true"
+29-->/workspace/lanmirror/app/src/main/AndroidManifest.xml:21:9-52
+30        android:supportsRtl="true"
+30-->/workspace/lanmirror/app/src/main/AndroidManifest.xml:22:9-35
+31        android:theme="@style/AppTheme"
+31-->/workspace/lanmirror/app/src/main/AndroidManifest.xml:23:9-40
+32        android:usesCleartextTraffic="true" >
+32-->/workspace/lanmirror/app/src/main/AndroidManifest.xml:24:9-44
+33        <activity
+33-->/workspace/lanmirror/app/src/main/AndroidManifest.xml:26:9-35:20
+34            android:name="com.lanmirror.MainActivity"
+34-->/workspace/lanmirror/app/src/main/AndroidManifest.xml:27:13-41
+35            android:exported="true"
+35-->/workspace/lanmirror/app/src/main/AndroidManifest.xml:28:13-36
+36            android:launchMode="singleTop"
+36-->/workspace/lanmirror/app/src/main/AndroidManifest.xml:29:13-43
+37            android:screenOrientation="portrait" >
+37-->/workspace/lanmirror/app/src/main/AndroidManifest.xml:30:13-49
+38            <intent-filter>
+38-->/workspace/lanmirror/app/src/main/AndroidManifest.xml:31:13-34:29
+39                <action android:name="android.intent.action.MAIN" />
+39-->/workspace/lanmirror/app/src/main/AndroidManifest.xml:32:17-69
+39-->/workspace/lanmirror/app/src/main/AndroidManifest.xml:32:25-66
+40
+41                <category android:name="android.intent.category.LAUNCHER" />
+41-->/workspace/lanmirror/app/src/main/AndroidManifest.xml:33:17-77
+41-->/workspace/lanmirror/app/src/main/AndroidManifest.xml:33:27-74
+42            </intent-filter>
+43        </activity>
+44        <activity
+44-->/workspace/lanmirror/app/src/main/AndroidManifest.xml:37:9-41:50
+45            android:name="com.lanmirror.ViewerActivity"
+45-->/workspace/lanmirror/app/src/main/AndroidManifest.xml:38:13-43
+46            android:configChanges="orientation|screenSize|keyboardHidden|smallestScreenSize|screenLayout"
+46-->/workspace/lanmirror/app/src/main/AndroidManifest.xml:39:13-106
+47            android:exported="false"
+47-->/workspace/lanmirror/app/src/main/AndroidManifest.xml:40:13-37
+48            android:theme="@style/ViewerTheme" />
+48-->/workspace/lanmirror/app/src/main/AndroidManifest.xml:41:13-47
+49
+50        <service
+50-->/workspace/lanmirror/app/src/main/AndroidManifest.xml:43:9-46:63
+51            android:name="com.lanmirror.ShareService"
+51-->/workspace/lanmirror/app/src/main/AndroidManifest.xml:44:13-41
+52            android:exported="false"
+52-->/workspace/lanmirror/app/src/main/AndroidManifest.xml:45:13-37
+53            android:foregroundServiceType="mediaProjection" />
+53-->/workspace/lanmirror/app/src/main/AndroidManifest.xml:46:13-60
+54        <service
+54-->/workspace/lanmirror/app/src/main/AndroidManifest.xml:48:9-59:19
+55            android:name="com.lanmirror.RemoteAccessibilityService"
+55-->/workspace/lanmirror/app/src/main/AndroidManifest.xml:49:13-55
+56            android:exported="true"
+56-->/workspace/lanmirror/app/src/main/AndroidManifest.xml:50:13-36
+57            android:label="@string/accessibility_label"
+57-->/workspace/lanmirror/app/src/main/AndroidManifest.xml:51:13-56
+58            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE" >
+58-->/workspace/lanmirror/app/src/main/AndroidManifest.xml:52:13-79
+59            <intent-filter>
+59-->/workspace/lanmirror/app/src/main/AndroidManifest.xml:53:13-55:29
+60                <action android:name="android.accessibilityservice.AccessibilityService" />
+60-->/workspace/lanmirror/app/src/main/AndroidManifest.xml:54:17-92
+60-->/workspace/lanmirror/app/src/main/AndroidManifest.xml:54:25-89
+61            </intent-filter>
+62
+63            <meta-data
+63-->/workspace/lanmirror/app/src/main/AndroidManifest.xml:56:13-58:72
+64                android:name="android.accessibilityservice"
+64-->/workspace/lanmirror/app/src/main/AndroidManifest.xml:57:17-60
+65                android:resource="@xml/accessibility_service_config" />
+65-->/workspace/lanmirror/app/src/main/AndroidManifest.xml:58:17-69
+66        </service>
+67    </application>
+68
+69</manifest>
