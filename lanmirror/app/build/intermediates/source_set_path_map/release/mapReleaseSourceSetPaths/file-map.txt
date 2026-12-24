@@ -1,0 +1,7 @@
+com.lanmirror.app-pngs-0 /workspace/lanmirror/app/build/generated/res/pngs/release
+com.lanmirror.app-resValues-1 /workspace/lanmirror/app/build/generated/res/resValues/release
+com.lanmirror.app-packageReleaseResources-2 /workspace/lanmirror/app/build/intermediates/incremental/release/packageReleaseResources/merged.dir
+com.lanmirror.app-packageReleaseResources-3 /workspace/lanmirror/app/build/intermediates/incremental/release/packageReleaseResources/stripped.dir
+com.lanmirror.app-release-4 /workspace/lanmirror/app/build/intermediates/merged_res/release/mergeReleaseResources
+com.lanmirror.app-main-5 /workspace/lanmirror/app/src/main/res
+com.lanmirror.app-release-6 /workspace/lanmirror/app/src/release/res

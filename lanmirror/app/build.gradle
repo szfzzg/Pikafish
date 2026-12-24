@@ -10,13 +10,23 @@ android {
         applicationId "com.lanmirror"
         minSdk 24
         targetSdk 34
-        versionCode 3
-        versionName "1.2"
+        versionCode 4
+        versionName "1.3"
+    }
+
+    signingConfigs {
+        release {
+            storeFile file('../keystore/lanmirror.jks')
+            storePassword 'lanmirror123456'
+            keyAlias 'lanmirror'
+            keyPassword 'lanmirror123456'
+        }
     }
 
     buildTypes {
         release {
             minifyEnabled false
+            signingConfig signingConfigs.release
         }
     }
 
