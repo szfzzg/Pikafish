@@ -1,0 +1,326 @@
+1<?xml version="1.0" encoding="utf-8"?>
+2<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+3    package="com.pingyi.screentranslate"
+4    android:versionCode="1"
+5    android:versionName="1.0.0" >
+6
+7    <uses-sdk
+8        android:minSdkVersion="24"
+9        android:targetSdkVersion="34" />
+10
+11    <uses-permission android:name="android.permission.INTERNET" />
+11-->/workspace/ScreenTranslate/app/src/main/AndroidManifest.xml:4:5-67
+11-->/workspace/ScreenTranslate/app/src/main/AndroidManifest.xml:4:22-64
+12    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+12-->/workspace/ScreenTranslate/app/src/main/AndroidManifest.xml:5:5-79
+12-->/workspace/ScreenTranslate/app/src/main/AndroidManifest.xml:5:22-76
+13    <uses-permission android:name="android.permission.CAMERA" />
+13-->/workspace/ScreenTranslate/app/src/main/AndroidManifest.xml:6:5-65
+13-->/workspace/ScreenTranslate/app/src/main/AndroidManifest.xml:6:22-62
+14    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+14-->/workspace/ScreenTranslate/app/src/main/AndroidManifest.xml:7:5-78
+14-->/workspace/ScreenTranslate/app/src/main/AndroidManifest.xml:7:22-75
+15    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+15-->/workspace/ScreenTranslate/app/src/main/AndroidManifest.xml:8:5-77
+15-->/workspace/ScreenTranslate/app/src/main/AndroidManifest.xml:8:22-74
+16    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PROJECTION" />
+16-->/workspace/ScreenTranslate/app/src/main/AndroidManifest.xml:9:5-94
+16-->/workspace/ScreenTranslate/app/src/main/AndroidManifest.xml:9:22-91
+17    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+17-->/workspace/ScreenTranslate/app/src/main/AndroidManifest.xml:10:5-77
+17-->/workspace/ScreenTranslate/app/src/main/AndroidManifest.xml:10:22-74
+18
+19    <uses-feature
+19-->/workspace/ScreenTranslate/app/src/main/AndroidManifest.xml:12:5-14:36
+20        android:name="android.hardware.camera.any"
+20-->/workspace/ScreenTranslate/app/src/main/AndroidManifest.xml:13:9-51
+21        android:required="false" />
+21-->/workspace/ScreenTranslate/app/src/main/AndroidManifest.xml:14:9-33
+22
+23    <permission
+23-->[androidx.core:core:1.15.0] /root/.gradle/caches/8.14.9/transforms/480e7091d9a4defcc08e3a7d895e43c9/transformed/core-1.15.0/AndroidManifest.xml:22:5-24:47
+24        android:name="com.pingyi.screentranslate.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+24-->[androidx.core:core:1.15.0] /root/.gradle/caches/8.14.9/transforms/480e7091d9a4defcc08e3a7d895e43c9/transformed/core-1.15.0/AndroidManifest.xml:23:9-81
+25        android:protectionLevel="signature" />
+25-->[androidx.core:core:1.15.0] /root/.gradle/caches/8.14.9/transforms/480e7091d9a4defcc08e3a7d895e43c9/transformed/core-1.15.0/AndroidManifest.xml:24:9-44
+26
+27    <uses-permission android:name="com.pingyi.screentranslate.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" />
+27-->[androidx.core:core:1.15.0] /root/.gradle/caches/8.14.9/transforms/480e7091d9a4defcc08e3a7d895e43c9/transformed/core-1.15.0/AndroidManifest.xml:26:5-97
+27-->[androidx.core:core:1.15.0] /root/.gradle/caches/8.14.9/transforms/480e7091d9a4defcc08e3a7d895e43c9/transformed/core-1.15.0/AndroidManifest.xml:26:22-94
+28
+29    <application
+29-->/workspace/ScreenTranslate/app/src/main/AndroidManifest.xml:16:5-66:19
+30        android:allowBackup="false"
+30-->/workspace/ScreenTranslate/app/src/main/AndroidManifest.xml:17:9-36
+31        android:appComponentFactory="androidx.core.app.CoreComponentFactory"
+31-->[androidx.core:core:1.15.0] /root/.gradle/caches/8.14.9/transforms/480e7091d9a4defcc08e3a7d895e43c9/transformed/core-1.15.0/AndroidManifest.xml:28:18-86
+32        android:extractNativeLibs="false"
+33        android:icon="@mipmap/ic_launcher"
+33-->/workspace/ScreenTranslate/app/src/main/AndroidManifest.xml:18:9-43
+34        android:label="@string/app_name"
+34-->/workspace/ScreenTranslate/app/src/main/AndroidManifest.xml:19:9-41
+35        android:roundIcon="@mipmap/ic_launcher"
+35-->/workspace/ScreenTranslate/app/src/main/AndroidManifest.xml:20:9-48
+36        android:supportsRtl="true"
+36-->/workspace/ScreenTranslate/app/src/main/AndroidManifest.xml:21:9-35
+37        android:theme="@style/Theme.PingYi" >
+37-->/workspace/ScreenTranslate/app/src/main/AndroidManifest.xml:22:9-44
+38        <activity
+38-->/workspace/ScreenTranslate/app/src/main/AndroidManifest.xml:24:9-32:20
+39            android:name="com.pingyi.screentranslate.MainActivity"
+39-->/workspace/ScreenTranslate/app/src/main/AndroidManifest.xml:25:13-41
+40            android:exported="true"
+40-->/workspace/ScreenTranslate/app/src/main/AndroidManifest.xml:26:13-36
+41            android:screenOrientation="portrait" >
+41-->/workspace/ScreenTranslate/app/src/main/AndroidManifest.xml:27:13-49
+42            <intent-filter>
+42-->/workspace/ScreenTranslate/app/src/main/AndroidManifest.xml:28:13-31:29
+43                <action android:name="android.intent.action.MAIN" />
+43-->/workspace/ScreenTranslate/app/src/main/AndroidManifest.xml:29:17-69
+43-->/workspace/ScreenTranslate/app/src/main/AndroidManifest.xml:29:25-66
+44
+45                <category android:name="android.intent.category.LAUNCHER" />
+45-->/workspace/ScreenTranslate/app/src/main/AndroidManifest.xml:30:17-77
+45-->/workspace/ScreenTranslate/app/src/main/AndroidManifest.xml:30:27-74
+46            </intent-filter>
+47        </activity>
+48        <activity
+48-->/workspace/ScreenTranslate/app/src/main/AndroidManifest.xml:34:9-50:20
+49            android:name="com.pingyi.screentranslate.FullScreenActivity"
+49-->/workspace/ScreenTranslate/app/src/main/AndroidManifest.xml:35:13-47
+50            android:exported="true"
+50-->/workspace/ScreenTranslate/app/src/main/AndroidManifest.xml:36:13-36
+51            android:launchMode="singleTop"
+51-->/workspace/ScreenTranslate/app/src/main/AndroidManifest.xml:37:13-43
+52            android:screenOrientation="portrait"
+52-->/workspace/ScreenTranslate/app/src/main/AndroidManifest.xml:38:13-49
+53            android:windowSoftInputMode="adjustResize" >
+53-->/workspace/ScreenTranslate/app/src/main/AndroidManifest.xml:39:13-55
+54            <intent-filter>
+54-->/workspace/ScreenTranslate/app/src/main/AndroidManifest.xml:40:13-44:29
+55                <action android:name="android.intent.action.SEND" />
+55-->/workspace/ScreenTranslate/app/src/main/AndroidManifest.xml:41:17-69
+55-->/workspace/ScreenTranslate/app/src/main/AndroidManifest.xml:41:25-66
+56
+57                <category android:name="android.intent.category.DEFAULT" />
+57-->/workspace/ScreenTranslate/app/src/main/AndroidManifest.xml:42:17-76
+57-->/workspace/ScreenTranslate/app/src/main/AndroidManifest.xml:42:27-73
+58
+59                <data android:mimeType="text/plain" />
+59-->/workspace/ScreenTranslate/app/src/main/AndroidManifest.xml:43:17-55
+59-->/workspace/ScreenTranslate/app/src/main/AndroidManifest.xml:43:23-52
+60            </intent-filter>
+61            <intent-filter>
+61-->/workspace/ScreenTranslate/app/src/main/AndroidManifest.xml:45:13-49:29
+62                <action android:name="android.intent.action.PROCESS_TEXT" />
+62-->/workspace/ScreenTranslate/app/src/main/AndroidManifest.xml:46:17-77
+62-->/workspace/ScreenTranslate/app/src/main/AndroidManifest.xml:46:25-74
+63
+64                <category android:name="android.intent.category.DEFAULT" />
+64-->/workspace/ScreenTranslate/app/src/main/AndroidManifest.xml:42:17-76
+64-->/workspace/ScreenTranslate/app/src/main/AndroidManifest.xml:42:27-73
+65
+66                <data android:mimeType="text/plain" />
+66-->/workspace/ScreenTranslate/app/src/main/AndroidManifest.xml:43:17-55
+66-->/workspace/ScreenTranslate/app/src/main/AndroidManifest.xml:43:23-52
+67            </intent-filter>
+68        </activity>
+69        <activity
+69-->/workspace/ScreenTranslate/app/src/main/AndroidManifest.xml:52:9-55:52
+70            android:name="com.pingyi.screentranslate.ScanActivity"
+70-->/workspace/ScreenTranslate/app/src/main/AndroidManifest.xml:53:13-41
+71            android:exported="false"
+71-->/workspace/ScreenTranslate/app/src/main/AndroidManifest.xml:54:13-37
+72            android:screenOrientation="portrait" />
+72-->/workspace/ScreenTranslate/app/src/main/AndroidManifest.xml:55:13-49
+73        <activity
+73-->/workspace/ScreenTranslate/app/src/main/AndroidManifest.xml:57:9-60:52
+74            android:name="com.pingyi.screentranslate.ScanResultActivity"
+74-->/workspace/ScreenTranslate/app/src/main/AndroidManifest.xml:58:13-47
+75            android:exported="false"
+75-->/workspace/ScreenTranslate/app/src/main/AndroidManifest.xml:59:13-37
+76            android:screenOrientation="portrait" />
+76-->/workspace/ScreenTranslate/app/src/main/AndroidManifest.xml:60:13-49
+77
+78        <service
+78-->/workspace/ScreenTranslate/app/src/main/AndroidManifest.xml:62:9-65:63
+79            android:name="com.pingyi.screentranslate.service.ScreenTranslateService"
+79-->/workspace/ScreenTranslate/app/src/main/AndroidManifest.xml:63:13-59
+80            android:exported="false"
+80-->/workspace/ScreenTranslate/app/src/main/AndroidManifest.xml:64:13-37
+81            android:foregroundServiceType="mediaProjection" />
+81-->/workspace/ScreenTranslate/app/src/main/AndroidManifest.xml:65:13-60
+82        <service
+82-->[androidx.camera:camera-camera2:1.4.1] /root/.gradle/caches/8.14.9/transforms/300cbe85dff3e9e6ab6b018bca4f37ff/transformed/camera-camera2-1.4.1/AndroidManifest.xml:24:9-33:19
+83            android:name="androidx.camera.core.impl.MetadataHolderService"
+83-->[androidx.camera:camera-camera2:1.4.1] /root/.gradle/caches/8.14.9/transforms/300cbe85dff3e9e6ab6b018bca4f37ff/transformed/camera-camera2-1.4.1/AndroidManifest.xml:25:13-75
+84            android:enabled="false"
+84-->[androidx.camera:camera-camera2:1.4.1] /root/.gradle/caches/8.14.9/transforms/300cbe85dff3e9e6ab6b018bca4f37ff/transformed/camera-camera2-1.4.1/AndroidManifest.xml:26:13-36
+85            android:exported="false" >
+85-->[androidx.camera:camera-camera2:1.4.1] /root/.gradle/caches/8.14.9/transforms/300cbe85dff3e9e6ab6b018bca4f37ff/transformed/camera-camera2-1.4.1/AndroidManifest.xml:27:13-37
+86            <meta-data
+86-->[androidx.camera:camera-camera2:1.4.1] /root/.gradle/caches/8.14.9/transforms/300cbe85dff3e9e6ab6b018bca4f37ff/transformed/camera-camera2-1.4.1/AndroidManifest.xml:30:13-32:89
+87                android:name="androidx.camera.core.impl.MetadataHolderService.DEFAULT_CONFIG_PROVIDER"
+87-->[androidx.camera:camera-camera2:1.4.1] /root/.gradle/caches/8.14.9/transforms/300cbe85dff3e9e6ab6b018bca4f37ff/transformed/camera-camera2-1.4.1/AndroidManifest.xml:31:17-103
+88                android:value="androidx.camera.camera2.Camera2Config$DefaultProvider" />
+88-->[androidx.camera:camera-camera2:1.4.1] /root/.gradle/caches/8.14.9/transforms/300cbe85dff3e9e6ab6b018bca4f37ff/transformed/camera-camera2-1.4.1/AndroidManifest.xml:32:17-86
+89        </service>
+90        <service
+90-->[com.google.mlkit:translate:17.0.3] /root/.gradle/caches/8.14.9/transforms/919bdc9907a915aecefe4b08b8db913b/transformed/translate-17.0.3/AndroidManifest.xml:11:9-17:19
+91            android:name="com.google.mlkit.common.internal.MlKitComponentDiscoveryService"
+91-->[com.google.mlkit:translate:17.0.3] /root/.gradle/caches/8.14.9/transforms/919bdc9907a915aecefe4b08b8db913b/transformed/translate-17.0.3/AndroidManifest.xml:12:13-91
+92            android:directBootAware="true"
+92-->[com.google.mlkit:common:18.11.0] /root/.gradle/caches/8.14.9/transforms/a5f8e44fc80835a7349732d08022234d/transformed/common-18.11.0/AndroidManifest.xml:17:13-43
+93            android:exported="false" >
+93-->[com.google.mlkit:translate:17.0.3] /root/.gradle/caches/8.14.9/transforms/919bdc9907a915aecefe4b08b8db913b/transformed/translate-17.0.3/AndroidManifest.xml:13:13-37
+94            <meta-data
+94-->[com.google.mlkit:translate:17.0.3] /root/.gradle/caches/8.14.9/transforms/919bdc9907a915aecefe4b08b8db913b/transformed/translate-17.0.3/AndroidManifest.xml:14:13-16:85
+95                android:name="com.google.firebase.components:com.google.mlkit.nl.translate.NaturalLanguageTranslateRegistrar"
+95-->[com.google.mlkit:translate:17.0.3] /root/.gradle/caches/8.14.9/transforms/919bdc9907a915aecefe4b08b8db913b/transformed/translate-17.0.3/AndroidManifest.xml:15:17-126
+96                android:value="com.google.firebase.components.ComponentRegistrar" />
+96-->[com.google.mlkit:translate:17.0.3] /root/.gradle/caches/8.14.9/transforms/919bdc9907a915aecefe4b08b8db913b/transformed/translate-17.0.3/AndroidManifest.xml:16:17-82
+97            <meta-data
+97-->[com.google.android.gms:play-services-mlkit-text-recognition-common:19.1.0] /root/.gradle/caches/8.14.9/transforms/33c06514e8a129b0fe53ef2a018e5524/transformed/play-services-mlkit-text-recognition-common-19.1.0/AndroidManifest.xml:12:13-14:85
+98                android:name="com.google.firebase.components:com.google.mlkit.vision.text.internal.TextRegistrar"
+98-->[com.google.android.gms:play-services-mlkit-text-recognition-common:19.1.0] /root/.gradle/caches/8.14.9/transforms/33c06514e8a129b0fe53ef2a018e5524/transformed/play-services-mlkit-text-recognition-common-19.1.0/AndroidManifest.xml:13:17-114
+99                android:value="com.google.firebase.components.ComponentRegistrar" />
+99-->[com.google.android.gms:play-services-mlkit-text-recognition-common:19.1.0] /root/.gradle/caches/8.14.9/transforms/33c06514e8a129b0fe53ef2a018e5524/transformed/play-services-mlkit-text-recognition-common-19.1.0/AndroidManifest.xml:14:17-82
+100            <meta-data
+100-->[com.google.mlkit:vision-common:17.3.0] /root/.gradle/caches/8.14.9/transforms/d665cd9e0c3d1ceed49cfc048fc3f67a/transformed/vision-common-17.3.0/AndroidManifest.xml:12:13-14:85
+101                android:name="com.google.firebase.components:com.google.mlkit.vision.common.internal.VisionCommonRegistrar"
+101-->[com.google.mlkit:vision-common:17.3.0] /root/.gradle/caches/8.14.9/transforms/d665cd9e0c3d1ceed49cfc048fc3f67a/transformed/vision-common-17.3.0/AndroidManifest.xml:13:17-124
+102                android:value="com.google.firebase.components.ComponentRegistrar" />
+102-->[com.google.mlkit:vision-common:17.3.0] /root/.gradle/caches/8.14.9/transforms/d665cd9e0c3d1ceed49cfc048fc3f67a/transformed/vision-common-17.3.0/AndroidManifest.xml:14:17-82
+103            <meta-data
+103-->[com.google.mlkit:common:18.11.0] /root/.gradle/caches/8.14.9/transforms/a5f8e44fc80835a7349732d08022234d/transformed/common-18.11.0/AndroidManifest.xml:20:13-22:85
+104                android:name="com.google.firebase.components:com.google.mlkit.common.internal.CommonComponentRegistrar"
+104-->[com.google.mlkit:common:18.11.0] /root/.gradle/caches/8.14.9/transforms/a5f8e44fc80835a7349732d08022234d/transformed/common-18.11.0/AndroidManifest.xml:21:17-120
+105                android:value="com.google.firebase.components.ComponentRegistrar" />
+105-->[com.google.mlkit:common:18.11.0] /root/.gradle/caches/8.14.9/transforms/a5f8e44fc80835a7349732d08022234d/transformed/common-18.11.0/AndroidManifest.xml:22:17-82
+106        </service>
+107
+108        <provider
+108-->[com.google.mlkit:common:18.11.0] /root/.gradle/caches/8.14.9/transforms/a5f8e44fc80835a7349732d08022234d/transformed/common-18.11.0/AndroidManifest.xml:9:9-13:38
+109            android:name="com.google.mlkit.common.internal.MlKitInitProvider"
+109-->[com.google.mlkit:common:18.11.0] /root/.gradle/caches/8.14.9/transforms/a5f8e44fc80835a7349732d08022234d/transformed/common-18.11.0/AndroidManifest.xml:10:13-78
+110            android:authorities="com.pingyi.screentranslate.mlkitinitprovider"
+110-->[com.google.mlkit:common:18.11.0] /root/.gradle/caches/8.14.9/transforms/a5f8e44fc80835a7349732d08022234d/transformed/common-18.11.0/AndroidManifest.xml:11:13-69
+111            android:exported="false"
+111-->[com.google.mlkit:common:18.11.0] /root/.gradle/caches/8.14.9/transforms/a5f8e44fc80835a7349732d08022234d/transformed/common-18.11.0/AndroidManifest.xml:12:13-37
+112            android:initOrder="99" />
+112-->[com.google.mlkit:common:18.11.0] /root/.gradle/caches/8.14.9/transforms/a5f8e44fc80835a7349732d08022234d/transformed/common-18.11.0/AndroidManifest.xml:13:13-35
+113
+114        <activity
+114-->[com.google.android.gms:play-services-base:18.5.0] /root/.gradle/caches/8.14.9/transforms/ac996a28ad50fd7d6064c55ecfe3d387/transformed/play-services-base-18.5.0/AndroidManifest.xml:5:9-173
+115            android:name="com.google.android.gms.common.api.GoogleApiActivity"
+115-->[com.google.android.gms:play-services-base:18.5.0] /root/.gradle/caches/8.14.9/transforms/ac996a28ad50fd7d6064c55ecfe3d387/transformed/play-services-base-18.5.0/AndroidManifest.xml:5:19-85
+116            android:exported="false"
+116-->[com.google.android.gms:play-services-base:18.5.0] /root/.gradle/caches/8.14.9/transforms/ac996a28ad50fd7d6064c55ecfe3d387/transformed/play-services-base-18.5.0/AndroidManifest.xml:5:146-170
+117            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+117-->[com.google.android.gms:play-services-base:18.5.0] /root/.gradle/caches/8.14.9/transforms/ac996a28ad50fd7d6064c55ecfe3d387/transformed/play-services-base-18.5.0/AndroidManifest.xml:5:86-145
+118
+119        <meta-data
+119-->[com.google.android.gms:play-services-basement:18.4.0] /root/.gradle/caches/8.14.9/transforms/790a6ea8bcfa314b427b2539f9b8b392/transformed/play-services-basement-18.4.0/AndroidManifest.xml:6:9-122
+120            android:name="com.google.android.gms.version"
+120-->[com.google.android.gms:play-services-basement:18.4.0] /root/.gradle/caches/8.14.9/transforms/790a6ea8bcfa314b427b2539f9b8b392/transformed/play-services-basement-18.4.0/AndroidManifest.xml:6:20-65
+121            android:value="@integer/google_play_services_version" />
+121-->[com.google.android.gms:play-services-basement:18.4.0] /root/.gradle/caches/8.14.9/transforms/790a6ea8bcfa314b427b2539f9b8b392/transformed/play-services-basement-18.4.0/AndroidManifest.xml:6:66-119
+122
+123        <provider
+123-->[androidx.emoji2:emoji2:1.3.0] /root/.gradle/caches/8.14.9/transforms/7cb809fd0210d5582221add2e6c7f72a/transformed/emoji2-1.3.0/AndroidManifest.xml:24:9-32:20
+124            android:name="androidx.startup.InitializationProvider"
+124-->[androidx.emoji2:emoji2:1.3.0] /root/.gradle/caches/8.14.9/transforms/7cb809fd0210d5582221add2e6c7f72a/transformed/emoji2-1.3.0/AndroidManifest.xml:25:13-67
+125            android:authorities="com.pingyi.screentranslate.androidx-startup"
+125-->[androidx.emoji2:emoji2:1.3.0] /root/.gradle/caches/8.14.9/transforms/7cb809fd0210d5582221add2e6c7f72a/transformed/emoji2-1.3.0/AndroidManifest.xml:26:13-68
+126            android:exported="false" >
+126-->[androidx.emoji2:emoji2:1.3.0] /root/.gradle/caches/8.14.9/transforms/7cb809fd0210d5582221add2e6c7f72a/transformed/emoji2-1.3.0/AndroidManifest.xml:27:13-37
+127            <meta-data
+127-->[androidx.emoji2:emoji2:1.3.0] /root/.gradle/caches/8.14.9/transforms/7cb809fd0210d5582221add2e6c7f72a/transformed/emoji2-1.3.0/AndroidManifest.xml:29:13-31:52
+128                android:name="androidx.emoji2.text.EmojiCompatInitializer"
+128-->[androidx.emoji2:emoji2:1.3.0] /root/.gradle/caches/8.14.9/transforms/7cb809fd0210d5582221add2e6c7f72a/transformed/emoji2-1.3.0/AndroidManifest.xml:30:17-75
+129                android:value="androidx.startup" />
+129-->[androidx.emoji2:emoji2:1.3.0] /root/.gradle/caches/8.14.9/transforms/7cb809fd0210d5582221add2e6c7f72a/transformed/emoji2-1.3.0/AndroidManifest.xml:31:17-49
+130            <meta-data
+130-->[androidx.lifecycle:lifecycle-process:2.8.7] /root/.gradle/caches/8.14.9/transforms/59fbdf6b106869b32be8c4a37e7842cc/transformed/lifecycle-process-2.8.7/AndroidManifest.xml:29:13-31:52
+131                android:name="androidx.lifecycle.ProcessLifecycleInitializer"
+131-->[androidx.lifecycle:lifecycle-process:2.8.7] /root/.gradle/caches/8.14.9/transforms/59fbdf6b106869b32be8c4a37e7842cc/transformed/lifecycle-process-2.8.7/AndroidManifest.xml:30:17-78
+132                android:value="androidx.startup" />
+132-->[androidx.lifecycle:lifecycle-process:2.8.7] /root/.gradle/caches/8.14.9/transforms/59fbdf6b106869b32be8c4a37e7842cc/transformed/lifecycle-process-2.8.7/AndroidManifest.xml:31:17-49
+133            <meta-data
+133-->[androidx.profileinstaller:profileinstaller:1.4.0] /root/.gradle/caches/8.14.9/transforms/a7e006a772260c3fc1ff0cf16de8ea29/transformed/profileinstaller-1.4.0/AndroidManifest.xml:29:13-31:52
+134                android:name="androidx.profileinstaller.ProfileInstallerInitializer"
+134-->[androidx.profileinstaller:profileinstaller:1.4.0] /root/.gradle/caches/8.14.9/transforms/a7e006a772260c3fc1ff0cf16de8ea29/transformed/profileinstaller-1.4.0/AndroidManifest.xml:30:17-85
+135                android:value="androidx.startup" />
+135-->[androidx.profileinstaller:profileinstaller:1.4.0] /root/.gradle/caches/8.14.9/transforms/a7e006a772260c3fc1ff0cf16de8ea29/transformed/profileinstaller-1.4.0/AndroidManifest.xml:31:17-49
+136        </provider>
+137
+138        <receiver
+138-->[androidx.profileinstaller:profileinstaller:1.4.0] /root/.gradle/caches/8.14.9/transforms/a7e006a772260c3fc1ff0cf16de8ea29/transformed/profileinstaller-1.4.0/AndroidManifest.xml:34:9-52:20
+139            android:name="androidx.profileinstaller.ProfileInstallReceiver"
+139-->[androidx.profileinstaller:profileinstaller:1.4.0] /root/.gradle/caches/8.14.9/transforms/a7e006a772260c3fc1ff0cf16de8ea29/transformed/profileinstaller-1.4.0/AndroidManifest.xml:35:13-76
+140            android:directBootAware="false"
+140-->[androidx.profileinstaller:profileinstaller:1.4.0] /root/.gradle/caches/8.14.9/transforms/a7e006a772260c3fc1ff0cf16de8ea29/transformed/profileinstaller-1.4.0/AndroidManifest.xml:36:13-44
+141            android:enabled="true"
+141-->[androidx.profileinstaller:profileinstaller:1.4.0] /root/.gradle/caches/8.14.9/transforms/a7e006a772260c3fc1ff0cf16de8ea29/transformed/profileinstaller-1.4.0/AndroidManifest.xml:37:13-35
+142            android:exported="true"
+142-->[androidx.profileinstaller:profileinstaller:1.4.0] /root/.gradle/caches/8.14.9/transforms/a7e006a772260c3fc1ff0cf16de8ea29/transformed/profileinstaller-1.4.0/AndroidManifest.xml:38:13-36
+143            android:permission="android.permission.DUMP" >
+143-->[androidx.profileinstaller:profileinstaller:1.4.0] /root/.gradle/caches/8.14.9/transforms/a7e006a772260c3fc1ff0cf16de8ea29/transformed/profileinstaller-1.4.0/AndroidManifest.xml:39:13-57
+144            <intent-filter>
+144-->[androidx.profileinstaller:profileinstaller:1.4.0] /root/.gradle/caches/8.14.9/transforms/a7e006a772260c3fc1ff0cf16de8ea29/transformed/profileinstaller-1.4.0/AndroidManifest.xml:40:13-42:29
+145                <action android:name="androidx.profileinstaller.action.INSTALL_PROFILE" />
+145-->[androidx.profileinstaller:profileinstaller:1.4.0] /root/.gradle/caches/8.14.9/transforms/a7e006a772260c3fc1ff0cf16de8ea29/transformed/profileinstaller-1.4.0/AndroidManifest.xml:41:17-91
+145-->[androidx.profileinstaller:profileinstaller:1.4.0] /root/.gradle/caches/8.14.9/transforms/a7e006a772260c3fc1ff0cf16de8ea29/transformed/profileinstaller-1.4.0/AndroidManifest.xml:41:25-88
+146            </intent-filter>
+147            <intent-filter>
+147-->[androidx.profileinstaller:profileinstaller:1.4.0] /root/.gradle/caches/8.14.9/transforms/a7e006a772260c3fc1ff0cf16de8ea29/transformed/profileinstaller-1.4.0/AndroidManifest.xml:43:13-45:29
+148                <action android:name="androidx.profileinstaller.action.SKIP_FILE" />
+148-->[androidx.profileinstaller:profileinstaller:1.4.0] /root/.gradle/caches/8.14.9/transforms/a7e006a772260c3fc1ff0cf16de8ea29/transformed/profileinstaller-1.4.0/AndroidManifest.xml:44:17-85
+148-->[androidx.profileinstaller:profileinstaller:1.4.0] /root/.gradle/caches/8.14.9/transforms/a7e006a772260c3fc1ff0cf16de8ea29/transformed/profileinstaller-1.4.0/AndroidManifest.xml:44:25-82
+149            </intent-filter>
+150            <intent-filter>
+150-->[androidx.profileinstaller:profileinstaller:1.4.0] /root/.gradle/caches/8.14.9/transforms/a7e006a772260c3fc1ff0cf16de8ea29/transformed/profileinstaller-1.4.0/AndroidManifest.xml:46:13-48:29
+151                <action android:name="androidx.profileinstaller.action.SAVE_PROFILE" />
+151-->[androidx.profileinstaller:profileinstaller:1.4.0] /root/.gradle/caches/8.14.9/transforms/a7e006a772260c3fc1ff0cf16de8ea29/transformed/profileinstaller-1.4.0/AndroidManifest.xml:47:17-88
+151-->[androidx.profileinstaller:profileinstaller:1.4.0] /root/.gradle/caches/8.14.9/transforms/a7e006a772260c3fc1ff0cf16de8ea29/transformed/profileinstaller-1.4.0/AndroidManifest.xml:47:25-85
+152            </intent-filter>
+153            <intent-filter>
+153-->[androidx.profileinstaller:profileinstaller:1.4.0] /root/.gradle/caches/8.14.9/transforms/a7e006a772260c3fc1ff0cf16de8ea29/transformed/profileinstaller-1.4.0/AndroidManifest.xml:49:13-51:29
+154                <action android:name="androidx.profileinstaller.action.BENCHMARK_OPERATION" />
+154-->[androidx.profileinstaller:profileinstaller:1.4.0] /root/.gradle/caches/8.14.9/transforms/a7e006a772260c3fc1ff0cf16de8ea29/transformed/profileinstaller-1.4.0/AndroidManifest.xml:50:17-95
+154-->[androidx.profileinstaller:profileinstaller:1.4.0] /root/.gradle/caches/8.14.9/transforms/a7e006a772260c3fc1ff0cf16de8ea29/transformed/profileinstaller-1.4.0/AndroidManifest.xml:50:25-92
+155            </intent-filter>
+156        </receiver>
+157
+158        <service
+158-->[com.google.android.datatransport:transport-backend-cct:2.3.3] /root/.gradle/caches/8.14.9/transforms/189af34b9b827f8b305d4c554cacd4d0/transformed/transport-backend-cct-2.3.3/AndroidManifest.xml:29:9-35:19
+159            android:name="com.google.android.datatransport.runtime.backends.TransportBackendDiscovery"
+159-->[com.google.android.datatransport:transport-backend-cct:2.3.3] /root/.gradle/caches/8.14.9/transforms/189af34b9b827f8b305d4c554cacd4d0/transformed/transport-backend-cct-2.3.3/AndroidManifest.xml:30:13-103
+160            android:exported="false" >
+160-->[com.google.android.datatransport:transport-backend-cct:2.3.3] /root/.gradle/caches/8.14.9/transforms/189af34b9b827f8b305d4c554cacd4d0/transformed/transport-backend-cct-2.3.3/AndroidManifest.xml:31:13-37
+161            <meta-data
+161-->[com.google.android.datatransport:transport-backend-cct:2.3.3] /root/.gradle/caches/8.14.9/transforms/189af34b9b827f8b305d4c554cacd4d0/transformed/transport-backend-cct-2.3.3/AndroidManifest.xml:32:13-34:39
+162                android:name="backend:com.google.android.datatransport.cct.CctBackendFactory"
+162-->[com.google.android.datatransport:transport-backend-cct:2.3.3] /root/.gradle/caches/8.14.9/transforms/189af34b9b827f8b305d4c554cacd4d0/transformed/transport-backend-cct-2.3.3/AndroidManifest.xml:33:17-94
+163                android:value="cct" />
+163-->[com.google.android.datatransport:transport-backend-cct:2.3.3] /root/.gradle/caches/8.14.9/transforms/189af34b9b827f8b305d4c554cacd4d0/transformed/transport-backend-cct-2.3.3/AndroidManifest.xml:34:17-36
+164        </service>
+165        <service
+165-->[com.google.android.datatransport:transport-runtime:2.2.6] /root/.gradle/caches/8.14.9/transforms/e425b49e7ce4886f32e1417a68feb9e0/transformed/transport-runtime-2.2.6/AndroidManifest.xml:26:9-30:19
+166            android:name="com.google.android.datatransport.runtime.scheduling.jobscheduling.JobInfoSchedulerService"
+166-->[com.google.android.datatransport:transport-runtime:2.2.6] /root/.gradle/caches/8.14.9/transforms/e425b49e7ce4886f32e1417a68feb9e0/transformed/transport-runtime-2.2.6/AndroidManifest.xml:27:13-117
+167            android:exported="false"
+167-->[com.google.android.datatransport:transport-runtime:2.2.6] /root/.gradle/caches/8.14.9/transforms/e425b49e7ce4886f32e1417a68feb9e0/transformed/transport-runtime-2.2.6/AndroidManifest.xml:28:13-37
+168            android:permission="android.permission.BIND_JOB_SERVICE" >
+168-->[com.google.android.datatransport:transport-runtime:2.2.6] /root/.gradle/caches/8.14.9/transforms/e425b49e7ce4886f32e1417a68feb9e0/transformed/transport-runtime-2.2.6/AndroidManifest.xml:29:13-69
+169        </service>
+170
+171        <receiver
+171-->[com.google.android.datatransport:transport-runtime:2.2.6] /root/.gradle/caches/8.14.9/transforms/e425b49e7ce4886f32e1417a68feb9e0/transformed/transport-runtime-2.2.6/AndroidManifest.xml:32:9-34:40
+172            android:name="com.google.android.datatransport.runtime.scheduling.jobscheduling.AlarmManagerSchedulerBroadcastReceiver"
+172-->[com.google.android.datatransport:transport-runtime:2.2.6] /root/.gradle/caches/8.14.9/transforms/e425b49e7ce4886f32e1417a68feb9e0/transformed/transport-runtime-2.2.6/AndroidManifest.xml:33:13-132
+173            android:exported="false" />
+173-->[com.google.android.datatransport:transport-runtime:2.2.6] /root/.gradle/caches/8.14.9/transforms/e425b49e7ce4886f32e1417a68feb9e0/transformed/transport-runtime-2.2.6/AndroidManifest.xml:34:13-37
+174    </application>
+175
+176</manifest>

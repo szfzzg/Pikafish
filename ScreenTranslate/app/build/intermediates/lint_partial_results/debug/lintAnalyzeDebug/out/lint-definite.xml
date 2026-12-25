@@ -1,0 +1,1819 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<incidents format="6" by="lint 8.10.1" type="incidents">
+
+    <incident
+        id="ImplicitSamInstance"
+        severity="warning"
+        message="This argument is a new instance so `stopService` will not remove anything">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/pingyi/screentranslate/FullScreenActivity.kt"
+            line="318"
+            column="25"
+            startOffset="12291"
+            endLine="318"
+            endColumn="73"
+            endOffset="12339"/>
+    </incident>
+
+    <incident
+        id="OldTargetApi"
+        severity="warning"
+        message="Not targeting the latest versions of Android; compatibility modes apply. Consider testing and updating this version. Consult the `android.os.Build.VERSION_CODES` javadoc for details.">
+        <fix-replace
+            description="Update targetSdkVersion to 35"
+            oldString="34"
+            replacement="35"
+            priority="0"/>
+        <location
+            file="${:app*projectDir}/build.gradle.kts"
+            line="13"
+            column="9"
+            startOffset="263"
+            endLine="13"
+            endColumn="23"
+            endOffset="277"/>
+    </incident>
+
+    <incident
+        id="DiscouragedApi"
+        severity="warning"
+        message="Should not restrict activity to fixed orientation. This may not be suitable for different form factors, causing the app to be letterboxed.">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*manifest*0}"
+            line="27"
+            column="13"
+            startOffset="1127"
+            endLine="27"
+            endColumn="49"
+            endOffset="1163"/>
+    </incident>
+
+    <incident
+        id="DiscouragedApi"
+        severity="warning"
+        message="Should not restrict activity to fixed orientation. This may not be suitable for different form factors, causing the app to be letterboxed.">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*manifest*0}"
+            line="38"
+            column="13"
+            startOffset="1545"
+            endLine="38"
+            endColumn="49"
+            endOffset="1581"/>
+    </incident>
+
+    <incident
+        id="DiscouragedApi"
+        severity="warning"
+        message="Should not restrict activity to fixed orientation. This may not be suitable for different form factors, causing the app to be letterboxed.">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*manifest*0}"
+            line="55"
+            column="13"
+            startOffset="2289"
+            endLine="55"
+            endColumn="49"
+            endOffset="2325"/>
+    </incident>
+
+    <incident
+        id="DiscouragedApi"
+        severity="warning"
+        message="Should not restrict activity to fixed orientation. This may not be suitable for different form factors, causing the app to be letterboxed.">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*manifest*0}"
+            line="60"
+            column="13"
+            startOffset="2444"
+            endLine="60"
+            endColumn="49"
+            endOffset="2480"/>
+    </incident>
+
+    <incident
+        id="NotifyDataSetChanged"
+        severity="warning"
+        message="It will always be more efficient to use more specific change events if you can. Rely on `notifyDataSetChanged` as a last resort.">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/pingyi/screentranslate/ui/BilingualAdapter.kt"
+            line="22"
+            column="9"
+            startOffset="683"
+            endLine="22"
+            endColumn="31"
+            endOffset="705"/>
+    </incident>
+
+    <incident
+        id="NotifyDataSetChanged"
+        severity="warning"
+        message="It will always be more efficient to use more specific change events if you can. Rely on `notifyDataSetChanged` as a last resort.">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/pingyi/screentranslate/ui/BilingualAdapter.kt"
+            line="27"
+            column="9"
+            startOffset="782"
+            endLine="27"
+            endColumn="31"
+            endOffset="804"/>
+    </incident>
+
+    <incident
+        id="DisableBaselineAlignment"
+        severity="warning"
+        message="Set `android:baselineAligned=&quot;false&quot;` on this element for better performance">
+        <fix-attribute
+            description="Set baselineAligned=&quot;false&quot;"
+            robot="true"
+            independent="true"
+            namespace="http://schemas.android.com/apk/res/android"
+            attribute="baselineAligned"
+            value="false"/>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/layout/activity_main.xml"
+            line="25"
+            column="14"
+            startOffset="890"
+            endLine="25"
+            endColumn="26"
+            endOffset="902"/>
+    </incident>
+
+    <incident
+        id="Overdraw"
+        severity="warning"
+        message="Possible overdraw: Root element paints background `@color/bg` with a theme that also paints a background (inferred theme is `@style/Theme.PingYi`)">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/layout/activity_full_screen.xml"
+            line="6"
+            column="5"
+            startOffset="252"
+            endLine="6"
+            endColumn="35"
+            endOffset="282"/>
+    </incident>
+
+    <incident
+        id="Overdraw"
+        severity="warning"
+        message="Possible overdraw: Root element paints background `@color/bg` with a theme that also paints a background (inferred theme is `@style/Theme.PingYi`)">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/layout/activity_main.xml"
+            line="6"
+            column="5"
+            startOffset="251"
+            endLine="6"
+            endColumn="35"
+            endOffset="281"/>
+    </incident>
+
+    <incident
+        id="Overdraw"
+        severity="warning"
+        message="Possible overdraw: Root element paints background `@color/black` with a theme that also paints a background (inferred theme is `@style/Theme.PingYi`)">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/layout/activity_scan.xml"
+            line="7"
+            column="5"
+            startOffset="279"
+            endLine="7"
+            endColumn="38"
+            endOffset="312"/>
+    </incident>
+
+    <incident
+        id="Overdraw"
+        severity="warning"
+        message="Possible overdraw: Root element paints background `@color/bg` with a theme that also paints a background (inferred theme is `@style/Theme.PingYi`)">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/layout/activity_scan_result.xml"
+            line="6"
+            column="5"
+            startOffset="253"
+            endLine="6"
+            endColumn="35"
+            endOffset="283"/>
+    </incident>
+
+    <incident
+        id="UselessLeaf"
+        severity="warning"
+        message="This `FrameLayout` view is unnecessary (no children, no `background`, no `id`, no `style`)">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/layout/activity_scan.xml"
+            line="140"
+            column="14"
+            startOffset="5063"
+            endLine="140"
+            endColumn="25"
+            endOffset="5074"/>
+    </incident>
+
+    <incident
+        id="IconLauncherShape"
+        severity="warning"
+        message="Launcher icon used as round icon did not have a circular shape">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/mipmap-hdpi/ic_launcher.png"/>
+    </incident>
+
+    <incident
+        id="IconLauncherShape"
+        severity="warning"
+        message="Launcher icon used as round icon did not have a circular shape">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/mipmap-mdpi/ic_launcher.png"/>
+    </incident>
+
+    <incident
+        id="IconLauncherShape"
+        severity="warning"
+        message="Launcher icon used as round icon did not have a circular shape">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/mipmap-xhdpi/ic_launcher.png"/>
+    </incident>
+
+    <incident
+        id="IconLauncherShape"
+        severity="warning"
+        message="Launcher icon used as round icon did not have a circular shape">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/mipmap-xxhdpi/ic_launcher.png"/>
+    </incident>
+
+    <incident
+        id="IconLauncherShape"
+        severity="warning"
+        message="Launcher icon used as round icon did not have a circular shape">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/mipmap-xxxhdpi/ic_launcher.png"/>
+    </incident>
+
+    <incident
+        id="MonochromeLauncherIcon"
+        severity="warning"
+        message="The application adaptive icon is missing a monochrome tag">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/mipmap-anydpi-v26/ic_launcher.xml"
+            line="2"
+            column="1"
+            startOffset="39"
+            endLine="5"
+            endColumn="17"
+            endOffset="261"/>
+    </incident>
+
+    <incident
+        id="Autofill"
+        severity="warning"
+        message="Missing `autofillHints` attribute">
+        <fix-alternatives>
+            <fix-attribute
+                description="Set autofillHints"
+                namespace="http://schemas.android.com/apk/res/android"
+                attribute="autofillHints"
+                value=""
+                point="0"
+                mark="0"/>
+            <fix-attribute
+                description="Set importantForAutofill=&quot;no&quot;"
+                namespace="http://schemas.android.com/apk/res/android"
+                attribute="importantForAutofill"
+                value="no"/>
+        </fix-alternatives>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/layout/activity_full_screen.xml"
+            line="144"
+            column="22"
+            startOffset="6390"
+            endLine="144"
+            endColumn="30"
+            endOffset="6398"/>
+    </incident>
+
+    <incident
+        id="UseKtx"
+        severity="warning"
+        message="Use the KTX extension function `String.toColorInt` instead?">
+        <fix-replace
+            description="Replace with the toColorInt extension function"
+            family="Replace with the toColorInt extension function"
+            robot="true"
+            independent="true"
+            oldString="Color.parseColor(&quot;#161F38&quot;)"
+            replacement="&quot;#161F38&quot;.toColorInt()"
+            reformat="value"
+            imports="androidx.core.graphics.toColorInt"
+            priority="0">
+            <range
+                file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/pingyi/screentranslate/ui/BilingualAdapter.kt"
+                startOffset="1480"
+                endOffset="1507"/>
+        </fix-replace>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/pingyi/screentranslate/ui/BilingualAdapter.kt"
+            line="46"
+            column="47"
+            startOffset="1480"
+            endLine="46"
+            endColumn="74"
+            endOffset="1507"/>
+    </incident>
+
+    <incident
+        id="UseKtx"
+        severity="warning"
+        message="Use the KTX extension function `String.toColorInt` instead?">
+        <fix-replace
+            description="Replace with the toColorInt extension function"
+            family="Replace with the toColorInt extension function"
+            robot="true"
+            independent="true"
+            oldString="Color.parseColor(&quot;#26314F&quot;)"
+            replacement="&quot;#26314F&quot;.toColorInt()"
+            reformat="value"
+            imports="androidx.core.graphics.toColorInt"
+            priority="0">
+            <range
+                file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/pingyi/screentranslate/ui/BilingualAdapter.kt"
+                startOffset="1546"
+                endOffset="1573"/>
+        </fix-replace>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/pingyi/screentranslate/ui/BilingualAdapter.kt"
+            line="47"
+            column="38"
+            startOffset="1546"
+            endLine="47"
+            endColumn="65"
+            endOffset="1573"/>
+    </incident>
+
+    <incident
+        id="UseKtx"
+        severity="warning"
+        message="Use the KTX extension function `String.toColorInt` instead?">
+        <fix-replace
+            description="Replace with the toColorInt extension function"
+            family="Replace with the toColorInt extension function"
+            robot="true"
+            independent="true"
+            oldString="Color.parseColor(&quot;#26314F&quot;)"
+            replacement="&quot;#26314F&quot;.toColorInt()"
+            reformat="value"
+            imports="androidx.core.graphics.toColorInt"
+            priority="0">
+            <range
+                file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/pingyi/screentranslate/ui/BilingualAdapter.kt"
+                startOffset="1546"
+                endOffset="1573"/>
+        </fix-replace>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/pingyi/screentranslate/ui/BilingualAdapter.kt"
+            line="47"
+            column="38"
+            startOffset="1546"
+            endLine="47"
+            endColumn="65"
+            endOffset="1573"/>
+    </incident>
+
+    <incident
+        id="UseKtx"
+        severity="warning"
+        message="Use the KTX extension function `String.toColorInt` instead?">
+        <fix-replace
+            description="Replace with the toColorInt extension function"
+            family="Replace with the toColorInt extension function"
+            robot="true"
+            independent="true"
+            oldString="Color.parseColor(&quot;#98A3C0&quot;)"
+            replacement="&quot;#98A3C0&quot;.toColorInt()"
+            reformat="value"
+            imports="androidx.core.graphics.toColorInt"
+            priority="0">
+            <range
+                file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/pingyi/screentranslate/ui/BilingualAdapter.kt"
+                startOffset="1614"
+                endOffset="1641"/>
+        </fix-replace>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/pingyi/screentranslate/ui/BilingualAdapter.kt"
+            line="48"
+            column="41"
+            startOffset="1614"
+            endLine="48"
+            endColumn="68"
+            endOffset="1641"/>
+    </incident>
+
+    <incident
+        id="UseKtx"
+        severity="warning"
+        message="Use the KTX extension function `String.toColorInt` instead?">
+        <fix-replace
+            description="Replace with the toColorInt extension function"
+            family="Replace with the toColorInt extension function"
+            robot="true"
+            independent="true"
+            oldString="Color.parseColor(&quot;#26314F&quot;)"
+            replacement="&quot;#26314F&quot;.toColorInt()"
+            reformat="value"
+            imports="androidx.core.graphics.toColorInt"
+            priority="0">
+            <range
+                file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/pingyi/screentranslate/ui/BilingualAdapter.kt"
+                startOffset="1746"
+                endOffset="1773"/>
+        </fix-replace>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/pingyi/screentranslate/ui/BilingualAdapter.kt"
+            line="50"
+            column="46"
+            startOffset="1746"
+            endLine="50"
+            endColumn="73"
+            endOffset="1773"/>
+    </incident>
+
+    <incident
+        id="UseKtx"
+        severity="warning"
+        message="Use the KTX extension function `String.toColorInt` instead?">
+        <fix-replace
+            description="Replace with the toColorInt extension function"
+            family="Replace with the toColorInt extension function"
+            robot="true"
+            independent="true"
+            oldString="Color.parseColor(&quot;#E7E9F2&quot;)"
+            replacement="&quot;#E7E9F2&quot;.toColorInt()"
+            reformat="value"
+            imports="androidx.core.graphics.toColorInt"
+            priority="0">
+            <range
+                file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/pingyi/screentranslate/ui/BilingualAdapter.kt"
+                startOffset="1892"
+                endOffset="1919"/>
+        </fix-replace>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/pingyi/screentranslate/ui/BilingualAdapter.kt"
+            line="53"
+            column="38"
+            startOffset="1892"
+            endLine="53"
+            endColumn="65"
+            endOffset="1919"/>
+    </incident>
+
+    <incident
+        id="UseKtx"
+        severity="warning"
+        message="Use the KTX extension function `String.toColorInt` instead?">
+        <fix-replace
+            description="Replace with the toColorInt extension function"
+            family="Replace with the toColorInt extension function"
+            robot="true"
+            independent="true"
+            oldString="Color.parseColor(&quot;#E7E9F2&quot;)"
+            replacement="&quot;#E7E9F2&quot;.toColorInt()"
+            reformat="value"
+            imports="androidx.core.graphics.toColorInt"
+            priority="0">
+            <range
+                file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/pingyi/screentranslate/ui/BilingualAdapter.kt"
+                startOffset="1892"
+                endOffset="1919"/>
+        </fix-replace>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/pingyi/screentranslate/ui/BilingualAdapter.kt"
+            line="53"
+            column="38"
+            startOffset="1892"
+            endLine="53"
+            endColumn="65"
+            endOffset="1919"/>
+    </incident>
+
+    <incident
+        id="UseKtx"
+        severity="warning"
+        message="Use the KTX extension function `String.toColorInt` instead?">
+        <fix-replace
+            description="Replace with the toColorInt extension function"
+            family="Replace with the toColorInt extension function"
+            robot="true"
+            independent="true"
+            oldString="Color.parseColor(&quot;#6B7186&quot;)"
+            replacement="&quot;#6B7186&quot;.toColorInt()"
+            reformat="value"
+            imports="androidx.core.graphics.toColorInt"
+            priority="0">
+            <range
+                file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/pingyi/screentranslate/ui/BilingualAdapter.kt"
+                startOffset="1960"
+                endOffset="1987"/>
+        </fix-replace>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/pingyi/screentranslate/ui/BilingualAdapter.kt"
+            line="54"
+            column="41"
+            startOffset="1960"
+            endLine="54"
+            endColumn="68"
+            endOffset="1987"/>
+    </incident>
+
+    <incident
+        id="UseKtx"
+        severity="warning"
+        message="Use the KTX extension function `String.toColorInt` instead?">
+        <fix-replace
+            description="Replace with the toColorInt extension function"
+            family="Replace with the toColorInt extension function"
+            robot="true"
+            independent="true"
+            oldString="Color.parseColor(&quot;#15182B&quot;)"
+            replacement="&quot;#15182B&quot;.toColorInt()"
+            reformat="value"
+            imports="androidx.core.graphics.toColorInt"
+            priority="0">
+            <range
+                file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/pingyi/screentranslate/ui/BilingualAdapter.kt"
+                startOffset="2034"
+                endOffset="2061"/>
+        </fix-replace>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/pingyi/screentranslate/ui/BilingualAdapter.kt"
+            line="55"
+            column="46"
+            startOffset="2034"
+            endLine="55"
+            endColumn="73"
+            endOffset="2061"/>
+    </incident>
+
+    <incident
+        id="UseKtx"
+        severity="warning"
+        message="Use the KTX extension function `String.toColorInt` instead?">
+        <fix-replace
+            description="Replace with the toColorInt extension function"
+            family="Replace with the toColorInt extension function"
+            robot="true"
+            independent="true"
+            oldString="Color.parseColor(&quot;#EEF0F6&quot;)"
+            replacement="&quot;#EEF0F6&quot;.toColorInt()"
+            reformat="value"
+            imports="androidx.core.graphics.toColorInt"
+            priority="0">
+            <range
+                file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/pingyi/screentranslate/ui/BilingualAdapter.kt"
+                startOffset="2108"
+                endOffset="2135"/>
+        </fix-replace>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/pingyi/screentranslate/ui/BilingualAdapter.kt"
+            line="56"
+            column="46"
+            startOffset="2108"
+            endLine="56"
+            endColumn="73"
+            endOffset="2135"/>
+    </incident>
+
+    <incident
+        id="UseKtx"
+        severity="warning"
+        message="Use the KTX extension function `Bitmap.scale` instead?">
+        <fix-replace
+            description="Replace with the scale extension function"
+            family="Replace with the scale extension function"
+            robot="true"
+            independent="true"
+            oldString="Bitmap.createScaledBitmap(src, w, h, true)"
+            replacement="src.scale(w, h)"
+            reformat="value"
+            imports="androidx.core.graphics.scale"
+            priority="0">
+            <range
+                file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/pingyi/screentranslate/util/BitmapUtils.kt"
+                startOffset="768"
+                endOffset="810"/>
+        </fix-replace>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/pingyi/screentranslate/util/BitmapUtils.kt"
+            line="25"
+            column="19"
+            startOffset="768"
+            endLine="25"
+            endColumn="61"
+            endOffset="810"/>
+    </incident>
+
+    <incident
+        id="UseKtx"
+        severity="warning"
+        message="Use the KTX function `createBitmap` instead?">
+        <fix-replace
+            description="Replace with the createBitmap function"
+            family="Replace with the createBitmap function"
+            robot="true"
+            independent="true"
+            oldString="Bitmap.createBitmap(paddedWidth, image.height, Bitmap.Config.ARGB_8888)"
+            replacement="createBitmap(paddedWidth, image.height)"
+            reformat="value"
+            imports="androidx.core.graphics.createBitmap"
+            priority="0">
+            <range
+                file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/pingyi/screentranslate/util/BitmapUtils.kt"
+                startOffset="1677"
+                endOffset="1748"/>
+        </fix-replace>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/pingyi/screentranslate/util/BitmapUtils.kt"
+            line="47"
+            column="22"
+            startOffset="1677"
+            endLine="47"
+            endColumn="93"
+            endOffset="1748"/>
+    </incident>
+
+    <incident
+        id="UseKtx"
+        severity="warning"
+        message="Use the KTX extension function `SharedPreferences.edit` instead?">
+        <fix-composite
+            description="Replace with the edit extension function"
+            family="Replace with the edit extension function"
+            robot="true"
+            independent="true">
+            <fix-replace
+                description="Replace with edit"
+                robot="true"
+                independent="true"
+                oldString="edit("
+                replacement="edit"
+                reformat="value"
+                imports="androidx.core.content.edit"
+                priority="0">
+                <range
+                    file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/pingyi/screentranslate/FullScreenActivity.kt"
+                    startOffset="5177"
+                    endOffset="5182"/>
+            </fix-replace>
+            <fix-replace
+                description="Replace with  {"
+                robot="true"
+                independent="true"
+                oldString=")"
+                replacement=" {"
+                priority="0">
+                <range
+                    file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/pingyi/screentranslate/FullScreenActivity.kt"
+                    startOffset="5182"
+                    endOffset="5183"/>
+            </fix-replace>
+            <fix-replace
+                description="Delete &quot;.&quot;"
+                robot="true"
+                independent="true"
+                oldString="."
+                replacement=""
+                priority="0">
+                <range
+                    file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/pingyi/screentranslate/FullScreenActivity.kt"
+                    startOffset="5183"
+                    endOffset="5184"/>
+            </fix-replace>
+            <fix-replace
+                description="Replace with }"
+                robot="true"
+                independent="true"
+                oldString=".apply()"
+                replacement="}"
+                priority="0">
+                <range
+                    file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/pingyi/screentranslate/FullScreenActivity.kt"
+                    startOffset="5221"
+                    endOffset="5229"/>
+            </fix-replace>
+        </fix-composite>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/pingyi/screentranslate/FullScreenActivity.kt"
+            line="136"
+            column="13"
+            startOffset="5171"
+            endLine="136"
+            endColumn="25"
+            endOffset="5183"/>
+    </incident>
+
+    <incident
+        id="UseKtx"
+        severity="warning"
+        message="Use the KTX extension function `String.toColorInt` instead?">
+        <fix-replace
+            description="Replace with the toColorInt extension function"
+            family="Replace with the toColorInt extension function"
+            robot="true"
+            independent="true"
+            oldString="Color.parseColor(&quot;#0B1020&quot;)"
+            replacement="&quot;#0B1020&quot;.toColorInt()"
+            reformat="value"
+            imports="androidx.core.graphics.toColorInt"
+            priority="0">
+            <range
+                file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/pingyi/screentranslate/FullScreenActivity.kt"
+                startOffset="10547"
+                endOffset="10574"/>
+        </fix-replace>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/pingyi/screentranslate/FullScreenActivity.kt"
+            line="272"
+            column="33"
+            startOffset="10547"
+            endLine="272"
+            endColumn="60"
+            endOffset="10574"/>
+    </incident>
+
+    <incident
+        id="UseKtx"
+        severity="warning"
+        message="Use the KTX extension function `String.toColorInt` instead?">
+        <fix-replace
+            description="Replace with the toColorInt extension function"
+            family="Replace with the toColorInt extension function"
+            robot="true"
+            independent="true"
+            oldString="Color.parseColor(&quot;#0B1020&quot;)"
+            replacement="&quot;#0B1020&quot;.toColorInt()"
+            reformat="value"
+            imports="androidx.core.graphics.toColorInt"
+            priority="0">
+            <range
+                file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/pingyi/screentranslate/FullScreenActivity.kt"
+                startOffset="10547"
+                endOffset="10574"/>
+        </fix-replace>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/pingyi/screentranslate/FullScreenActivity.kt"
+            line="272"
+            column="33"
+            startOffset="10547"
+            endLine="272"
+            endColumn="60"
+            endOffset="10574"/>
+    </incident>
+
+    <incident
+        id="UseKtx"
+        severity="warning"
+        message="Use the KTX extension function `SharedPreferences.edit` instead?">
+        <fix-composite
+            description="Replace with the edit extension function"
+            family="Replace with the edit extension function"
+            robot="true"
+            independent="true">
+            <fix-replace
+                description="Replace with edit"
+                robot="true"
+                independent="true"
+                oldString="edit("
+                replacement="edit"
+                reformat="value"
+                imports="androidx.core.content.edit"
+                priority="0">
+                <range
+                    file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/pingyi/screentranslate/FullScreenActivity.kt"
+                    startOffset="11190"
+                    endOffset="11195"/>
+            </fix-replace>
+            <fix-replace
+                description="Replace with  {"
+                robot="true"
+                independent="true"
+                oldString=")"
+                replacement=" {"
+                priority="0">
+                <range
+                    file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/pingyi/screentranslate/FullScreenActivity.kt"
+                    startOffset="11195"
+                    endOffset="11196"/>
+            </fix-replace>
+            <fix-replace
+                description="Delete &quot;.&quot;"
+                robot="true"
+                independent="true"
+                oldString="."
+                replacement=""
+                priority="0">
+                <range
+                    file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/pingyi/screentranslate/FullScreenActivity.kt"
+                    startOffset="11196"
+                    endOffset="11197"/>
+            </fix-replace>
+            <fix-replace
+                description="Replace with }"
+                robot="true"
+                independent="true"
+                oldString=".apply()"
+                replacement="}"
+                priority="0">
+                <range
+                    file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/pingyi/screentranslate/FullScreenActivity.kt"
+                    startOffset="11227"
+                    endOffset="11235"/>
+            </fix-replace>
+        </fix-composite>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/pingyi/screentranslate/FullScreenActivity.kt"
+            line="289"
+            column="9"
+            startOffset="11184"
+            endLine="289"
+            endColumn="21"
+            endOffset="11196"/>
+    </incident>
+
+    <incident
+        id="UseKtx"
+        severity="warning"
+        message="Use the KTX extension function `String.toUri` instead?">
+        <fix-replace
+            description="Replace with the toUri extension function"
+            family="Replace with the toUri extension function"
+            robot="true"
+            independent="true"
+            oldString="Uri.parse(&quot;package:$packageName&quot;)"
+            replacement="&quot;package:$packageName&quot;.toUri()"
+            reformat="value"
+            imports="androidx.core.net.toUri"
+            priority="0">
+            <range
+                file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/pingyi/screentranslate/FullScreenActivity.kt"
+                startOffset="13095"
+                endOffset="13128"/>
+        </fix-replace>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/pingyi/screentranslate/FullScreenActivity.kt"
+            line="333"
+            column="29"
+            startOffset="13095"
+            endLine="333"
+            endColumn="62"
+            endOffset="13128"/>
+    </incident>
+
+    <incident
+        id="UseKtx"
+        severity="warning"
+        message="Use the KTX extension function `SharedPreferences.edit` instead?">
+        <fix-composite
+            description="Replace with the edit extension function"
+            family="Replace with the edit extension function"
+            robot="true"
+            independent="true">
+            <fix-replace
+                description="Replace with edit"
+                robot="true"
+                independent="true"
+                oldString="edit("
+                replacement="edit"
+                reformat="value"
+                imports="androidx.core.content.edit"
+                priority="0">
+                <range
+                    file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/pingyi/screentranslate/FullScreenActivity.kt"
+                    startOffset="13586"
+                    endOffset="13591"/>
+            </fix-replace>
+            <fix-replace
+                description="Replace with  {"
+                robot="true"
+                independent="true"
+                oldString=")"
+                replacement=" {"
+                priority="0">
+                <range
+                    file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/pingyi/screentranslate/FullScreenActivity.kt"
+                    startOffset="13591"
+                    endOffset="13592"/>
+            </fix-replace>
+            <fix-replace
+                description="Delete &quot;.&quot;"
+                robot="true"
+                independent="true"
+                oldString="."
+                replacement=""
+                priority="0">
+                <range
+                    file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/pingyi/screentranslate/FullScreenActivity.kt"
+                    startOffset="13592"
+                    endOffset="13593"/>
+            </fix-replace>
+            <fix-replace
+                description="Replace with }"
+                robot="true"
+                independent="true"
+                oldString=".apply()"
+                replacement="}"
+                priority="0">
+                <range
+                    file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/pingyi/screentranslate/FullScreenActivity.kt"
+                    startOffset="13626"
+                    endOffset="13634"/>
+            </fix-replace>
+        </fix-composite>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/pingyi/screentranslate/FullScreenActivity.kt"
+            line="348"
+            column="13"
+            startOffset="13580"
+            endLine="348"
+            endColumn="25"
+            endOffset="13592"/>
+    </incident>
+
+    <incident
+        id="UseKtx"
+        severity="warning"
+        message="Use the KTX extension function `String.toColorInt` instead?">
+        <fix-replace
+            description="Replace with the toColorInt extension function"
+            family="Replace with the toColorInt extension function"
+            robot="true"
+            independent="true"
+            oldString="Color.parseColor(&quot;#6366F1&quot;)"
+            replacement="&quot;#6366F1&quot;.toColorInt()"
+            reformat="value"
+            imports="androidx.core.graphics.toColorInt"
+            priority="0">
+            <range
+                file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/pingyi/screentranslate/service/ScreenTranslateService.kt"
+                startOffset="12235"
+                endOffset="12262"/>
+        </fix-replace>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/pingyi/screentranslate/service/ScreenTranslateService.kt"
+            line="369"
+            column="33"
+            startOffset="12235"
+            endLine="369"
+            endColumn="60"
+            endOffset="12262"/>
+    </incident>
+
+    <incident
+        id="UseKtx"
+        severity="warning"
+        message="Use the KTX extension function `String.toColorInt` instead?">
+        <fix-replace
+            description="Replace with the toColorInt extension function"
+            family="Replace with the toColorInt extension function"
+            robot="true"
+            independent="true"
+            oldString="Color.parseColor(&quot;#6366F1&quot;)"
+            replacement="&quot;#6366F1&quot;.toColorInt()"
+            reformat="value"
+            imports="androidx.core.graphics.toColorInt"
+            priority="0">
+            <range
+                file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/pingyi/screentranslate/service/ScreenTranslateService.kt"
+                startOffset="12235"
+                endOffset="12262"/>
+        </fix-replace>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/pingyi/screentranslate/service/ScreenTranslateService.kt"
+            line="369"
+            column="33"
+            startOffset="12235"
+            endLine="369"
+            endColumn="60"
+            endOffset="12262"/>
+    </incident>
+
+    <incident
+        id="UseKtx"
+        severity="warning"
+        message="Use the KTX extension function `String.toColorInt` instead?">
+        <fix-replace
+            description="Replace with the toColorInt extension function"
+            family="Replace with the toColorInt extension function"
+            robot="true"
+            independent="true"
+            oldString="Color.parseColor(&quot;#6366F1&quot;)"
+            replacement="&quot;#6366F1&quot;.toColorInt()"
+            reformat="value"
+            imports="androidx.core.graphics.toColorInt"
+            priority="0">
+            <range
+                file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/pingyi/screentranslate/service/ScreenTranslateService.kt"
+                startOffset="12235"
+                endOffset="12262"/>
+        </fix-replace>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/pingyi/screentranslate/service/ScreenTranslateService.kt"
+            line="369"
+            column="33"
+            startOffset="12235"
+            endLine="369"
+            endColumn="60"
+            endOffset="12262"/>
+    </incident>
+
+    <incident
+        id="UseKtx"
+        severity="warning"
+        message="Use the KTX extension function `String.toColorInt` instead?">
+        <fix-replace
+            description="Replace with the toColorInt extension function"
+            family="Replace with the toColorInt extension function"
+            robot="true"
+            independent="true"
+            oldString="Color.parseColor(&quot;#6366F1&quot;)"
+            replacement="&quot;#6366F1&quot;.toColorInt()"
+            reformat="value"
+            imports="androidx.core.graphics.toColorInt"
+            priority="0">
+            <range
+                file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/pingyi/screentranslate/service/ScreenTranslateService.kt"
+                startOffset="12235"
+                endOffset="12262"/>
+        </fix-replace>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/pingyi/screentranslate/service/ScreenTranslateService.kt"
+            line="369"
+            column="33"
+            startOffset="12235"
+            endLine="369"
+            endColumn="60"
+            endOffset="12262"/>
+    </incident>
+
+    <incident
+        id="UseKtx"
+        severity="warning"
+        message="Use the KTX extension function `String.toColorInt` instead?">
+        <fix-replace
+            description="Replace with the toColorInt extension function"
+            family="Replace with the toColorInt extension function"
+            robot="true"
+            independent="true"
+            oldString="Color.parseColor(&quot;#8B5CF6&quot;)"
+            replacement="&quot;#8B5CF6&quot;.toColorInt()"
+            reformat="value"
+            imports="androidx.core.graphics.toColorInt"
+            priority="0">
+            <range
+                file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/pingyi/screentranslate/service/ScreenTranslateService.kt"
+                startOffset="12264"
+                endOffset="12291"/>
+        </fix-replace>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/pingyi/screentranslate/service/ScreenTranslateService.kt"
+            line="369"
+            column="62"
+            startOffset="12264"
+            endLine="369"
+            endColumn="89"
+            endOffset="12291"/>
+    </incident>
+
+    <incident
+        id="UseKtx"
+        severity="warning"
+        message="Use the KTX extension function `String.toColorInt` instead?">
+        <fix-replace
+            description="Replace with the toColorInt extension function"
+            family="Replace with the toColorInt extension function"
+            robot="true"
+            independent="true"
+            oldString="Color.parseColor(&quot;#8B5CF6&quot;)"
+            replacement="&quot;#8B5CF6&quot;.toColorInt()"
+            reformat="value"
+            imports="androidx.core.graphics.toColorInt"
+            priority="0">
+            <range
+                file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/pingyi/screentranslate/service/ScreenTranslateService.kt"
+                startOffset="12264"
+                endOffset="12291"/>
+        </fix-replace>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/pingyi/screentranslate/service/ScreenTranslateService.kt"
+            line="369"
+            column="62"
+            startOffset="12264"
+            endLine="369"
+            endColumn="89"
+            endOffset="12291"/>
+    </incident>
+
+    <incident
+        id="UseKtx"
+        severity="warning"
+        message="Use the KTX extension function `String.toColorInt` instead?">
+        <fix-replace
+            description="Replace with the toColorInt extension function"
+            family="Replace with the toColorInt extension function"
+            robot="true"
+            independent="true"
+            oldString="Color.parseColor(&quot;#8B5CF6&quot;)"
+            replacement="&quot;#8B5CF6&quot;.toColorInt()"
+            reformat="value"
+            imports="androidx.core.graphics.toColorInt"
+            priority="0">
+            <range
+                file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/pingyi/screentranslate/service/ScreenTranslateService.kt"
+                startOffset="12264"
+                endOffset="12291"/>
+        </fix-replace>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/pingyi/screentranslate/service/ScreenTranslateService.kt"
+            line="369"
+            column="62"
+            startOffset="12264"
+            endLine="369"
+            endColumn="89"
+            endOffset="12291"/>
+    </incident>
+
+    <incident
+        id="UseKtx"
+        severity="warning"
+        message="Use the KTX extension function `String.toColorInt` instead?">
+        <fix-replace
+            description="Replace with the toColorInt extension function"
+            family="Replace with the toColorInt extension function"
+            robot="true"
+            independent="true"
+            oldString="Color.parseColor(&quot;#8B5CF6&quot;)"
+            replacement="&quot;#8B5CF6&quot;.toColorInt()"
+            reformat="value"
+            imports="androidx.core.graphics.toColorInt"
+            priority="0">
+            <range
+                file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/pingyi/screentranslate/service/ScreenTranslateService.kt"
+                startOffset="12264"
+                endOffset="12291"/>
+        </fix-replace>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/pingyi/screentranslate/service/ScreenTranslateService.kt"
+            line="369"
+            column="62"
+            startOffset="12264"
+            endLine="369"
+            endColumn="89"
+            endOffset="12291"/>
+    </incident>
+
+    <incident
+        id="UseKtx"
+        severity="warning"
+        message="Use the KTX extension function `String.toColorInt` instead?">
+        <fix-replace
+            description="Replace with the toColorInt extension function"
+            family="Replace with the toColorInt extension function"
+            robot="true"
+            independent="true"
+            oldString="Color.parseColor(&quot;#80FFFFFF&quot;)"
+            replacement="&quot;#80FFFFFF&quot;.toColorInt()"
+            reformat="value"
+            imports="androidx.core.graphics.toColorInt"
+            priority="0">
+            <range
+                file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/pingyi/screentranslate/service/ScreenTranslateService.kt"
+                startOffset="12383"
+                endOffset="12412"/>
+        </fix-replace>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/pingyi/screentranslate/service/ScreenTranslateService.kt"
+            line="371"
+            column="30"
+            startOffset="12383"
+            endLine="371"
+            endColumn="59"
+            endOffset="12412"/>
+    </incident>
+
+    <incident
+        id="UseKtx"
+        severity="warning"
+        message="Use the KTX extension function `String.toColorInt` instead?">
+        <fix-replace
+            description="Replace with the toColorInt extension function"
+            family="Replace with the toColorInt extension function"
+            robot="true"
+            independent="true"
+            oldString="Color.parseColor(&quot;#80FFFFFF&quot;)"
+            replacement="&quot;#80FFFFFF&quot;.toColorInt()"
+            reformat="value"
+            imports="androidx.core.graphics.toColorInt"
+            priority="0">
+            <range
+                file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/pingyi/screentranslate/service/ScreenTranslateService.kt"
+                startOffset="12383"
+                endOffset="12412"/>
+        </fix-replace>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/pingyi/screentranslate/service/ScreenTranslateService.kt"
+            line="371"
+            column="30"
+            startOffset="12383"
+            endLine="371"
+            endColumn="59"
+            endOffset="12412"/>
+    </incident>
+
+    <incident
+        id="UseKtx"
+        severity="warning"
+        message="Use the KTX extension function `String.toColorInt` instead?">
+        <fix-replace
+            description="Replace with the toColorInt extension function"
+            family="Replace with the toColorInt extension function"
+            robot="true"
+            independent="true"
+            oldString="Color.parseColor(&quot;#F0161F38&quot;)"
+            replacement="&quot;#F0161F38&quot;.toColorInt()"
+            reformat="value"
+            imports="androidx.core.graphics.toColorInt"
+            priority="0">
+            <range
+                file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/pingyi/screentranslate/service/ScreenTranslateService.kt"
+                startOffset="16485"
+                endOffset="16514"/>
+        </fix-replace>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/pingyi/screentranslate/service/ScreenTranslateService.kt"
+            line="493"
+            column="17"
+            startOffset="16485"
+            endLine="493"
+            endColumn="46"
+            endOffset="16514"/>
+    </incident>
+
+    <incident
+        id="UseKtx"
+        severity="warning"
+        message="Use the KTX extension function `String.toColorInt` instead?">
+        <fix-replace
+            description="Replace with the toColorInt extension function"
+            family="Replace with the toColorInt extension function"
+            robot="true"
+            independent="true"
+            oldString="Color.parseColor(&quot;#F0161F38&quot;)"
+            replacement="&quot;#F0161F38&quot;.toColorInt()"
+            reformat="value"
+            imports="androidx.core.graphics.toColorInt"
+            priority="0">
+            <range
+                file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/pingyi/screentranslate/service/ScreenTranslateService.kt"
+                startOffset="16485"
+                endOffset="16514"/>
+        </fix-replace>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/pingyi/screentranslate/service/ScreenTranslateService.kt"
+            line="493"
+            column="17"
+            startOffset="16485"
+            endLine="493"
+            endColumn="46"
+            endOffset="16514"/>
+    </incident>
+
+    <incident
+        id="UseKtx"
+        severity="warning"
+        message="Use the KTX extension function `String.toColorInt` instead?">
+        <fix-replace
+            description="Replace with the toColorInt extension function"
+            family="Replace with the toColorInt extension function"
+            robot="true"
+            independent="true"
+            oldString="Color.parseColor(&quot;#33FFFFFF&quot;)"
+            replacement="&quot;#33FFFFFF&quot;.toColorInt()"
+            reformat="value"
+            imports="androidx.core.graphics.toColorInt"
+            priority="0">
+            <range
+                file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/pingyi/screentranslate/service/ScreenTranslateService.kt"
+                startOffset="16589"
+                endOffset="16618"/>
+        </fix-replace>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/pingyi/screentranslate/service/ScreenTranslateService.kt"
+            line="496"
+            column="17"
+            startOffset="16589"
+            endLine="496"
+            endColumn="46"
+            endOffset="16618"/>
+    </incident>
+
+    <incident
+        id="UseKtx"
+        severity="warning"
+        message="Use the KTX extension function `String.toColorInt` instead?">
+        <fix-replace
+            description="Replace with the toColorInt extension function"
+            family="Replace with the toColorInt extension function"
+            robot="true"
+            independent="true"
+            oldString="Color.parseColor(&quot;#33FFFFFF&quot;)"
+            replacement="&quot;#33FFFFFF&quot;.toColorInt()"
+            reformat="value"
+            imports="androidx.core.graphics.toColorInt"
+            priority="0">
+            <range
+                file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/pingyi/screentranslate/service/ScreenTranslateService.kt"
+                startOffset="16589"
+                endOffset="16618"/>
+        </fix-replace>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/pingyi/screentranslate/service/ScreenTranslateService.kt"
+            line="496"
+            column="17"
+            startOffset="16589"
+            endLine="496"
+            endColumn="46"
+            endOffset="16618"/>
+    </incident>
+
+    <incident
+        id="UseKtx"
+        severity="warning"
+        message="Use the KTX extension function `String.toColorInt` instead?">
+        <fix-replace
+            description="Replace with the toColorInt extension function"
+            family="Replace with the toColorInt extension function"
+            robot="true"
+            independent="true"
+            oldString="Color.parseColor(&quot;#0B1020&quot;)"
+            replacement="&quot;#0B1020&quot;.toColorInt()"
+            reformat="value"
+            imports="androidx.core.graphics.toColorInt"
+            priority="0">
+            <range
+                file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/pingyi/screentranslate/service/ScreenTranslateService.kt"
+                startOffset="18618"
+                endOffset="18645"/>
+        </fix-replace>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/pingyi/screentranslate/service/ScreenTranslateService.kt"
+            line="556"
+            column="65"
+            startOffset="18618"
+            endLine="556"
+            endColumn="92"
+            endOffset="18645"/>
+    </incident>
+
+    <incident
+        id="UseKtx"
+        severity="warning"
+        message="Use the KTX extension function `String.toColorInt` instead?">
+        <fix-replace
+            description="Replace with the toColorInt extension function"
+            family="Replace with the toColorInt extension function"
+            robot="true"
+            independent="true"
+            oldString="Color.parseColor(&quot;#C7D2FE&quot;)"
+            replacement="&quot;#C7D2FE&quot;.toColorInt()"
+            reformat="value"
+            imports="androidx.core.graphics.toColorInt"
+            priority="0">
+            <range
+                file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/pingyi/screentranslate/service/ScreenTranslateService.kt"
+                startOffset="19704"
+                endOffset="19731"/>
+        </fix-replace>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/pingyi/screentranslate/service/ScreenTranslateService.kt"
+            line="586"
+            column="26"
+            startOffset="19704"
+            endLine="586"
+            endColumn="53"
+            endOffset="19731"/>
+    </incident>
+
+    <incident
+        id="UseKtx"
+        severity="warning"
+        message="Use the KTX extension function `String.toColorInt` instead?">
+        <fix-replace
+            description="Replace with the toColorInt extension function"
+            family="Replace with the toColorInt extension function"
+            robot="true"
+            independent="true"
+            oldString="Color.parseColor(&quot;#94A3B8&quot;)"
+            replacement="&quot;#94A3B8&quot;.toColorInt()"
+            reformat="value"
+            imports="androidx.core.graphics.toColorInt"
+            priority="0">
+            <range
+                file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/pingyi/screentranslate/service/ScreenTranslateService.kt"
+                startOffset="20545"
+                endOffset="20572"/>
+        </fix-replace>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/pingyi/screentranslate/service/ScreenTranslateService.kt"
+            line="609"
+            column="26"
+            startOffset="20545"
+            endLine="609"
+            endColumn="53"
+            endOffset="20572"/>
+    </incident>
+
+    <incident
+        id="UseKtx"
+        severity="warning"
+        message="Use the KTX extension function `String.toColorInt` instead?">
+        <fix-replace
+            description="Replace with the toColorInt extension function"
+            family="Replace with the toColorInt extension function"
+            robot="true"
+            independent="true"
+            oldString="Color.parseColor(&quot;#161F38&quot;)"
+            replacement="&quot;#161F38&quot;.toColorInt()"
+            reformat="value"
+            imports="androidx.core.graphics.toColorInt"
+            priority="0">
+            <range
+                file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/pingyi/screentranslate/service/ScreenTranslateService.kt"
+                startOffset="21396"
+                endOffset="21423"/>
+        </fix-replace>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/pingyi/screentranslate/service/ScreenTranslateService.kt"
+            line="633"
+            column="21"
+            startOffset="21396"
+            endLine="633"
+            endColumn="48"
+            endOffset="21423"/>
+    </incident>
+
+    <incident
+        id="UseKtx"
+        severity="warning"
+        message="Use the KTX extension function `String.toColorInt` instead?">
+        <fix-replace
+            description="Replace with the toColorInt extension function"
+            family="Replace with the toColorInt extension function"
+            robot="true"
+            independent="true"
+            oldString="Color.parseColor(&quot;#161F38&quot;)"
+            replacement="&quot;#161F38&quot;.toColorInt()"
+            reformat="value"
+            imports="androidx.core.graphics.toColorInt"
+            priority="0">
+            <range
+                file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/pingyi/screentranslate/service/ScreenTranslateService.kt"
+                startOffset="21396"
+                endOffset="21423"/>
+        </fix-replace>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/pingyi/screentranslate/service/ScreenTranslateService.kt"
+            line="633"
+            column="21"
+            startOffset="21396"
+            endLine="633"
+            endColumn="48"
+            endOffset="21423"/>
+    </incident>
+
+    <incident
+        id="UseKtx"
+        severity="warning"
+        message="Use the KTX extension function `String.toColorInt` instead?">
+        <fix-replace
+            description="Replace with the toColorInt extension function"
+            family="Replace with the toColorInt extension function"
+            robot="true"
+            independent="true"
+            oldString="Color.parseColor(&quot;#26314F&quot;)"
+            replacement="&quot;#26314F&quot;.toColorInt()"
+            reformat="value"
+            imports="androidx.core.graphics.toColorInt"
+            priority="0">
+            <range
+                file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/pingyi/screentranslate/service/ScreenTranslateService.kt"
+                startOffset="21510"
+                endOffset="21537"/>
+        </fix-replace>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/pingyi/screentranslate/service/ScreenTranslateService.kt"
+            line="636"
+            column="21"
+            startOffset="21510"
+            endLine="636"
+            endColumn="48"
+            endOffset="21537"/>
+    </incident>
+
+    <incident
+        id="UseKtx"
+        severity="warning"
+        message="Use the KTX extension function `String.toColorInt` instead?">
+        <fix-replace
+            description="Replace with the toColorInt extension function"
+            family="Replace with the toColorInt extension function"
+            robot="true"
+            independent="true"
+            oldString="Color.parseColor(&quot;#26314F&quot;)"
+            replacement="&quot;#26314F&quot;.toColorInt()"
+            reformat="value"
+            imports="androidx.core.graphics.toColorInt"
+            priority="0">
+            <range
+                file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/pingyi/screentranslate/service/ScreenTranslateService.kt"
+                startOffset="21510"
+                endOffset="21537"/>
+        </fix-replace>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/pingyi/screentranslate/service/ScreenTranslateService.kt"
+            line="636"
+            column="21"
+            startOffset="21510"
+            endLine="636"
+            endColumn="48"
+            endOffset="21537"/>
+    </incident>
+
+    <incident
+        id="UseKtx"
+        severity="warning"
+        message="Use the KTX extension function `String.toColorInt` instead?">
+        <fix-replace
+            description="Replace with the toColorInt extension function"
+            family="Replace with the toColorInt extension function"
+            robot="true"
+            independent="true"
+            oldString="Color.parseColor(&quot;#98A3C0&quot;)"
+            replacement="&quot;#98A3C0&quot;.toColorInt()"
+            reformat="value"
+            imports="androidx.core.graphics.toColorInt"
+            priority="0">
+            <range
+                file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/pingyi/screentranslate/service/ScreenTranslateService.kt"
+                startOffset="21746"
+                endOffset="21773"/>
+        </fix-replace>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/pingyi/screentranslate/service/ScreenTranslateService.kt"
+            line="642"
+            column="30"
+            startOffset="21746"
+            endLine="642"
+            endColumn="57"
+            endOffset="21773"/>
+    </incident>
+
+    <incident
+        id="UseKtx"
+        severity="warning"
+        message="Use the KTX extension function `String.toColorInt` instead?">
+        <fix-replace
+            description="Replace with the toColorInt extension function"
+            family="Replace with the toColorInt extension function"
+            robot="true"
+            independent="true"
+            oldString="Color.parseColor(&quot;#EEF0FF&quot;)"
+            replacement="&quot;#EEF0FF&quot;.toColorInt()"
+            reformat="value"
+            imports="androidx.core.graphics.toColorInt"
+            priority="0">
+            <range
+                file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/pingyi/screentranslate/service/ScreenTranslateService.kt"
+                startOffset="23107"
+                endOffset="23134"/>
+        </fix-replace>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/pingyi/screentranslate/service/ScreenTranslateService.kt"
+            line="678"
+            column="23"
+            startOffset="23107"
+            endLine="678"
+            endColumn="50"
+            endOffset="23134"/>
+    </incident>
+
+    <incident
+        id="UseKtx"
+        severity="warning"
+        message="Use the KTX extension function `String.toColorInt` instead?">
+        <fix-replace
+            description="Replace with the toColorInt extension function"
+            family="Replace with the toColorInt extension function"
+            robot="true"
+            independent="true"
+            oldString="Color.parseColor(&quot;#312E81&quot;)"
+            replacement="&quot;#312E81&quot;.toColorInt()"
+            reformat="value"
+            imports="androidx.core.graphics.toColorInt"
+            priority="0">
+            <range
+                file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/pingyi/screentranslate/service/ScreenTranslateService.kt"
+                startOffset="23157"
+                endOffset="23184"/>
+        </fix-replace>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/pingyi/screentranslate/service/ScreenTranslateService.kt"
+            line="679"
+            column="23"
+            startOffset="23157"
+            endLine="679"
+            endColumn="50"
+            endOffset="23184"/>
+    </incident>
+
+    <incident
+        id="UseKtx"
+        severity="warning"
+        message="Use the KTX extension function `String.toColorInt` instead?">
+        <fix-replace
+            description="Replace with the toColorInt extension function"
+            family="Replace with the toColorInt extension function"
+            robot="true"
+            independent="true"
+            oldString="Color.parseColor(&quot;#2B1B2E&quot;)"
+            replacement="&quot;#2B1B2E&quot;.toColorInt()"
+            reformat="value"
+            imports="androidx.core.graphics.toColorInt"
+            priority="0">
+            <range
+                file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/pingyi/screentranslate/service/ScreenTranslateService.kt"
+                startOffset="23890"
+                endOffset="23917"/>
+        </fix-replace>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/pingyi/screentranslate/service/ScreenTranslateService.kt"
+            line="697"
+            column="61"
+            startOffset="23890"
+            endLine="697"
+            endColumn="88"
+            endOffset="23917"/>
+    </incident>
+
+    <incident
+        id="UseKtx"
+        severity="warning"
+        message="Use the KTX extension function `String.toColorInt` instead?">
+        <fix-replace
+            description="Replace with the toColorInt extension function"
+            family="Replace with the toColorInt extension function"
+            robot="true"
+            independent="true"
+            oldString="Color.parseColor(&quot;#FCA5A5&quot;)"
+            replacement="&quot;#FCA5A5&quot;.toColorInt()"
+            reformat="value"
+            imports="androidx.core.graphics.toColorInt"
+            priority="0">
+            <range
+                file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/pingyi/screentranslate/service/ScreenTranslateService.kt"
+                startOffset="23919"
+                endOffset="23946"/>
+        </fix-replace>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/pingyi/screentranslate/service/ScreenTranslateService.kt"
+            line="697"
+            column="90"
+            startOffset="23919"
+            endLine="697"
+            endColumn="117"
+            endOffset="23946"/>
+    </incident>
+
+    <incident
+        id="SetTextI18n"
+        severity="warning"
+        message="Do not concatenate text displayed with `setText`. Use resource string with placeholders.">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/pingyi/screentranslate/FullScreenActivity.kt"
+            line="245"
+            column="36"
+            startOffset="9497"
+            endLine="245"
+            endColumn="62"
+            endOffset="9523"/>
+    </incident>
+
+    <incident
+        id="SetTextI18n"
+        severity="warning"
+        message="Do not concatenate text displayed with `setText`. Use resource string with placeholders.">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/pingyi/screentranslate/service/ScreenTranslateService.kt"
+            line="608"
+            column="20"
+            startOffset="20440"
+            endLine="608"
+            endColumn="85"
+            endOffset="20505"/>
+    </incident>
+
+    <incident
+        id="SetTextI18n"
+        severity="warning"
+        message="Do not concatenate text displayed with `setText`. Use resource string with placeholders.">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/pingyi/screentranslate/service/ScreenTranslateService.kt"
+            line="608"
+            column="20"
+            startOffset="20440"
+            endLine="608"
+            endColumn="99"
+            endOffset="20519"/>
+    </incident>
+
+    <incident
+        id="HardcodedText"
+        severity="warning"
+        message="Hardcoded string &quot;A-&quot;, should use `@string` resource">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/layout/activity_full_screen.xml"
+            line="357"
+            column="21"
+            startOffset="16491"
+            endLine="357"
+            endColumn="38"
+            endOffset="16508"/>
+    </incident>
+
+    <incident
+        id="HardcodedText"
+        severity="warning"
+        message="Hardcoded string &quot;A+&quot;, should use `@string` resource">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/layout/activity_full_screen.xml"
+            line="370"
+            column="21"
+            startOffset="17064"
+            endLine="370"
+            endColumn="38"
+            endOffset="17081"/>
+    </incident>
+
+    <incident
+        id="HardcodedText"
+        severity="warning"
+        message="Hardcoded string &quot;译&quot;, should use `@string` resource">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/layout/activity_main.xml"
+            line="40"
+            column="25"
+            startOffset="1532"
+            endLine="40"
+            endColumn="41"
+            endOffset="1548"/>
+    </incident>
+
+    <incident
+        id="HardcodedText"
+        severity="warning"
+        message="Hardcoded string &quot;1&quot;, should use `@string` resource">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/layout/activity_main.xml"
+            line="276"
+            column="29"
+            startOffset="12138"
+            endLine="276"
+            endColumn="45"
+            endOffset="12154"/>
+    </incident>
+
+    <incident
+        id="HardcodedText"
+        severity="warning"
+        message="Hardcoded string &quot;2&quot;, should use `@string` resource">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/layout/activity_main.xml"
+            line="318"
+            column="29"
+            startOffset="14249"
+            endLine="318"
+            endColumn="45"
+            endOffset="14265"/>
+    </incident>
+
+    <incident
+        id="HardcodedText"
+        severity="warning"
+        message="Hardcoded string &quot;3&quot;, should use `@string` resource">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/layout/activity_main.xml"
+            line="360"
+            column="29"
+            startOffset="16360"
+            endLine="360"
+            endColumn="45"
+            endOffset="16376"/>
+    </incident>
+
+</incidents>

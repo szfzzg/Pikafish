@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<incidents format="6" by="lint 8.10.1" type="partial_results">
+    <map id="UnsafeIntentLaunch">
+            <map id="unprotected">
+                <entry
+                    name="com.pingyi.screentranslate.FullScreenActivity"
+                    boolean="true"/>
+                <entry
+                    name="com.pingyi.screentranslate.MainActivity"
+                    boolean="true"/>
+            </map>
+    </map>
+    <map id="UnusedResources">
+        <location id="R.color.dark_card"
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/values/colors.xml"
+            line="18"
+            column="12"
+            startOffset="728"
+            endLine="18"
+            endColumn="28"
+            endOffset="744"/>
+        <location id="R.drawable.ic_close"
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/drawable/ic_close.xml"
+            line="1"
+            column="1"
+            startOffset="0"
+            endLine="9"
+            endColumn="10"
+            endOffset="371"/>
+        <location id="R.drawable.ic_refresh"
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/drawable/ic_refresh.xml"
+            line="1"
+            column="1"
+            startOffset="0"
+            endLine="9"
+            endColumn="10"
+            endOffset="488"/>
+        <location id="R.string.btn_stop_float"
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/values/strings.xml"
+            line="42"
+            column="13"
+            startOffset="1996"
+            endLine="42"
+            endColumn="34"
+            endOffset="2017"/>
+        <location id="R.string.float_running_hint"
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/values/strings.xml"
+            line="60"
+            column="13"
+            startOffset="2989"
+            endLine="60"
+            endColumn="38"
+            endOffset="3014"/>
+        <entry
+            name="model"
+            string="attr[selectableItemBackgroundBorderless(R),selectableItemBackground(R)],color[primary(U),cyan_container(U),primary_container(U),bg(U),text_primary(U),text_secondary(U),surface(U),stroke(U),text_tertiary(U),dark_bg(U),white(U),dark_source(U),accent_cyan(U),black(U),ic_launcher_bg(U),primary_dark(U),secondary(U),dark_card(D)],drawable[bg_bottom_scrim(U),bg_header_gradient(U),bg_hint_pill(U),bg_loading_card(U),bg_logo_tile(U),bg_round_translucent(U),bg_shutter(U),bg_step_num(U),bg_tile_cyan(U),bg_tile_indigo(U),bg_tile_white_round(U),bg_top_scrim(U),bg_viewfinder(U),ic_arrow_back(U),ic_camera(U),ic_chevron_right(U),ic_close(D),ic_copy(U),ic_delete(U),ic_edit(U),ic_flash_off(U),ic_flash_on(U),ic_image(U),ic_launcher_foreground(U),ic_overlay(U),ic_paste(U),ic_refresh(D),ic_scan(U),ic_share(U),ic_stat_translate(U),ic_translate(U)],id[editContainer(U),btnBack(U),btnFloat(U),modeGroup(U),btnModeAuto(U),btnModeEnZh(U),btnModeZhEn(U),etInput(U),btnPaste(U),btnClear(U),btnTranslate(U),btnStartFloat(U),resultContainer(U),btnResultBack(U),tvResultTitle(D),tvResultSub(U),btnFontDec(U),btnFontInc(U),rvResult(U),btnCopy(U),btnShare(U),btnResultEdit(U),cardFullscreen(U),cardScan(U),root(U),previewView(U),topBar(U),btnFlash(U),bottomContainer(U),tvHint(D),btnGallery(U),btnShutter(U),loadingOverlay(U),tvLoading(D),previewCard(U),ivPreview(U),tvMeta(U),rvBlocks(U),btnRescan(U),tvSource(U),divider(U),tvTranslation(U)],layout[activity_full_screen(U),activity_main(U),activity_scan(U),activity_scan_result(U),item_bilingual(U)],mipmap[ic_launcher(U)],string[app_name(U),back(U),fullscreen_title(U),float_short(U),fullscreen_subtitle(U),mode_auto(U),mode_en_zh(U),mode_zh_en(U),input_hint(U),btn_paste(U),btn_clear(U),btn_translate(U),float_card_title(U),float_card_desc(U),btn_start_float(U),fullscreen_share_hint(U),result_title(U),result_copy(U),result_share(U),result_back(U),main_subtitle(U),main_header_desc(U),main_section_features(U),main_fullscreen_title(U),main_fullscreen_desc(U),main_scan_title(U),main_scan_desc(U),main_section_steps(U),main_step_1_title(U),main_step_1_desc(U),main_step_2_title(U),main_step_2_desc(U),main_step_3_title(U),main_step_3_desc(U),main_footer(U),scan_back(U),scan_title(U),scan_flash_off(U),scan_hint(U),scan_gallery(U),scan_shutter(U),scan_processing(U),scan_result_title(U),scan_image_desc(U),scan_rescan(U),cancel(U),engine_offline(U),engine_online(U),btn_translating(U),btn_stop_float(D),btn_float_running(U),result_copied(U),share_chooser(U),input_empty(U),clipboard_empty(U),translate_failed(U),float_permission_title(U),float_permission_msg(U),go_settings(U),float_started(U),float_stopped(U),float_running_hint(D),screen_capture_denied(U),float_start_failed(U),cd_capture_failed(U),cd_progress(U),cd_empty_result(U),cd_overlay_title(U),cd_overlay_close(U),cd_overlay_copy(U),cd_overlay_rescan(U),cd_overlay_stop(U),cd_overlay_blocks(U),cd_overlay_copied(U),cd_notification_channel(U),cd_notification_title(U),cd_notification_text(U),cd_notification_stop(U),cd_service_failed(U),cd_projection_stopped(U),scan_no_text(U),scan_capture_failed(U),scan_load_failed(U),scan_camera_denied(U),scan_camera_unavailable(U),scan_result_meta(U),scan_copied(U),scan_flash_on(U)],style[Theme_PingYi(U),Widget_Material3_Button_TextButton(R),Widget_Material3_Button_OutlinedButton(R),Widget_PingYi_DarkTextButton(U),Theme_Material3_Light_NoActionBar(R)];1b^2,1c^3,1d^4,5d^5^0^64^21^6^65^66^2c^bc^67^7^68^bd^69^6a^8^9^6b^a^6c^2d^6d^26^6e^32^4^1e^2^6f^70^71^72^b^c^73^d^74^25^be^75^30^76^27,5e^5^15^18^c^63^77^78^79^7^1^8^9^1d^32^2^7a^6^7b^23^a^1c^2f^e^7c^7d^7e^1b^7f^80^81^82^83^84^85,5f^f^1f^19^86^21^c^87^88^28^20^14^16^89^8a^2a^1a^8b^17^8c,60^5^8^0^86^21^6^8d^74^25^75^30^9^8e^a^8f^22,62^10^2b,bb^bf^2^c^4^11^12^8^6^7^5,be^bc^c;;;"/>
+    </map>
+
+</incidents>
