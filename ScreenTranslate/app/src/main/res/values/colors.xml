@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="bg_dark">#0F1420</color>
+    <color name="bg_card">#1B2333</color>
+    <color name="bg_card_light">#26314A</color>
+    <color name="accent">#4C8DFF</color>
+    <color name="accent_dark">#2F6FE0</color>
+    <color name="text_primary">#F2F5FA</color>
+    <color name="text_secondary">#9AA7BD</color>
+    <color name="text_source">#D7DEEA</color>
+    <color name="divider">#2C3950</color>
+    <color name="overlay_box_bg">#EB1A2233</color>
+    <color name="white">#FFFFFF</color>
+</resources>
