@@ -1,0 +1,22 @@
+[
+    {
+        "merged": "com.pingyi.screentranslate.app-mergeReleaseResources-46:/layout/item_bilingual.xml",
+        "source": "com.pingyi.screentranslate.app-main-48:/layout/item_bilingual.xml"
+    },
+    {
+        "merged": "com.pingyi.screentranslate.app-mergeReleaseResources-46:/layout/activity_full_screen.xml",
+        "source": "com.pingyi.screentranslate.app-main-48:/layout/activity_full_screen.xml"
+    },
+    {
+        "merged": "com.pingyi.screentranslate.app-mergeReleaseResources-46:/layout/activity_main.xml",
+        "source": "com.pingyi.screentranslate.app-main-48:/layout/activity_main.xml"
+    },
+    {
+        "merged": "com.pingyi.screentranslate.app-mergeReleaseResources-46:/layout/activity_scan_result.xml",
+        "source": "com.pingyi.screentranslate.app-main-48:/layout/activity_scan_result.xml"
+    },
+    {
+        "merged": "com.pingyi.screentranslate.app-mergeReleaseResources-46:/layout/activity_scan.xml",
+        "source": "com.pingyi.screentranslate.app-main-48:/layout/activity_scan.xml"
+    }
+]

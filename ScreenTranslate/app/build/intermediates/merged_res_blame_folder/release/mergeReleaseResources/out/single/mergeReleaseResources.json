@@ -1,0 +1,166 @@
+[
+    {
+        "merged": "com.pingyi.screentranslate.app-release-47:/drawable_ic_close.xml.flat",
+        "source": "com.pingyi.screentranslate.app-main-48:/drawable/ic_close.xml"
+    },
+    {
+        "merged": "com.pingyi.screentranslate.app-release-47:/drawable_ic_arrow_back.xml.flat",
+        "source": "com.pingyi.screentranslate.app-main-48:/drawable/ic_arrow_back.xml"
+    },
+    {
+        "merged": "com.pingyi.screentranslate.app-release-47:/drawable_ic_paste.xml.flat",
+        "source": "com.pingyi.screentranslate.app-main-48:/drawable/ic_paste.xml"
+    },
+    {
+        "merged": "com.pingyi.screentranslate.app-release-47:/drawable_ic_stat_translate.xml.flat",
+        "source": "com.pingyi.screentranslate.app-main-48:/drawable/ic_stat_translate.xml"
+    },
+    {
+        "merged": "com.pingyi.screentranslate.app-release-47:/mipmap-xxxhdpi_ic_launcher.png.flat",
+        "source": "com.pingyi.screentranslate.app-main-48:/mipmap-xxxhdpi/ic_launcher.png"
+    },
+    {
+        "merged": "com.pingyi.screentranslate.app-release-47:/drawable_ic_edit.xml.flat",
+        "source": "com.pingyi.screentranslate.app-main-48:/drawable/ic_edit.xml"
+    },
+    {
+        "merged": "com.pingyi.screentranslate.app-release-47:/drawable_ic_scan.xml.flat",
+        "source": "com.pingyi.screentranslate.app-main-48:/drawable/ic_scan.xml"
+    },
+    {
+        "merged": "com.pingyi.screentranslate.app-release-47:/drawable_bg_viewfinder.xml.flat",
+        "source": "com.pingyi.screentranslate.app-main-48:/drawable/bg_viewfinder.xml"
+    },
+    {
+        "merged": "com.pingyi.screentranslate.app-release-47:/drawable_bg_shutter.xml.flat",
+        "source": "com.pingyi.screentranslate.app-main-48:/drawable/bg_shutter.xml"
+    },
+    {
+        "merged": "com.pingyi.screentranslate.app-release-47:/drawable_ic_chevron_right.xml.flat",
+        "source": "com.pingyi.screentranslate.app-main-48:/drawable/ic_chevron_right.xml"
+    },
+    {
+        "merged": "com.pingyi.screentranslate.app-release-47:/drawable_ic_share.xml.flat",
+        "source": "com.pingyi.screentranslate.app-main-48:/drawable/ic_share.xml"
+    },
+    {
+        "merged": "com.pingyi.screentranslate.app-release-47:/mipmap-hdpi_ic_launcher.png.flat",
+        "source": "com.pingyi.screentranslate.app-main-48:/mipmap-hdpi/ic_launcher.png"
+    },
+    {
+        "merged": "com.pingyi.screentranslate.app-release-47:/layout_activity_full_screen.xml.flat",
+        "source": "com.pingyi.screentranslate.app-main-48:/layout/activity_full_screen.xml"
+    },
+    {
+        "merged": "com.pingyi.screentranslate.app-release-47:/drawable_ic_copy.xml.flat",
+        "source": "com.pingyi.screentranslate.app-main-48:/drawable/ic_copy.xml"
+    },
+    {
+        "merged": "com.pingyi.screentranslate.app-release-47:/layout_activity_scan.xml.flat",
+        "source": "com.pingyi.screentranslate.app-main-48:/layout/activity_scan.xml"
+    },
+    {
+        "merged": "com.pingyi.screentranslate.app-release-47:/mipmap-mdpi_ic_launcher.png.flat",
+        "source": "com.pingyi.screentranslate.app-main-48:/mipmap-mdpi/ic_launcher.png"
+    },
+    {
+        "merged": "com.pingyi.screentranslate.app-release-47:/drawable_ic_delete.xml.flat",
+        "source": "com.pingyi.screentranslate.app-main-48:/drawable/ic_delete.xml"
+    },
+    {
+        "merged": "com.pingyi.screentranslate.app-release-47:/drawable_bg_step_num.xml.flat",
+        "source": "com.pingyi.screentranslate.app-main-48:/drawable/bg_step_num.xml"
+    },
+    {
+        "merged": "com.pingyi.screentranslate.app-release-47:/drawable_bg_header_gradient.xml.flat",
+        "source": "com.pingyi.screentranslate.app-main-48:/drawable/bg_header_gradient.xml"
+    },
+    {
+        "merged": "com.pingyi.screentranslate.app-release-47:/drawable_bg_tile_white_round.xml.flat",
+        "source": "com.pingyi.screentranslate.app-main-48:/drawable/bg_tile_white_round.xml"
+    },
+    {
+        "merged": "com.pingyi.screentranslate.app-release-47:/layout_item_bilingual.xml.flat",
+        "source": "com.pingyi.screentranslate.app-main-48:/layout/item_bilingual.xml"
+    },
+    {
+        "merged": "com.pingyi.screentranslate.app-release-47:/drawable_bg_top_scrim.xml.flat",
+        "source": "com.pingyi.screentranslate.app-main-48:/drawable/bg_top_scrim.xml"
+    },
+    {
+        "merged": "com.pingyi.screentranslate.app-release-47:/drawable_bg_hint_pill.xml.flat",
+        "source": "com.pingyi.screentranslate.app-main-48:/drawable/bg_hint_pill.xml"
+    },
+    {
+        "merged": "com.pingyi.screentranslate.app-release-47:/drawable_ic_flash_off.xml.flat",
+        "source": "com.pingyi.screentranslate.app-main-48:/drawable/ic_flash_off.xml"
+    },
+    {
+        "merged": "com.pingyi.screentranslate.app-release-47:/drawable_bg_loading_card.xml.flat",
+        "source": "com.pingyi.screentranslate.app-main-48:/drawable/bg_loading_card.xml"
+    },
+    {
+        "merged": "com.pingyi.screentranslate.app-release-47:/drawable_bg_tile_cyan.xml.flat",
+        "source": "com.pingyi.screentranslate.app-main-48:/drawable/bg_tile_cyan.xml"
+    },
+    {
+        "merged": "com.pingyi.screentranslate.app-release-47:/drawable_ic_image.xml.flat",
+        "source": "com.pingyi.screentranslate.app-main-48:/drawable/ic_image.xml"
+    },
+    {
+        "merged": "com.pingyi.screentranslate.app-release-47:/drawable_ic_translate.xml.flat",
+        "source": "com.pingyi.screentranslate.app-main-48:/drawable/ic_translate.xml"
+    },
+    {
+        "merged": "com.pingyi.screentranslate.app-release-47:/drawable_ic_launcher_foreground.xml.flat",
+        "source": "com.pingyi.screentranslate.app-main-48:/drawable/ic_launcher_foreground.xml"
+    },
+    {
+        "merged": "com.pingyi.screentranslate.app-release-47:/drawable_bg_round_translucent.xml.flat",
+        "source": "com.pingyi.screentranslate.app-main-48:/drawable/bg_round_translucent.xml"
+    },
+    {
+        "merged": "com.pingyi.screentranslate.app-release-47:/drawable_ic_flash_on.xml.flat",
+        "source": "com.pingyi.screentranslate.app-main-48:/drawable/ic_flash_on.xml"
+    },
+    {
+        "merged": "com.pingyi.screentranslate.app-release-47:/drawable_bg_bottom_scrim.xml.flat",
+        "source": "com.pingyi.screentranslate.app-main-48:/drawable/bg_bottom_scrim.xml"
+    },
+    {
+        "merged": "com.pingyi.screentranslate.app-release-47:/mipmap-xhdpi_ic_launcher.png.flat",
+        "source": "com.pingyi.screentranslate.app-main-48:/mipmap-xhdpi/ic_launcher.png"
+    },
+    {
+        "merged": "com.pingyi.screentranslate.app-release-47:/drawable_bg_logo_tile.xml.flat",
+        "source": "com.pingyi.screentranslate.app-main-48:/drawable/bg_logo_tile.xml"
+    },
+    {
+        "merged": "com.pingyi.screentranslate.app-release-47:/mipmap-anydpi-v26_ic_launcher.xml.flat",
+        "source": "com.pingyi.screentranslate.app-main-48:/mipmap-anydpi-v26/ic_launcher.xml"
+    },
+    {
+        "merged": "com.pingyi.screentranslate.app-release-47:/layout_activity_scan_result.xml.flat",
+        "source": "com.pingyi.screentranslate.app-main-48:/layout/activity_scan_result.xml"
+    },
+    {
+        "merged": "com.pingyi.screentranslate.app-release-47:/drawable_ic_overlay.xml.flat",
+        "source": "com.pingyi.screentranslate.app-main-48:/drawable/ic_overlay.xml"
+    },
+    {
+        "merged": "com.pingyi.screentranslate.app-release-47:/mipmap-xxhdpi_ic_launcher.png.flat",
+        "source": "com.pingyi.screentranslate.app-main-48:/mipmap-xxhdpi/ic_launcher.png"
+    },
+    {
+        "merged": "com.pingyi.screentranslate.app-release-47:/layout_activity_main.xml.flat",
+        "source": "com.pingyi.screentranslate.app-main-48:/layout/activity_main.xml"
+    },
+    {
+        "merged": "com.pingyi.screentranslate.app-release-47:/drawable_ic_camera.xml.flat",
+        "source": "com.pingyi.screentranslate.app-main-48:/drawable/ic_camera.xml"
+    },
+    {
+        "merged": "com.pingyi.screentranslate.app-release-47:/drawable_bg_tile_indigo.xml.flat",
+        "source": "com.pingyi.screentranslate.app-main-48:/drawable/bg_tile_indigo.xml"
+    }
+]
